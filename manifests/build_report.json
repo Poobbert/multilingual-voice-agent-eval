@@ -1,0 +1,2887 @@
+{
+  "ffmpeg": "6.1.1-3ubuntu5",
+  "requests": {
+    "argument_names": 53,
+    "control": "en-US",
+    "dev_ids": 391,
+    "dev_one_in": 5,
+    "distinct_requests": 1957,
+    "function_arguments": 200,
+    "functions": 55,
+    "in_every_market": 24,
+    "market_order": [
+      "en-US",
+      "ja-JP",
+      "es-ES",
+      "ko-KR",
+      "fr-FR",
+      "pt-PT",
+      "zh-TW"
+    ],
+    "markets": {
+      "en-US": {
+        "also_in_control": 1952,
+        "dev": 390,
+        "functions": 55,
+        "requests": 1952,
+        "test": 1562,
+        "test_also_in_control": 1562
+      },
+      "es-ES": {
+        "also_in_control": 913,
+        "dev": 172,
+        "functions": 55,
+        "requests": 913,
+        "test": 741,
+        "test_also_in_control": 741
+      },
+      "fr-FR": {
+        "also_in_control": 972,
+        "dev": 184,
+        "functions": 55,
+        "requests": 972,
+        "test": 788,
+        "test_also_in_control": 788
+      },
+      "ja-JP": {
+        "also_in_control": 1078,
+        "dev": 202,
+        "functions": 54,
+        "requests": 1079,
+        "test": 877,
+        "test_also_in_control": 876
+      },
+      "ko-KR": {
+        "also_in_control": 836,
+        "dev": 166,
+        "functions": 55,
+        "requests": 840,
+        "test": 674,
+        "test_also_in_control": 671
+      },
+      "pt-PT": {
+        "also_in_control": 536,
+        "dev": 111,
+        "functions": 53,
+        "requests": 536,
+        "test": 425,
+        "test_also_in_control": 425
+      },
+      "zh-TW": {
+        "also_in_control": 524,
+        "dev": 100,
+        "functions": 51,
+        "requests": 525,
+        "test": 425,
+        "test_also_in_control": 425
+      }
+    },
+    "sha256": {
+      "en-US": "06df6026cb09af4c2a1a1eb2eade9e68310ea3a53e0a0d33a4587eeb02ab4c4c",
+      "es-ES": "e1d56d530ab1c92d92aec848feff128f76f927a6366beef78b059c5372f7e171",
+      "fr-FR": "a7c0035e0587da3fb7cb992b04770363250d43377407984f65ab9c6c5336bf18",
+      "ja-JP": "ef543e813de66245ecdbe4536680e56ac6be029b858ccda93f0f07059bfbe57b",
+      "ko-KR": "6edd33f9a4fad68cc545d1b4d4fa02460fef6f6750d23375320169091f9d8d50",
+      "pt-PT": "d4983f0a39d29b2de79d608aabf17f82cfd0110758e7ba4c4854cb6051072c9a",
+      "zh-TW": "7d0900e5262b37a86d59d08a55bde679fff73754cd010b207c5013eacc32794a"
+    },
+    "test_requests_with_dev_text": {
+      "en-US": 0,
+      "es-ES": 0,
+      "fr-FR": 0,
+      "ja-JP": 0,
+      "ko-KR": 0,
+      "pt-PT": 0,
+      "zh-TW": 0
+    }
+  },
+  "rules": {
+    "cap": 1000,
+    "duration_tolerance_s": 0.1,
+    "low_n_clusters": 30,
+    "max_duration_s": 30.0,
+    "min_duration_s": 0.3,
+    "min_speakers": 10,
+    "min_utterances": 200
+  },
+  "seed": 1234,
+  "slice_order": [
+    "en/fleurs",
+    "es-419/fleurs",
+    "ja/fleurs",
+    "zh/fleurs",
+    "ko/fleurs",
+    "fr/fleurs",
+    "pt-br/fleurs",
+    "es/slr/ar",
+    "es/slr/cl",
+    "es/slr/co",
+    "es/slr/pe",
+    "es/slr/pr",
+    "es/slr/ve",
+    "es/cv/mexico",
+    "es/cv/caribe",
+    "es/cv/andino",
+    "es/cv/rioplatense",
+    "es/cv/chileno",
+    "es/cv/centroamerica",
+    "es/cv/spain_north",
+    "es/cv/spain_south",
+    "ja/cv",
+    "zh/cv",
+    "zh-tw/cv",
+    "zh-en/ascend/zh",
+    "zh-en/ascend/en",
+    "zh-en/ascend/mixed",
+    "zh-en/ascend-official",
+    "es-es/smassive",
+    "fr-fr/smassive",
+    "ko-kr/smassive",
+    "pt-pt/smassive",
+    "es-es/smassive/born-mexico",
+    "es-es/smassive/born-spain",
+    "es-es/smassive/unvalidated",
+    "fr-fr/smassive/unvalidated",
+    "en/slurp/native",
+    "en/slurp/nonnative"
+  ],
+  "slices": {
+    "en/fleurs": {
+      "language": "en",
+      "locale": "en-US",
+      "metric": "wer",
+      "note": null,
+      "priority": false,
+      "reason": null,
+      "role": "reported",
+      "source": "fleurs",
+      "splits": {
+        "dev": {
+          "bad_audio": 0,
+          "capped_from": null,
+          "excluded": {
+            "empty_reference": 0,
+            "too_long": 1,
+            "too_short": 0
+          },
+          "manifest": "manifests/slices/en/fleurs/dev.tsv",
+          "meets_thresholds": true,
+          "pool": 394,
+          "seconds": 3733.44,
+          "sentences": 149,
+          "sha256": "bda15f8bb4f57cf9c69cb741592ba0114caa8a9a529cc4e0673bd4431108ab57",
+          "speakers": null,
+          "utterances": 393
+        },
+        "test": {
+          "bad_audio": 0,
+          "capped_from": null,
+          "excluded": {
+            "empty_reference": 0,
+            "too_long": 0,
+            "too_short": 0
+          },
+          "manifest": "manifests/slices/en/fleurs/test.tsv",
+          "meets_thresholds": true,
+          "pool": 647,
+          "seconds": 6387.9,
+          "sentences": 350,
+          "sha256": "fc890d494fa55ba9f6b2ed71d052be858f83d461ce65912993ca0367377b702d",
+          "speakers": null,
+          "utterances": 647
+        }
+      },
+      "status": "reported",
+      "withheld": false
+    },
+    "en/slurp/native": {
+      "language": "en",
+      "locale": "en",
+      "metric": "wer",
+      "note": "Recorded on a headset in one setup, unlike Speech-MASSIVE's crowd recordings on speakers' own devices. Nothing says its speakers are American. A time written with `a.m.` or `p.m.` is charged as an error where the reference writes `am` or `pm`, so part of the distance between systems on this slice is how each writes a time.",
+      "priority": false,
+      "reason": null,
+      "role": "reported",
+      "source": "slurp",
+      "splits": {
+        "dev": {
+          "bad_audio": 0,
+          "capped_from": null,
+          "excluded": {
+            "empty_reference": 0,
+            "too_long": 0,
+            "too_short": 0
+          },
+          "manifest": "manifests/slices/en/slurp/native/dev.tsv",
+          "meets_thresholds": true,
+          "pool": 329,
+          "seconds": 856.576,
+          "sentences": null,
+          "sha256": "0b980fd8362c9505c9c0befaa942c23d18a1efe21185f95c3760982474208c32",
+          "speakers": 40,
+          "utterances": 329
+        },
+        "test": {
+          "bad_audio": 0,
+          "capped_from": null,
+          "excluded": {
+            "empty_reference": 0,
+            "too_long": 0,
+            "too_short": 0
+          },
+          "manifest": "manifests/slices/en/slurp/native/test.tsv",
+          "meets_thresholds": true,
+          "pool": 1356,
+          "seconds": 3423.552,
+          "sentences": null,
+          "sha256": "1893d1d4e907b2feee47e76a329e9bb5a4e3e51025923252b5970d427dde4094",
+          "speakers": 40,
+          "utterances": 1356
+        }
+      },
+      "status": "reported",
+      "withheld": false
+    },
+    "en/slurp/nonnative": {
+      "language": "en",
+      "locale": "en",
+      "metric": "wer",
+      "note": "Speakers whose first language is not English, on the same headset setup. A time written with `a.m.` or `p.m.` is charged as an error where the reference writes `am` or `pm`, so part of the distance between systems on this slice is how each writes a time.",
+      "priority": false,
+      "reason": null,
+      "role": "reported",
+      "source": "slurp",
+      "splits": {
+        "dev": {
+          "bad_audio": 0,
+          "capped_from": null,
+          "excluded": {
+            "empty_reference": 0,
+            "too_long": 0,
+            "too_short": 0
+          },
+          "manifest": "manifests/slices/en/slurp/nonnative/dev.tsv",
+          "meets_thresholds": true,
+          "pool": 449,
+          "seconds": 1275.008,
+          "sentences": null,
+          "sha256": "637539863d5490b5ace17502d151746cc73e4fc1b9f2a2393c355b2743c91def",
+          "speakers": 49,
+          "utterances": 449
+        },
+        "test": {
+          "bad_audio": 0,
+          "capped_from": null,
+          "excluded": {
+            "empty_reference": 0,
+            "too_long": 0,
+            "too_short": 0
+          },
+          "manifest": "manifests/slices/en/slurp/nonnative/test.tsv",
+          "meets_thresholds": true,
+          "pool": 1663,
+          "seconds": 4818.624,
+          "sentences": null,
+          "sha256": "b29fef2c33da0e0c338fcc5967fafcc73240e537de5c6341e3144027e7f9dfea",
+          "speakers": 52,
+          "utterances": 1663
+        }
+      },
+      "status": "reported",
+      "withheld": false
+    },
+    "es-419/fleurs": {
+      "language": "es",
+      "locale": "es-419",
+      "metric": "wer",
+      "note": null,
+      "priority": false,
+      "reason": null,
+      "role": "reported",
+      "source": "fleurs",
+      "splits": {
+        "dev": {
+          "bad_audio": 0,
+          "capped_from": null,
+          "excluded": {
+            "empty_reference": 0,
+            "too_long": 1,
+            "too_short": 0
+          },
+          "manifest": "manifests/slices/es-419/fleurs/dev.tsv",
+          "meets_thresholds": true,
+          "pool": 408,
+          "seconds": 4840.98,
+          "sentences": 150,
+          "sha256": "11501c294e87c16173c1bb19c65c6d2ad90d531b2a28f93ebad562f585af29e6",
+          "speakers": null,
+          "utterances": 407
+        },
+        "test": {
+          "bad_audio": 0,
+          "capped_from": null,
+          "excluded": {
+            "empty_reference": 0,
+            "too_long": 1,
+            "too_short": 0
+          },
+          "manifest": "manifests/slices/es-419/fleurs/test.tsv",
+          "meets_thresholds": true,
+          "pool": 908,
+          "seconds": 11095.8,
+          "sentences": 348,
+          "sha256": "b6d7805217c576f5161d7a29499114647342e2bfd5a2927618e3ed67abb1296c",
+          "speakers": null,
+          "utterances": 907
+        }
+      },
+      "status": "reported",
+      "withheld": false
+    },
+    "es-es/smassive": {
+      "language": "es",
+      "locale": "es-ES",
+      "metric": "wer",
+      "note": "Spain-Spanish wording read mostly by speakers born elsewhere; the largest group was born in Mexico.",
+      "priority": false,
+      "reason": null,
+      "role": "reported",
+      "source": "speech_massive",
+      "splits": {
+        "dev": {
+          "bad_audio": 0,
+          "capped_from": null,
+          "excluded": {
+            "empty_reference": 0,
+            "too_long": 0,
+            "too_short": 0
+          },
+          "manifest": "manifests/slices/es-es/smassive/dev.tsv",
+          "meets_thresholds": false,
+          "pool": 170,
+          "seconds": 746.7885833333333,
+          "sentences": null,
+          "sha256": "7b3ebb70b70282aba3fbe2d64182f3fca19ac6d05ff59eb084cdaa16f4ed9a4e",
+          "speakers": 61,
+          "utterances": 170
+        },
+        "test": {
+          "bad_audio": 0,
+          "capped_from": null,
+          "excluded": {
+            "empty_reference": 0,
+            "too_long": 0,
+            "too_short": 0
+          },
+          "manifest": "manifests/slices/es-es/smassive/test.tsv",
+          "meets_thresholds": true,
+          "pool": 735,
+          "seconds": 3135.0608333333334,
+          "sentences": null,
+          "sha256": "78f496ec4987ff26e90597515bc0ad3e23678811d412d8c7acd5a5d5210f257e",
+          "speakers": 81,
+          "utterances": 735
+        }
+      },
+      "status": "reported",
+      "withheld": false
+    },
+    "es-es/smassive/born-mexico": {
+      "language": "es",
+      "locale": "es-ES",
+      "metric": "wer",
+      "note": "Speakers born in Mexico, by the speaker metadata, reading Spain-Spanish wording. A birthplace, not an accent claim.",
+      "priority": false,
+      "reason": null,
+      "role": "reported",
+      "source": "speech_massive",
+      "splits": {
+        "dev": {
+          "bad_audio": 0,
+          "capped_from": null,
+          "excluded": {
+            "empty_reference": 0,
+            "too_long": 0,
+            "too_short": 0
+          },
+          "meets_thresholds": false,
+          "pool": 81,
+          "seconds": 356.0701666666667,
+          "sentences": null,
+          "sha256": "e18addd60a2ef0f8ec00742a1c8ce06ac16b764a59b7631c965050993f0a2f65",
+          "speakers": 29,
+          "utterances": 81
+        },
+        "test": {
+          "bad_audio": 0,
+          "capped_from": null,
+          "excluded": {
+            "empty_reference": 0,
+            "too_long": 0,
+            "too_short": 0
+          },
+          "meets_thresholds": true,
+          "pool": 331,
+          "seconds": 1375.792,
+          "sentences": null,
+          "sha256": "b87580aa3823ca561e3ad250a0f354143606771fd5d269639bdfc2fe19062fac",
+          "speakers": 36,
+          "utterances": 331
+        }
+      },
+      "status": "reported",
+      "withheld": true
+    },
+    "es-es/smassive/born-spain": {
+      "language": "es",
+      "locale": "es-ES",
+      "metric": "wer",
+      "note": "Speakers born in Spain, by the speaker metadata. A birthplace, not an accent claim.",
+      "priority": false,
+      "reason": null,
+      "role": "reported",
+      "source": "speech_massive",
+      "splits": {
+        "dev": {
+          "bad_audio": 0,
+          "capped_from": null,
+          "excluded": {
+            "empty_reference": 0,
+            "too_long": 0,
+            "too_short": 0
+          },
+          "meets_thresholds": false,
+          "pool": 33,
+          "seconds": 159.34625,
+          "sentences": null,
+          "sha256": "dd0bb08c9bb18832d00c0e388016946510dbd2f5336a2122b604586acb3ed3ac",
+          "speakers": 15,
+          "utterances": 33
+        },
+        "test": {
+          "bad_audio": 0,
+          "capped_from": null,
+          "excluded": {
+            "empty_reference": 0,
+            "too_long": 0,
+            "too_short": 0
+          },
+          "meets_thresholds": true,
+          "pool": 202,
+          "seconds": 911.7685,
+          "sentences": null,
+          "sha256": "559a9f3c8550d17aea85b6b8269f96d1c21352fd7bf7639b8e888f8768c15e6c",
+          "speakers": 18,
+          "utterances": 202
+        }
+      },
+      "status": "reported",
+      "withheld": true
+    },
+    "es-es/smassive/unvalidated": {
+      "language": "es",
+      "locale": "es-ES",
+      "metric": "wer",
+      "note": null,
+      "priority": false,
+      "reason": null,
+      "role": "supplement",
+      "source": "speech_massive",
+      "splits": {
+        "dev": {
+          "bad_audio": 0,
+          "capped_from": null,
+          "excluded": {
+            "empty_reference": 0,
+            "too_long": 0,
+            "too_short": 0
+          },
+          "manifest": "manifests/slices/es-es/smassive/unvalidated/dev.tsv",
+          "meets_thresholds": false,
+          "pool": 2,
+          "seconds": 7.92,
+          "sentences": null,
+          "sha256": "66ec1c39a48329c35a8b33a438cd09290b1e3ec0136ff00583288dc2ae786ba7",
+          "speakers": 2,
+          "utterances": 2
+        },
+        "test": {
+          "bad_audio": 0,
+          "capped_from": null,
+          "excluded": {
+            "empty_reference": 0,
+            "too_long": 0,
+            "too_short": 0
+          },
+          "manifest": "manifests/slices/es-es/smassive/unvalidated/test.tsv",
+          "meets_thresholds": false,
+          "pool": 6,
+          "seconds": 20.053583333333336,
+          "sentences": null,
+          "sha256": "f9a445b217d478c36fb9a6badce37ccdff4b44b15ab600daddfad8209044727d",
+          "speakers": 5,
+          "utterances": 6
+        }
+      },
+      "status": "supplement",
+      "withheld": false
+    },
+    "es/cv/andino": {
+      "language": "es",
+      "locale": "es",
+      "metric": "wer",
+      "note": null,
+      "priority": false,
+      "reason": null,
+      "role": "reported",
+      "source": "common_voice",
+      "splits": {
+        "dev": {
+          "bad_audio": 0,
+          "capped_from": null,
+          "excluded": {
+            "empty_reference": 0,
+            "too_long": 0,
+            "too_short": 0
+          },
+          "manifest": "manifests/slices/es/cv/andino/dev.tsv",
+          "meets_thresholds": true,
+          "pool": 349,
+          "seconds": 2158.608,
+          "sentences": null,
+          "sha256": "29546f4afd0f12e58c0b432d1ab4cb8d7b30acb37e799802c4ac6e13318e4721",
+          "speakers": 70,
+          "utterances": 349
+        },
+        "test": {
+          "bad_audio": 0,
+          "capped_from": null,
+          "excluded": {
+            "empty_reference": 0,
+            "too_long": 0,
+            "too_short": 0
+          },
+          "manifest": "manifests/slices/es/cv/andino/test.tsv",
+          "meets_thresholds": true,
+          "pool": 533,
+          "seconds": 3236.328,
+          "sentences": null,
+          "sha256": "b750879696d988bbc54aff88d89e2625757eaa6f20e9afa66d7fb13a9a979160",
+          "speakers": 239,
+          "utterances": 533
+        },
+        "train": {
+          "bad_audio": 0,
+          "capped_from": null,
+          "excluded": {
+            "empty_reference": 0,
+            "too_long": 0,
+            "too_short": 0
+          },
+          "meets_thresholds": true,
+          "pool": 13980,
+          "seconds": 78197.609,
+          "sentences": null,
+          "speakers": 356,
+          "utterances": 13980
+        }
+      },
+      "status": "reported",
+      "withheld": false
+    },
+    "es/cv/caribe": {
+      "language": "es",
+      "locale": "es",
+      "metric": "wer",
+      "note": null,
+      "priority": false,
+      "reason": null,
+      "role": "reported",
+      "source": "common_voice",
+      "splits": {
+        "dev": {
+          "bad_audio": 0,
+          "capped_from": null,
+          "excluded": {
+            "empty_reference": 0,
+            "too_long": 0,
+            "too_short": 0
+          },
+          "manifest": "manifests/slices/es/cv/caribe/dev.tsv",
+          "meets_thresholds": true,
+          "pool": 297,
+          "seconds": 1829.76,
+          "sentences": null,
+          "sha256": "1f63be0d6327db9e773daef107ab14a43c3f7de3f6e133d80e4d067ddfd53351",
+          "speakers": 58,
+          "utterances": 297
+        },
+        "test": {
+          "bad_audio": 0,
+          "capped_from": null,
+          "excluded": {
+            "empty_reference": 0,
+            "too_long": 0,
+            "too_short": 0
+          },
+          "manifest": "manifests/slices/es/cv/caribe/test.tsv",
+          "meets_thresholds": true,
+          "pool": 351,
+          "seconds": 2129.028,
+          "sentences": null,
+          "sha256": "377697b332c67654830a8269c009e0d5c1dd1334013f7e8d867110c3aa84a750",
+          "speakers": 151,
+          "utterances": 351
+        },
+        "train": {
+          "bad_audio": 0,
+          "capped_from": null,
+          "excluded": {
+            "empty_reference": 0,
+            "too_long": 0,
+            "too_short": 0
+          },
+          "meets_thresholds": true,
+          "pool": 8526,
+          "seconds": 49792.284,
+          "sentences": null,
+          "speakers": 198,
+          "utterances": 8526
+        }
+      },
+      "status": "reported",
+      "withheld": false
+    },
+    "es/cv/centroamerica": {
+      "language": "es",
+      "locale": "es",
+      "metric": "wer",
+      "note": null,
+      "priority": false,
+      "reason": null,
+      "role": "reported",
+      "source": "common_voice",
+      "splits": {
+        "dev": {
+          "bad_audio": 0,
+          "capped_from": null,
+          "excluded": {
+            "empty_reference": 0,
+            "too_long": 0,
+            "too_short": 0
+          },
+          "manifest": "manifests/slices/es/cv/centroamerica/dev.tsv",
+          "meets_thresholds": false,
+          "pool": 126,
+          "seconds": 787.068,
+          "sentences": null,
+          "sha256": "ae2e7a497ef64cbee6661fd15ea903dea528c4c35ada4c619e39db7ada9dbb14",
+          "speakers": 25,
+          "utterances": 126
+        },
+        "test": {
+          "bad_audio": 0,
+          "capped_from": null,
+          "excluded": {
+            "empty_reference": 0,
+            "too_long": 0,
+            "too_short": 0
+          },
+          "manifest": "manifests/slices/es/cv/centroamerica/test.tsv",
+          "meets_thresholds": true,
+          "pool": 216,
+          "seconds": 1363.68,
+          "sentences": null,
+          "sha256": "d3820943c741695fc6578bac2bdacff4dde76aa74eb0685dbd23a930f195b1fb",
+          "speakers": 95,
+          "utterances": 216
+        },
+        "train": {
+          "bad_audio": 0,
+          "capped_from": null,
+          "excluded": {
+            "empty_reference": 0,
+            "too_long": 0,
+            "too_short": 0
+          },
+          "meets_thresholds": true,
+          "pool": 6190,
+          "seconds": 35211.228,
+          "sentences": null,
+          "speakers": 156,
+          "utterances": 6190
+        }
+      },
+      "status": "reported",
+      "withheld": false
+    },
+    "es/cv/chileno": {
+      "language": "es",
+      "locale": "es",
+      "metric": "wer",
+      "note": null,
+      "priority": false,
+      "reason": "test has 155 utterances and 61 speakers; the reporting minimum is 200 and 10",
+      "role": "reported",
+      "source": "common_voice",
+      "splits": {
+        "dev": {
+          "bad_audio": 0,
+          "capped_from": null,
+          "excluded": {
+            "empty_reference": 0,
+            "too_long": 0,
+            "too_short": 0
+          },
+          "meets_thresholds": false,
+          "pool": 149,
+          "seconds": 832.176,
+          "sentences": null,
+          "speakers": 30,
+          "utterances": 149
+        },
+        "test": {
+          "bad_audio": 0,
+          "capped_from": null,
+          "excluded": {
+            "empty_reference": 0,
+            "too_long": 0,
+            "too_short": 0
+          },
+          "meets_thresholds": false,
+          "pool": 155,
+          "seconds": 903.78,
+          "sentences": null,
+          "speakers": 61,
+          "utterances": 155
+        },
+        "train": {
+          "bad_audio": 0,
+          "capped_from": null,
+          "excluded": {
+            "empty_reference": 0,
+            "too_long": 0,
+            "too_short": 0
+          },
+          "meets_thresholds": true,
+          "pool": 4404,
+          "seconds": 22905.675,
+          "sentences": null,
+          "speakers": 114,
+          "utterances": 4404
+        }
+      },
+      "status": "insufficient",
+      "withheld": false
+    },
+    "es/cv/mexico": {
+      "language": "es",
+      "locale": "es",
+      "metric": "wer",
+      "note": null,
+      "priority": true,
+      "reason": null,
+      "role": "reported",
+      "source": "common_voice",
+      "splits": {
+        "dev": {
+          "bad_audio": 0,
+          "capped_from": null,
+          "excluded": {
+            "empty_reference": 0,
+            "too_long": 0,
+            "too_short": 0
+          },
+          "manifest": "manifests/slices/es/cv/mexico/dev.tsv",
+          "meets_thresholds": true,
+          "pool": 641,
+          "seconds": 3734.303,
+          "sentences": null,
+          "sha256": "d7be83c895923ef158f305a3d0fe402943344a30c107160c1d4f57ac6280a998",
+          "speakers": 128,
+          "utterances": 641
+        },
+        "test": {
+          "bad_audio": 0,
+          "capped_from": null,
+          "excluded": {
+            "empty_reference": 0,
+            "too_long": 0,
+            "too_short": 0
+          },
+          "manifest": "manifests/slices/es/cv/mexico/test.tsv",
+          "meets_thresholds": true,
+          "pool": 703,
+          "seconds": 4186.764,
+          "sentences": null,
+          "sha256": "b6e091bfbdde983161b6f58e693d487be71729563d4d528368ef4240b19ccea4",
+          "speakers": 331,
+          "utterances": 703
+        },
+        "train": {
+          "bad_audio": 0,
+          "capped_from": null,
+          "excluded": {
+            "empty_reference": 0,
+            "too_long": 0,
+            "too_short": 1
+          },
+          "meets_thresholds": true,
+          "pool": 135886,
+          "seconds": 672610.027,
+          "sentences": null,
+          "speakers": 582,
+          "utterances": 135885
+        }
+      },
+      "status": "reported",
+      "withheld": false
+    },
+    "es/cv/rioplatense": {
+      "language": "es",
+      "locale": "es",
+      "metric": "wer",
+      "note": null,
+      "priority": false,
+      "reason": null,
+      "role": "reported",
+      "source": "common_voice",
+      "splits": {
+        "dev": {
+          "bad_audio": 0,
+          "capped_from": null,
+          "excluded": {
+            "empty_reference": 0,
+            "too_long": 0,
+            "too_short": 0
+          },
+          "manifest": "manifests/slices/es/cv/rioplatense/dev.tsv",
+          "meets_thresholds": true,
+          "pool": 308,
+          "seconds": 1870.368,
+          "sentences": null,
+          "sha256": "0f75de24a7e69561965e74d74fa8ed9559dcd3bff48c72b49d3330419ed17194",
+          "speakers": 62,
+          "utterances": 308
+        },
+        "test": {
+          "bad_audio": 0,
+          "capped_from": null,
+          "excluded": {
+            "empty_reference": 0,
+            "too_long": 0,
+            "too_short": 0
+          },
+          "manifest": "manifests/slices/es/cv/rioplatense/test.tsv",
+          "meets_thresholds": true,
+          "pool": 251,
+          "seconds": 1431.072,
+          "sentences": null,
+          "sha256": "e733cf20caf3cda1aff0fb3585b8c308181d4832697f360985ae3686436fd30a",
+          "speakers": 117,
+          "utterances": 251
+        },
+        "train": {
+          "bad_audio": 0,
+          "capped_from": null,
+          "excluded": {
+            "empty_reference": 0,
+            "too_long": 0,
+            "too_short": 0
+          },
+          "meets_thresholds": true,
+          "pool": 11230,
+          "seconds": 62688.528,
+          "sentences": null,
+          "speakers": 217,
+          "utterances": 11230
+        }
+      },
+      "status": "reported",
+      "withheld": false
+    },
+    "es/cv/spain_north": {
+      "language": "es",
+      "locale": "es",
+      "metric": "wer",
+      "note": null,
+      "priority": false,
+      "reason": null,
+      "role": "reported",
+      "source": "common_voice",
+      "splits": {
+        "dev": {
+          "bad_audio": 0,
+          "capped_from": null,
+          "excluded": {
+            "empty_reference": 0,
+            "too_long": 0,
+            "too_short": 0
+          },
+          "manifest": "manifests/slices/es/cv/spain_north/dev.tsv",
+          "meets_thresholds": true,
+          "pool": 473,
+          "seconds": 2646.192,
+          "sentences": null,
+          "sha256": "2e4307b1f43ef05f2267f8f87613fa3caf279a167f187bf33acb71de51fc67a3",
+          "speakers": 94,
+          "utterances": 473
+        },
+        "test": {
+          "bad_audio": 0,
+          "capped_from": null,
+          "excluded": {
+            "empty_reference": 0,
+            "too_long": 0,
+            "too_short": 0
+          },
+          "manifest": "manifests/slices/es/cv/spain_north/test.tsv",
+          "meets_thresholds": true,
+          "pool": 540,
+          "seconds": 3076.718,
+          "sentences": null,
+          "sha256": "67335c9165c4f32dc5482eb550f6ea7bf8f0bf748a9295c98e9e05af36e99c54",
+          "speakers": 251,
+          "utterances": 540
+        },
+        "train": {
+          "bad_audio": 0,
+          "capped_from": null,
+          "excluded": {
+            "empty_reference": 0,
+            "too_long": 0,
+            "too_short": 0
+          },
+          "meets_thresholds": true,
+          "pool": 41666,
+          "seconds": 222347.07200000001,
+          "sentences": null,
+          "speakers": 453,
+          "utterances": 41666
+        }
+      },
+      "status": "reported",
+      "withheld": false
+    },
+    "es/cv/spain_south": {
+      "language": "es",
+      "locale": "es",
+      "metric": "wer",
+      "note": null,
+      "priority": false,
+      "reason": null,
+      "role": "reported",
+      "source": "common_voice",
+      "splits": {
+        "dev": {
+          "bad_audio": 0,
+          "capped_from": null,
+          "excluded": {
+            "empty_reference": 0,
+            "too_long": 0,
+            "too_short": 0
+          },
+          "manifest": "manifests/slices/es/cv/spain_south/dev.tsv",
+          "meets_thresholds": true,
+          "pool": 200,
+          "seconds": 1111.548,
+          "sentences": null,
+          "sha256": "6c5064a04c87f1b37189a061b4171d458c74f83aa2167923afa8d5ea557aaf21",
+          "speakers": 41,
+          "utterances": 200
+        },
+        "test": {
+          "bad_audio": 0,
+          "capped_from": null,
+          "excluded": {
+            "empty_reference": 0,
+            "too_long": 0,
+            "too_short": 0
+          },
+          "manifest": "manifests/slices/es/cv/spain_south/test.tsv",
+          "meets_thresholds": true,
+          "pool": 245,
+          "seconds": 1279.56,
+          "sentences": null,
+          "sha256": "c6a6549d8798150c22499158aae9083829374b0e74d923f19b62749cc62a1a95",
+          "speakers": 115,
+          "utterances": 245
+        },
+        "train": {
+          "bad_audio": 0,
+          "capped_from": null,
+          "excluded": {
+            "empty_reference": 0,
+            "too_long": 0,
+            "too_short": 0
+          },
+          "meets_thresholds": true,
+          "pool": 42814,
+          "seconds": 209170.934,
+          "sentences": null,
+          "speakers": 194,
+          "utterances": 42814
+        }
+      },
+      "status": "reported",
+      "withheld": false
+    },
+    "es/slr/ar": {
+      "language": "es",
+      "locale": "es-AR",
+      "metric": "wer",
+      "note": null,
+      "priority": false,
+      "reason": null,
+      "role": "reported",
+      "source": "openslr",
+      "splits": {
+        "dev": {
+          "bad_audio": 0,
+          "capped_from": null,
+          "excluded": {
+            "empty_reference": 0,
+            "too_long": 0,
+            "too_short": 0
+          },
+          "manifest": "manifests/slices/es/slr/ar/dev.tsv",
+          "meets_thresholds": false,
+          "pool": 546,
+          "seconds": 2464.0853333333334,
+          "sentences": null,
+          "sha256": "84a182ee3d1b7f58cf149e694d59d7894bd8c284808e20fb16eb3a9a7222eab7",
+          "speakers": 4,
+          "utterances": 546
+        },
+        "test": {
+          "bad_audio": 0,
+          "capped_from": 1399,
+          "excluded": {
+            "empty_reference": 0,
+            "too_long": 0,
+            "too_short": 0
+          },
+          "manifest": "manifests/slices/es/slr/ar/test.tsv",
+          "meets_thresholds": true,
+          "pool": 1399,
+          "seconds": 5283.328,
+          "sentences": null,
+          "sha256": "fb7acf7c8d32ee9669d7a2faa306ac2e9cb078c28068407e8cc2fa27117fa21a",
+          "speakers": 10,
+          "utterances": 1000
+        },
+        "train": {
+          "bad_audio": 0,
+          "capped_from": null,
+          "excluded": {
+            "empty_reference": 0,
+            "too_long": 0,
+            "too_short": 0
+          },
+          "meets_thresholds": true,
+          "pool": 3704,
+          "seconds": 18699.52,
+          "sentences": null,
+          "speakers": 27,
+          "utterances": 3704
+        }
+      },
+      "status": "reported",
+      "withheld": false
+    },
+    "es/slr/cl": {
+      "language": "es",
+      "locale": "es-CL",
+      "metric": "wer",
+      "note": null,
+      "priority": false,
+      "reason": null,
+      "role": "reported",
+      "source": "openslr",
+      "splits": {
+        "dev": {
+          "bad_audio": 0,
+          "capped_from": null,
+          "excluded": {
+            "empty_reference": 0,
+            "too_long": 0,
+            "too_short": 0
+          },
+          "manifest": "manifests/slices/es/slr/cl/dev.tsv",
+          "meets_thresholds": false,
+          "pool": 575,
+          "seconds": 3243.690666666667,
+          "sentences": null,
+          "sha256": "94e825a2ffc2ae8d666ef2b3998567b23e38b97cf4f586ff113883784ad07952",
+          "speakers": 4,
+          "utterances": 575
+        },
+        "test": {
+          "bad_audio": 0,
+          "capped_from": 1399,
+          "excluded": {
+            "empty_reference": 0,
+            "too_long": 0,
+            "too_short": 0
+          },
+          "manifest": "manifests/slices/es/slr/cl/test.tsv",
+          "meets_thresholds": true,
+          "pool": 1399,
+          "seconds": 5964.032,
+          "sentences": null,
+          "sha256": "cd754e1ea07313461d3f28ebe63bc2f844b26a280c7441676bcf34353b1df3ce",
+          "speakers": 10,
+          "utterances": 1000
+        },
+        "train": {
+          "bad_audio": 0,
+          "capped_from": null,
+          "excluded": {
+            "empty_reference": 0,
+            "too_long": 0,
+            "too_short": 0
+          },
+          "meets_thresholds": true,
+          "pool": 2400,
+          "seconds": 14193.066666666668,
+          "sentences": null,
+          "speakers": 17,
+          "utterances": 2400
+        }
+      },
+      "status": "reported",
+      "withheld": false
+    },
+    "es/slr/co": {
+      "language": "es",
+      "locale": "es-CO",
+      "metric": "wer",
+      "note": null,
+      "priority": false,
+      "reason": null,
+      "role": "reported",
+      "source": "openslr",
+      "splits": {
+        "dev": {
+          "bad_audio": 0,
+          "capped_from": null,
+          "excluded": {
+            "empty_reference": 0,
+            "too_long": 0,
+            "too_short": 0
+          },
+          "manifest": "manifests/slices/es/slr/co/dev.tsv",
+          "meets_thresholds": false,
+          "pool": 598,
+          "seconds": 3135.488,
+          "sentences": null,
+          "sha256": "c3a4229600a93640a78da48ff706b81dbdad6fc7b09234ed2d7d10cbfa226c6e",
+          "speakers": 4,
+          "utterances": 598
+        },
+        "test": {
+          "bad_audio": 0,
+          "capped_from": 1481,
+          "excluded": {
+            "empty_reference": 0,
+            "too_long": 0,
+            "too_short": 0
+          },
+          "manifest": "manifests/slices/es/slr/co/test.tsv",
+          "meets_thresholds": true,
+          "pool": 1481,
+          "seconds": 5883.989333333333,
+          "sentences": null,
+          "sha256": "9542dfd0a19fd9b2a19a23cf93e0ab89575279fdd5be025b5c5749c3be51f9f0",
+          "speakers": 10,
+          "utterances": 1000
+        },
+        "train": {
+          "bad_audio": 0,
+          "capped_from": null,
+          "excluded": {
+            "empty_reference": 0,
+            "too_long": 0,
+            "too_short": 0
+          },
+          "meets_thresholds": true,
+          "pool": 2824,
+          "seconds": 15533.994666666667,
+          "sentences": null,
+          "speakers": 19,
+          "utterances": 2824
+        }
+      },
+      "status": "reported",
+      "withheld": false
+    },
+    "es/slr/pe": {
+      "language": "es",
+      "locale": "es-PE",
+      "metric": "wer",
+      "note": null,
+      "priority": false,
+      "reason": null,
+      "role": "reported",
+      "source": "openslr",
+      "splits": {
+        "dev": {
+          "bad_audio": 0,
+          "capped_from": null,
+          "excluded": {
+            "empty_reference": 0,
+            "too_long": 0,
+            "too_short": 0
+          },
+          "manifest": "manifests/slices/es/slr/pe/dev.tsv",
+          "meets_thresholds": false,
+          "pool": 596,
+          "seconds": 4146.261333333333,
+          "sentences": null,
+          "sha256": "f7c529b65d7ded50cdd15c64375fb1af02bd7bbac2dc48a3fff3f1d0cd2e5270",
+          "speakers": 4,
+          "utterances": 596
+        },
+        "test": {
+          "bad_audio": 0,
+          "capped_from": 1363,
+          "excluded": {
+            "empty_reference": 0,
+            "too_long": 0,
+            "too_short": 0
+          },
+          "manifest": "manifests/slices/es/slr/pe/test.tsv",
+          "meets_thresholds": true,
+          "pool": 1363,
+          "seconds": 6137.6,
+          "sentences": null,
+          "sha256": "5d374f27bfd9aaea9b51b7a1d86b2051a4cb5c341ee67c9be2d65d91528dea02",
+          "speakers": 10,
+          "utterances": 1000
+        },
+        "train": {
+          "bad_audio": 0,
+          "capped_from": null,
+          "excluded": {
+            "empty_reference": 0,
+            "too_long": 0,
+            "too_short": 0
+          },
+          "meets_thresholds": true,
+          "pool": 3488,
+          "seconds": 20641.877333333334,
+          "sentences": null,
+          "speakers": 24,
+          "utterances": 3488
+        }
+      },
+      "status": "reported",
+      "withheld": false
+    },
+    "es/slr/pr": {
+      "language": "es",
+      "locale": "es-PR",
+      "metric": "wer",
+      "note": null,
+      "priority": false,
+      "reason": "no test utterances",
+      "role": "reported",
+      "source": "openslr",
+      "splits": {
+        "train": {
+          "bad_audio": 0,
+          "capped_from": null,
+          "excluded": {
+            "empty_reference": 0,
+            "too_long": 0,
+            "too_short": 0
+          },
+          "meets_thresholds": false,
+          "pool": 617,
+          "seconds": 3610.0266666666666,
+          "sentences": null,
+          "speakers": 5,
+          "utterances": 617
+        }
+      },
+      "status": "insufficient",
+      "withheld": false
+    },
+    "es/slr/ve": {
+      "language": "es",
+      "locale": "es-VE",
+      "metric": "wer",
+      "note": null,
+      "priority": false,
+      "reason": null,
+      "role": "reported",
+      "source": "openslr",
+      "splits": {
+        "dev": {
+          "bad_audio": 0,
+          "capped_from": null,
+          "excluded": {
+            "empty_reference": 0,
+            "too_long": 0,
+            "too_short": 0
+          },
+          "manifest": "manifests/slices/es/slr/ve/dev.tsv",
+          "meets_thresholds": false,
+          "pool": 597,
+          "seconds": 3213.3973333333333,
+          "sentences": null,
+          "sha256": "eab200742b2e0b9fcc97ebd2c2f8cefd3f7fb616e938195b0b10ee31ddd05650",
+          "speakers": 4,
+          "utterances": 597
+        },
+        "test": {
+          "bad_audio": 0,
+          "capped_from": 1439,
+          "excluded": {
+            "empty_reference": 0,
+            "too_long": 0,
+            "too_short": 0
+          },
+          "manifest": "manifests/slices/es/slr/ve/test.tsv",
+          "meets_thresholds": true,
+          "pool": 1439,
+          "seconds": 5058.920958333333,
+          "sentences": null,
+          "sha256": "33e917a9ee71acc5f0d10b15f530b171d4446aab436b7f37d287b89334ea1d30",
+          "speakers": 10,
+          "utterances": 1000
+        },
+        "train": {
+          "bad_audio": 0,
+          "capped_from": null,
+          "excluded": {
+            "empty_reference": 0,
+            "too_long": 0,
+            "too_short": 0
+          },
+          "meets_thresholds": false,
+          "pool": 1321,
+          "seconds": 6886.7181875,
+          "sentences": null,
+          "speakers": 9,
+          "utterances": 1321
+        }
+      },
+      "status": "reported",
+      "withheld": false
+    },
+    "fr-fr/smassive": {
+      "language": "fr",
+      "locale": "fr-FR",
+      "metric": "wer",
+      "note": "Mostly speakers born in France; it includes a Canada-born group, too small to report on its own.",
+      "priority": false,
+      "reason": null,
+      "role": "reported",
+      "source": "speech_massive",
+      "splits": {
+        "dev": {
+          "bad_audio": 0,
+          "capped_from": null,
+          "excluded": {
+            "empty_reference": 0,
+            "too_long": 0,
+            "too_short": 0
+          },
+          "manifest": "manifests/slices/fr-fr/smassive/dev.tsv",
+          "meets_thresholds": false,
+          "pool": 179,
+          "seconds": 574.7653333333334,
+          "sentences": null,
+          "sha256": "52188e10f59eff4902157c5e49c71c76922841bd164dabaab05e3881bbcaf5ca",
+          "speakers": 62,
+          "utterances": 179
+        },
+        "test": {
+          "bad_audio": 0,
+          "capped_from": null,
+          "excluded": {
+            "empty_reference": 0,
+            "too_long": 0,
+            "too_short": 0
+          },
+          "manifest": "manifests/slices/fr-fr/smassive/test.tsv",
+          "meets_thresholds": true,
+          "pool": 762,
+          "seconds": 2326.3651666666665,
+          "sentences": null,
+          "sha256": "e29e3844d9c0cbb8d880ba55c87651fda11c3c1da12d5c5d609677aa02500e91",
+          "speakers": 72,
+          "utterances": 762
+        }
+      },
+      "status": "reported",
+      "withheld": false
+    },
+    "fr-fr/smassive/unvalidated": {
+      "language": "fr",
+      "locale": "fr-FR",
+      "metric": "wer",
+      "note": null,
+      "priority": false,
+      "reason": null,
+      "role": "supplement",
+      "source": "speech_massive",
+      "splits": {
+        "dev": {
+          "bad_audio": 0,
+          "capped_from": null,
+          "excluded": {
+            "empty_reference": 0,
+            "too_long": 0,
+            "too_short": 0
+          },
+          "manifest": "manifests/slices/fr-fr/smassive/unvalidated/dev.tsv",
+          "meets_thresholds": false,
+          "pool": 5,
+          "seconds": 15.108,
+          "sentences": null,
+          "sha256": "b1f753e6ed8c2974eb1476a557ec6c40bf095c85dcc7d6042fb079e01ed2eeec",
+          "speakers": 3,
+          "utterances": 5
+        },
+        "test": {
+          "bad_audio": 0,
+          "capped_from": null,
+          "excluded": {
+            "empty_reference": 0,
+            "too_long": 0,
+            "too_short": 0
+          },
+          "manifest": "manifests/slices/fr-fr/smassive/unvalidated/test.tsv",
+          "meets_thresholds": false,
+          "pool": 26,
+          "seconds": 86.35716666666667,
+          "sentences": null,
+          "sha256": "a5cd1f0847bdb21cb0cd1448f148e87f71ad780b04c62b59350610cef3e08569",
+          "speakers": 18,
+          "utterances": 26
+        }
+      },
+      "status": "supplement",
+      "withheld": false
+    },
+    "fr/fleurs": {
+      "language": "fr",
+      "locale": "fr-FR",
+      "metric": "wer",
+      "note": null,
+      "priority": false,
+      "reason": null,
+      "role": "reported",
+      "source": "fleurs",
+      "splits": {
+        "dev": {
+          "bad_audio": 0,
+          "capped_from": null,
+          "excluded": {
+            "empty_reference": 0,
+            "too_long": 0,
+            "too_short": 0
+          },
+          "manifest": "manifests/slices/fr/fleurs/dev.tsv",
+          "meets_thresholds": true,
+          "pool": 289,
+          "seconds": 2862.78,
+          "sentences": 137,
+          "sha256": "dc548578c68d2733a443bf65dfaed9d113cced4272a73004bde42b0e2558475f",
+          "speakers": null,
+          "utterances": 289
+        },
+        "test": {
+          "bad_audio": 0,
+          "capped_from": null,
+          "excluded": {
+            "empty_reference": 0,
+            "too_long": 1,
+            "too_short": 0
+          },
+          "manifest": "manifests/slices/fr/fleurs/test.tsv",
+          "meets_thresholds": true,
+          "pool": 676,
+          "seconds": 6990.54,
+          "sentences": 332,
+          "sha256": "9953271f38ef2c8fcca3661e8aba4823e6fe6751480240026f77211f8c0858fe",
+          "speakers": null,
+          "utterances": 675
+        }
+      },
+      "status": "reported",
+      "withheld": false
+    },
+    "ja/cv": {
+      "language": "ja",
+      "locale": "ja",
+      "metric": "cer",
+      "note": "A few of its clips are too short for the sentence in their reference to have been read in full. Nearly all of such a clip's text counts as deleted, for every system, which raises every rate on this slice. The clips are scored as they are.",
+      "priority": false,
+      "reason": null,
+      "role": "reported",
+      "source": "common_voice",
+      "splits": {
+        "dev": {
+          "bad_audio": 0,
+          "capped_from": 9020,
+          "excluded": {
+            "empty_reference": 0,
+            "too_long": 0,
+            "too_short": 0
+          },
+          "manifest": "manifests/slices/ja/cv/dev.tsv",
+          "meets_thresholds": true,
+          "pool": 9020,
+          "seconds": 4497.384,
+          "sentences": null,
+          "sha256": "de675c084dc5ab3ddba4e3012e189b3081fe8d658ae5c8c5e310fb965d31a1fe",
+          "speakers": 836,
+          "utterances": 1000
+        },
+        "test": {
+          "bad_audio": 0,
+          "capped_from": 9019,
+          "excluded": {
+            "empty_reference": 0,
+            "too_long": 0,
+            "too_short": 1
+          },
+          "manifest": "manifests/slices/ja/cv/test.tsv",
+          "meets_thresholds": true,
+          "pool": 9020,
+          "seconds": 4749.096,
+          "sentences": null,
+          "sha256": "101e5edd3b0170a41005014a8d34c2f06b686455a368a102dc15d14af449b30c",
+          "speakers": 997,
+          "utterances": 1000
+        },
+        "train": {
+          "bad_audio": 0,
+          "capped_from": null,
+          "excluded": {
+            "empty_reference": 0,
+            "too_long": 0,
+            "too_short": 0
+          },
+          "meets_thresholds": true,
+          "pool": 19696,
+          "seconds": 90251.028,
+          "sentences": null,
+          "speakers": 1883,
+          "utterances": 19696
+        }
+      },
+      "status": "reported",
+      "withheld": false
+    },
+    "ja/fleurs": {
+      "language": "ja",
+      "locale": "ja-JP",
+      "metric": "cer",
+      "note": null,
+      "priority": false,
+      "reason": null,
+      "role": "reported",
+      "source": "fleurs",
+      "splits": {
+        "dev": {
+          "bad_audio": 0,
+          "capped_from": null,
+          "excluded": {
+            "empty_reference": 0,
+            "too_long": 0,
+            "too_short": 0
+          },
+          "manifest": "manifests/slices/ja/fleurs/dev.tsv",
+          "meets_thresholds": true,
+          "pool": 266,
+          "seconds": 3389.52,
+          "sentences": 135,
+          "sha256": "4eba48a0c263136f3c3f11edac8b3633c2a97df46cf04c03a39ef2f26d9d81c6",
+          "speakers": null,
+          "utterances": 266
+        },
+        "test": {
+          "bad_audio": 0,
+          "capped_from": null,
+          "excluded": {
+            "empty_reference": 0,
+            "too_long": 0,
+            "too_short": 0
+          },
+          "manifest": "manifests/slices/ja/fleurs/test.tsv",
+          "meets_thresholds": true,
+          "pool": 650,
+          "seconds": 8511.12,
+          "sentences": 321,
+          "sha256": "9f2fd1721b7e75d3362f3b7f3ef6d5c58000cbde2abbb0fef7163b5fba6e0bd9",
+          "speakers": null,
+          "utterances": 650
+        }
+      },
+      "status": "reported",
+      "withheld": false
+    },
+    "ko-kr/smassive": {
+      "language": "ko",
+      "locale": "ko-KR",
+      "metric": "cer",
+      "note": "Native Korean speakers, nearly all of them living outside Korea.",
+      "priority": false,
+      "reason": null,
+      "role": "reported",
+      "source": "speech_massive",
+      "splits": {
+        "dev": {
+          "bad_audio": 0,
+          "capped_from": null,
+          "excluded": {
+            "empty_reference": 0,
+            "too_long": 0,
+            "too_short": 0
+          },
+          "manifest": "manifests/slices/ko-kr/smassive/dev.tsv",
+          "meets_thresholds": false,
+          "pool": 166,
+          "seconds": 530.2423333333334,
+          "sentences": null,
+          "sha256": "9927479521ad4f7c223aaaacb35193a421f0167050458e569c15cc327c9bd5df",
+          "speakers": 28,
+          "utterances": 166
+        },
+        "test": {
+          "bad_audio": 0,
+          "capped_from": null,
+          "excluded": {
+            "empty_reference": 0,
+            "too_long": 0,
+            "too_short": 0
+          },
+          "manifest": "manifests/slices/ko-kr/smassive/test.tsv",
+          "meets_thresholds": true,
+          "pool": 674,
+          "seconds": 1990.522,
+          "sentences": null,
+          "sha256": "cd4c9d06139240651e6015e8349a5e6534996191258b6193e0fed440997f7d58",
+          "speakers": 31,
+          "utterances": 674
+        }
+      },
+      "status": "reported",
+      "withheld": false
+    },
+    "ko/fleurs": {
+      "language": "ko",
+      "locale": "ko-KR",
+      "metric": "cer",
+      "note": null,
+      "priority": false,
+      "reason": null,
+      "role": "reported",
+      "source": "fleurs",
+      "splits": {
+        "dev": {
+          "bad_audio": 0,
+          "capped_from": null,
+          "excluded": {
+            "empty_reference": 0,
+            "too_long": 0,
+            "too_short": 0
+          },
+          "manifest": "manifests/slices/ko/fleurs/dev.tsv",
+          "meets_thresholds": true,
+          "pool": 226,
+          "seconds": 2779.86,
+          "sentences": 129,
+          "sha256": "c9206858cba338f464619c8d6c1203f898cf8ba8ebb63d90ec44e3e825d2aae2",
+          "speakers": null,
+          "utterances": 226
+        },
+        "test": {
+          "bad_audio": 0,
+          "capped_from": null,
+          "excluded": {
+            "empty_reference": 0,
+            "too_long": 0,
+            "too_short": 0
+          },
+          "manifest": "manifests/slices/ko/fleurs/test.tsv",
+          "meets_thresholds": true,
+          "pool": 382,
+          "seconds": 4804.92,
+          "sentences": 270,
+          "sha256": "d12dac429ed9c43a7010346f3024afdb8a9b1bc872f0d197154d9ef1d0d53ec7",
+          "speakers": null,
+          "utterances": 382
+        }
+      },
+      "status": "reported",
+      "withheld": false
+    },
+    "pt-br/fleurs": {
+      "language": "pt",
+      "locale": "pt-BR",
+      "metric": "wer",
+      "note": null,
+      "priority": false,
+      "reason": null,
+      "role": "reported",
+      "source": "fleurs",
+      "splits": {
+        "dev": {
+          "bad_audio": 0,
+          "capped_from": null,
+          "excluded": {
+            "empty_reference": 0,
+            "too_long": 1,
+            "too_short": 0
+          },
+          "manifest": "manifests/slices/pt-br/fleurs/dev.tsv",
+          "meets_thresholds": true,
+          "pool": 386,
+          "seconds": 4614.36,
+          "sentences": 147,
+          "sha256": "237fd700c83937fbc00ab72dd9d2d26ce56c2b9f92a22f99e33cb5ff63f1023e",
+          "speakers": null,
+          "utterances": 385
+        },
+        "test": {
+          "bad_audio": 0,
+          "capped_from": null,
+          "excluded": {
+            "empty_reference": 0,
+            "too_long": 5,
+            "too_short": 0
+          },
+          "manifest": "manifests/slices/pt-br/fleurs/test.tsv",
+          "meets_thresholds": true,
+          "pool": 919,
+          "seconds": 11499.42,
+          "sentences": 348,
+          "sha256": "39d8d25c254296a936db25813ed88e57d1f9c3499d97ae0426b6e3bdab5603d9",
+          "speakers": null,
+          "utterances": 914
+        }
+      },
+      "status": "reported",
+      "withheld": false
+    },
+    "pt-pt/smassive": {
+      "language": "pt",
+      "locale": "pt-PT",
+      "metric": "wer",
+      "note": null,
+      "priority": false,
+      "reason": null,
+      "role": "reported",
+      "source": "speech_massive",
+      "splits": {
+        "dev": {
+          "bad_audio": 0,
+          "capped_from": null,
+          "excluded": {
+            "empty_reference": 0,
+            "too_long": 0,
+            "too_short": 0
+          },
+          "manifest": "manifests/slices/pt-pt/smassive/dev.tsv",
+          "meets_thresholds": false,
+          "pool": 111,
+          "seconds": 420.5893125,
+          "sentences": null,
+          "sha256": "546376875cddc7c89289d97d43e3079cc47e541ba5824f9a30e9866ae8b00e53",
+          "speakers": 66,
+          "utterances": 111
+        },
+        "test": {
+          "bad_audio": 0,
+          "capped_from": null,
+          "excluded": {
+            "empty_reference": 0,
+            "too_long": 0,
+            "too_short": 0
+          },
+          "manifest": "manifests/slices/pt-pt/smassive/test.tsv",
+          "meets_thresholds": true,
+          "pool": 425,
+          "seconds": 1555.268125,
+          "sentences": null,
+          "sha256": "397763d147e1d33116d51e3b669d1ed381db6f1bb52a7a037454141741f5f5cd",
+          "speakers": 98,
+          "utterances": 425
+        }
+      },
+      "status": "reported",
+      "withheld": false
+    },
+    "zh-en/ascend-official": {
+      "language": "zh-en",
+      "locale": "zh-en",
+      "metric": "mer",
+      "note": null,
+      "priority": false,
+      "reason": null,
+      "role": "comparability",
+      "source": "ascend",
+      "splits": {
+        "test": {
+          "bad_audio": 0,
+          "capped_from": null,
+          "excluded": {
+            "empty_reference": 0,
+            "too_long": 0,
+            "too_short": 0
+          },
+          "manifest": "manifests/slices/zh-en/ascend-official/test.tsv",
+          "meets_thresholds": false,
+          "pool": 1315,
+          "seconds": 3302.9710012972355,
+          "sentences": null,
+          "sha256": "8a22ddf4c352517caf9fada1c59621252c9a92f26e6abdf2929c785def3857ed",
+          "speakers": 2,
+          "utterances": 1315
+        }
+      },
+      "status": "comparability",
+      "withheld": false
+    },
+    "zh-en/ascend/en": {
+      "language": "en",
+      "locale": "zh-en",
+      "metric": "wer",
+      "note": null,
+      "priority": false,
+      "reason": null,
+      "role": "reported",
+      "source": "ascend",
+      "splits": {
+        "dev": {
+          "bad_audio": 0,
+          "capped_from": null,
+          "excluded": {
+            "empty_reference": 0,
+            "too_long": 0,
+            "too_short": 1
+          },
+          "manifest": "manifests/slices/zh-en/ascend/en/dev.tsv",
+          "meets_thresholds": false,
+          "pool": 343,
+          "seconds": 947.2560010254383,
+          "sentences": null,
+          "sha256": "eedb0041da266998f01fd5654ec6c321d652702abecb1b07e29dc9fd16fdfec3",
+          "speakers": 4,
+          "utterances": 342
+        },
+        "test": {
+          "bad_audio": 0,
+          "capped_from": 1161,
+          "excluded": {
+            "empty_reference": 0,
+            "too_long": 0,
+            "too_short": 4
+          },
+          "manifest": "manifests/slices/zh-en/ascend/en/test.tsv",
+          "meets_thresholds": true,
+          "pool": 1165,
+          "seconds": 2183.061000049114,
+          "sentences": null,
+          "sha256": "980a6e6255b9ecbdfb4e338ee215bdf624a508f7a6fa3274a56a3b6c2f58565f",
+          "speakers": 10,
+          "utterances": 1000
+        },
+        "train": {
+          "bad_audio": 0,
+          "capped_from": null,
+          "excluded": {
+            "empty_reference": 0,
+            "too_long": 0,
+            "too_short": 5
+          },
+          "meets_thresholds": false,
+          "pool": 1342,
+          "seconds": 3689.6670006215572,
+          "sentences": null,
+          "speakers": 9,
+          "utterances": 1337
+        }
+      },
+      "status": "reported",
+      "withheld": false
+    },
+    "zh-en/ascend/mixed": {
+      "language": "zh-en",
+      "locale": "zh-en",
+      "metric": "mer",
+      "note": null,
+      "priority": false,
+      "reason": null,
+      "role": "reported",
+      "source": "ascend",
+      "splits": {
+        "dev": {
+          "bad_audio": 0,
+          "capped_from": null,
+          "excluded": {
+            "empty_reference": 0,
+            "too_long": 0,
+            "too_short": 0
+          },
+          "manifest": "manifests/slices/zh-en/ascend/mixed/dev.tsv",
+          "meets_thresholds": false,
+          "pool": 495,
+          "seconds": 2590.0780034661293,
+          "sentences": null,
+          "sha256": "98bb9167a698a1f1b9f22bbb823a4c07ea23bcb62f58d09d9c5538657911579b",
+          "speakers": 4,
+          "utterances": 495
+        },
+        "test": {
+          "bad_audio": 0,
+          "capped_from": 1121,
+          "excluded": {
+            "empty_reference": 0,
+            "too_long": 0,
+            "too_short": 0
+          },
+          "manifest": "manifests/slices/zh-en/ascend/mixed/test.tsv",
+          "meets_thresholds": true,
+          "pool": 1121,
+          "seconds": 4260.130996525288,
+          "sentences": null,
+          "sha256": "f9eca9567eb810331e9c473eb070cc8fc96a03436a5c38336c8bd7f80bdec60e",
+          "speakers": 10,
+          "utterances": 1000
+        },
+        "train": {
+          "bad_audio": 0,
+          "capped_from": null,
+          "excluded": {
+            "empty_reference": 0,
+            "too_long": 0,
+            "too_short": 0
+          },
+          "meets_thresholds": false,
+          "pool": 1709,
+          "seconds": 8142.159997105598,
+          "sentences": null,
+          "speakers": 9,
+          "utterances": 1709
+        }
+      },
+      "status": "reported",
+      "withheld": false
+    },
+    "zh-en/ascend/zh": {
+      "language": "zh",
+      "locale": "zh-en",
+      "metric": "cer",
+      "note": null,
+      "priority": false,
+      "reason": null,
+      "role": "reported",
+      "source": "ascend",
+      "splits": {
+        "dev": {
+          "bad_audio": 0,
+          "capped_from": 1085,
+          "excluded": {
+            "empty_reference": 0,
+            "too_long": 0,
+            "too_short": 6
+          },
+          "manifest": "manifests/slices/zh-en/ascend/zh/dev.tsv",
+          "meets_thresholds": false,
+          "pool": 1091,
+          "seconds": 3240.0390007197857,
+          "sentences": null,
+          "sha256": "ed15a96e77ff72a7404f8b97ab71982b8a9ffc371af41889a27bc7887e4c2d1d",
+          "speakers": 4,
+          "utterances": 1000
+        },
+        "test": {
+          "bad_audio": 0,
+          "capped_from": 2102,
+          "excluded": {
+            "empty_reference": 0,
+            "too_long": 0,
+            "too_short": 18
+          },
+          "manifest": "manifests/slices/zh-en/ascend/zh/test.tsv",
+          "meets_thresholds": true,
+          "pool": 2120,
+          "seconds": 2091.16099819541,
+          "sentences": null,
+          "sha256": "61bf300f64d6f0503e465bb6ff1f263cc83c29f6a99db20cde2c1c0ade76677e",
+          "speakers": 10,
+          "utterances": 1000
+        },
+        "train": {
+          "bad_audio": 0,
+          "capped_from": null,
+          "excluded": {
+            "empty_reference": 0,
+            "too_long": 0,
+            "too_short": 51
+          },
+          "meets_thresholds": false,
+          "pool": 2928,
+          "seconds": 7545.609997242689,
+          "sentences": null,
+          "speakers": 9,
+          "utterances": 2877
+        }
+      },
+      "status": "reported",
+      "withheld": false
+    },
+    "zh-tw/cv": {
+      "language": "zh",
+      "locale": "zh-TW",
+      "metric": "cer",
+      "note": null,
+      "priority": false,
+      "reason": null,
+      "role": "reported",
+      "source": "common_voice",
+      "splits": {
+        "dev": {
+          "bad_audio": 0,
+          "capped_from": 5137,
+          "excluded": {
+            "empty_reference": 0,
+            "too_long": 0,
+            "too_short": 0
+          },
+          "manifest": "manifests/slices/zh-tw/cv/dev.tsv",
+          "meets_thresholds": true,
+          "pool": 5137,
+          "seconds": 3425.384,
+          "sentences": null,
+          "sha256": "2ccba35cbfe81ddd170e8a763f0861b1985280a7d500ff4b11ca0e066129781a",
+          "speakers": 287,
+          "utterances": 1000
+        },
+        "test": {
+          "bad_audio": 0,
+          "capped_from": 5137,
+          "excluded": {
+            "empty_reference": 0,
+            "too_long": 0,
+            "too_short": 0
+          },
+          "manifest": "manifests/slices/zh-tw/cv/test.tsv",
+          "meets_thresholds": true,
+          "pool": 5137,
+          "seconds": 3703.026,
+          "sentences": null,
+          "sha256": "d836ec503ca329ecd68997dc1d14d343c57134511084a7b64b6f1ffafeca515f",
+          "speakers": 844,
+          "utterances": 1000
+        },
+        "train": {
+          "bad_audio": 0,
+          "capped_from": null,
+          "excluded": {
+            "empty_reference": 0,
+            "too_long": 0,
+            "too_short": 0
+          },
+          "meets_thresholds": true,
+          "pool": 7433,
+          "seconds": 24391.68,
+          "sentences": null,
+          "speakers": 182,
+          "utterances": 7433
+        }
+      },
+      "status": "reported",
+      "withheld": false
+    },
+    "zh/cv": {
+      "language": "zh",
+      "locale": "zh-CN",
+      "metric": "cer",
+      "note": null,
+      "priority": false,
+      "reason": null,
+      "role": "reported",
+      "source": "common_voice",
+      "splits": {
+        "dev": {
+          "bad_audio": 0,
+          "capped_from": 10679,
+          "excluded": {
+            "empty_reference": 0,
+            "too_long": 0,
+            "too_short": 0
+          },
+          "manifest": "manifests/slices/zh/cv/dev.tsv",
+          "meets_thresholds": true,
+          "pool": 10679,
+          "seconds": 5362.466,
+          "sentences": null,
+          "sha256": "a908b9417d0e7732d570af331aebcf06959d11ff4b66551efd3068fd39547546",
+          "speakers": 686,
+          "utterances": 1000
+        },
+        "test": {
+          "bad_audio": 0,
+          "capped_from": 10679,
+          "excluded": {
+            "empty_reference": 0,
+            "too_long": 0,
+            "too_short": 0
+          },
+          "manifest": "manifests/slices/zh/cv/test.tsv",
+          "meets_thresholds": true,
+          "pool": 10679,
+          "seconds": 5923.37,
+          "sentences": null,
+          "sha256": "d7047500af2c7d829c5f71c4914ec90d5f3112aa8326683a01ce88878740dbe5",
+          "speakers": 1000,
+          "utterances": 1000
+        },
+        "train": {
+          "bad_audio": 0,
+          "capped_from": null,
+          "excluded": {
+            "empty_reference": 0,
+            "too_long": 0,
+            "too_short": 0
+          },
+          "meets_thresholds": true,
+          "pool": 29814,
+          "seconds": 154381.419,
+          "sentences": null,
+          "speakers": 678,
+          "utterances": 29814
+        }
+      },
+      "status": "reported",
+      "withheld": false
+    },
+    "zh/fleurs": {
+      "language": "zh",
+      "locale": "zh-CN",
+      "metric": "cer",
+      "note": null,
+      "priority": false,
+      "reason": null,
+      "role": "reported",
+      "source": "fleurs",
+      "splits": {
+        "dev": {
+          "bad_audio": 0,
+          "capped_from": null,
+          "excluded": {
+            "empty_reference": 0,
+            "too_long": 0,
+            "too_short": 0
+          },
+          "manifest": "manifests/slices/zh/fleurs/dev.tsv",
+          "meets_thresholds": true,
+          "pool": 409,
+          "seconds": 4576.0,
+          "sentences": 150,
+          "sha256": "73fb99ef3c675f49119264fae3aec992f3f28ee598f0c852a8688e2404c1fe36",
+          "speakers": null,
+          "utterances": 409
+        },
+        "test": {
+          "bad_audio": 0,
+          "capped_from": null,
+          "excluded": {
+            "empty_reference": 0,
+            "too_long": 1,
+            "too_short": 0
+          },
+          "manifest": "manifests/slices/zh/fleurs/test.tsv",
+          "meets_thresholds": true,
+          "pool": 945,
+          "seconds": 11034.06,
+          "sentences": 349,
+          "sha256": "8c06b8769bf60d8880f154092e7d781b6105e8f3ed4aa834f3942c4abd4a460c",
+          "speakers": null,
+          "utterances": 944
+        }
+      },
+      "status": "reported",
+      "withheld": false
+    }
+  },
+  "sources": {
+    "ascend": {
+      "checks": [
+        "speakers are disjoint across splits (train 9, dev 4, test 10)",
+        "conversations are disjoint across splits (train 6, dev 2, test 5)"
+      ],
+      "citation": "Lovenia, Cahyawijaya, Winata et al. ASCEND: A Spontaneous Chinese-English Dataset for Code-switching in Multi-turn Conversation. LREC 2022.",
+      "license": "CC BY-SA 4.0",
+      "notes": [
+        "official splits: train 18 speakers, dev 3 speakers, test 2 speakers (train 9869 utterances, dev 1130 utterances, test 1315 utterances); 5 of 13 conversations straddle two official splits",
+        "13 conversations form 10 disjoint units; speaker_01, speaker_02, speaker_09 took part in two conversations",
+        "our test: 10 speakers, units speaker_03+speaker_04, speaker_05+speaker_06, speaker_07+speaker_08, speaker_13+speaker_14, speaker_17+speaker_18",
+        "our dev: 4 speakers, units speaker_15+speaker_16, speaker_19+speaker_20",
+        "our train: 9 speakers, units speaker_01+speaker_02+speaker_21+speaker_24, speaker_09+speaker_10+speaker_26, speaker_11+speaker_12"
+      ],
+      "provenance": {
+        "dev_pairs": 2,
+        "repo_id": "CAiRE/ASCEND",
+        "revision": "737e9800ae31be9932ba8464c80366559bd28424",
+        "test_pairs": 3
+      },
+      "tables": []
+    },
+    "common_voice": {
+      "checks": [
+        "speakers are disjoint across splits within each cv_locale (es: train 5106, dev 3258, test 6516; ja: train 1883, dev 1142, test 2303; zh-CN: train 678, dev 966, test 2831; zh-TW: train 182, dev 290, test 1269)",
+        "34 speakers are in one cv_locale's train split and another's dev or test split; they must be dropped from any training data"
+      ],
+      "citation": "Ardila, Branson, Davis, Henretty, Kohler, Meyer, Morais, Saunders, Tyers and Weber. Common Voice: A Massively-Multilingual Speech Corpus. LREC 2020.",
+      "license": "CC0 1.0, plus the Mozilla Data Collective terms (no re-hosting or re-sharing; no attempt to identify speakers)",
+      "notes": [
+        "es: train 360691 clips, dev 15907 clips, test 15907 clips (official splits)",
+        "es test clips by accent bucket: unlabeled 12850 (5122 speakers), mexico 703 (331 speakers), spain_north 540 (251 speakers), andino 533 (239 speakers), caribe 351 (151 speakers), rioplatense 251 (117 speakers), spain_south 245 (115 speakers), centroamerica 216 (95 speakers), chileno 155 (61 speakers), other 49 (25 speakers), multiple 14 (9 speakers)",
+        "es dev clips by accent bucket: unlabeled 13335 (2744 speakers), mexico 641 (128 speakers), spain_north 473 (94 speakers), andino 349 (70 speakers), rioplatense 308 (62 speakers), caribe 297 (58 speakers), spain_south 200 (41 speakers), chileno 149 (30 speakers), centroamerica 126 (25 speakers), multiple 20 (4 speakers), other 9 (2 speakers)",
+        "es train clips by accent bucket: mexico 135886 (582 speakers), unlabeled 95470 (2817 speakers), spain_south 42814 (194 speakers), spain_north 41666 (453 speakers), andino 13980 (356 speakers), rioplatense 11230 (217 speakers), caribe 8526 (198 speakers), centroamerica 6190 (156 speakers), chileno 4404 (114 speakers), multiple 308 (7 speakers), other 168 (9 speakers), filipinas 49 (3 speakers)",
+        "ja: train 19696 clips, dev 9020 clips, test 9020 clips (official splits)",
+        "zh-CN: train 29814 clips, dev 10679 clips, test 10679 clips (official splits)",
+        "zh-TW: train 7433 clips, dev 5137 clips, test 5137 clips (official splits)"
+      ],
+      "provenance": {
+        "accent_map": {
+          "locales": [
+            "es"
+          ],
+          "release": "cv-corpus-27.0-2026-09-11"
+        },
+        "datasets": {
+          "es": {
+            "digest": "sha256:b7c1f303ebe3c4a637afdd3d31c5aaa3da131a893ce77169db182068f342e4c1",
+            "mdc_id": "cmu5kitx700pemi073feoiqqu"
+          },
+          "ja": {
+            "digest": "sha256:dba2e11b7b1365360a5f1f31a97cd83410760b9071734c0376d896428c299882",
+            "mdc_id": "cmu5xbhnf00fmnq07z9p3aa70"
+          },
+          "zh-CN": {
+            "digest": "sha256:e3aeb837ad5148b9081ee3cdda00f8f1021ac30ee261a6527525b721347ed7d8",
+            "mdc_id": "cmu5lcunh00qimh078sdd5so8"
+          },
+          "zh-TW": {
+            "digest": "sha256:96615945c476f795e03b666d1793b5e7fa8f080bfe92cb73c54fcf6254e2b094",
+            "mdc_id": "cmu5wkw5i00c6o107jnm3t51u"
+          }
+        },
+        "release": "cv-corpus-27.0-2026-09-11"
+      },
+      "tables": []
+    },
+    "fleurs": {
+      "checks": [
+        "speaker disjointness can't be checked: the source has no speaker IDs (it is evaluation-only)"
+      ],
+      "citation": "Conneau, Ma, Khanuja, Zhang, Axelrod, Dalmia, Riesa, Rivera and Bapna. FLEURS: Few-shot Learning Evaluation of Universal Representations of Speech. arXiv:2205.12446, 2022.",
+      "license": "CC BY 4.0",
+      "notes": [
+        "7505 dev and test utterances in 7 languages; no train split is used (evaluation-only)"
+      ],
+      "provenance": {
+        "repo_id": "google/fleurs",
+        "revision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd",
+        "subsets": [
+          "cmn_hans_cn",
+          "en_us",
+          "es_419",
+          "fr_fr",
+          "ja_jp",
+          "ko_kr",
+          "pt_br"
+        ]
+      },
+      "tables": []
+    },
+    "massive_agents": {
+      "checks": [
+        "input.jsonl and golden.jsonl agree row by row; MASSIVE IDs are unique in each market",
+        "every gold call names one defined function, and every market has the same function definitions",
+        "a request has the same gold function in every market, and is dev in every market or in none",
+        "no test request has the text of a dev request in any market the dev subset was drawn from"
+      ],
+      "citation": "Kulkarni, Mazzia, Gaspers, Hench and FitzGerald. MASSIVE-Agents: A Benchmark for Multilingual Function-Calling in 52 Languages. Findings of EMNLP 2025, pp. 20193-20215.",
+      "license": "CC BY 4.0",
+      "notes": [
+        "requests and gold tool calls only, no audio"
+      ],
+      "provenance": {
+        "dev_markets": [
+          "en-US",
+          "ja-JP",
+          "es-ES",
+          "ko-KR",
+          "fr-FR",
+          "pt-PT",
+          "zh-TW"
+        ],
+        "dev_one_in": 5,
+        "folder": "massive-full-converted-all-langs-with-id",
+        "markets": [
+          "en-US",
+          "ja-JP",
+          "es-ES",
+          "ko-KR",
+          "fr-FR",
+          "pt-PT",
+          "zh-TW"
+        ],
+        "repo_id": "AmazonScience/massive-agents",
+        "revision": "b6156972182bdf34e68c5b5dfbfe6d30db82f104"
+      }
+    },
+    "openslr": {
+      "checks": [
+        "speakers are disjoint across splits (train 101, dev 20, test 50)"
+      ],
+      "citation": "Guevara-Rukoz, Demirsahin, He, Chu, Sarin, Pipatsrisawat, Gutkin, Butryna and Kjartansson. Crowdsourcing Latin American Spanish for Low-Resource Text-to-Speech. LREC 2020, pp. 6504-6513.",
+      "license": "CC BY-SA 4.0 (© 2018, 2019 Google)",
+      "notes": [
+        "ar: dropped 90 utterances of 3 excluded speakers (arf_02485, arf_03398, arf_04311): see exclude_speakers in configs/slices.yaml",
+        "ar: 41 speakers (28 female, 13 male): 10 test, 4 dev, 27 train",
+        "cl: 31 speakers (13 female, 18 male): 10 test, 4 dev, 17 train",
+        "co: 33 speakers (16 female, 17 male): 10 test, 4 dev, 19 train",
+        "pe: 38 speakers (18 female, 20 male): 10 test, 4 dev, 24 train",
+        "pr: 5 speakers can't fill 10 test and 4 dev seats plus train, so all go to train",
+        "pr: 5 speakers (5 female, 0 male): 0 test, 0 dev, 5 train",
+        "ve: 23 speakers (11 female, 12 male): 10 test, 4 dev, 9 train"
+      ],
+      "provenance": {
+        "dev_speakers": 4,
+        "exclude_speakers": [
+          "arf_02485",
+          "arf_03398",
+          "arf_04311"
+        ],
+        "resources": {
+          "ar": 61,
+          "cl": 71,
+          "co": 72,
+          "pe": 73,
+          "pr": 74,
+          "ve": 75
+        },
+        "test_speakers": 10
+      },
+      "tables": []
+    },
+    "slurp": {
+      "checks": [
+        "speaker disjointness is not asserted: dev is carved out of the test split by request, so 101 speakers are in both dev and test; the source is evaluation-only and never training data"
+      ],
+      "citation": "Bastianelli, Vanzo, Swietojanski and Rieser. SLURP: A Spoken Language Understanding Resource Package. EMNLP 2020, pp. 7252-7262.",
+      "license": "audio CC BY-NC 4.0 (non-commercial; evaluation only here); text CC BY 4.0",
+      "notes": [
+        "only recordings marked 'correct' in test.jsonl and in metadata.json are used; 0 headset recordings of the test split are marked otherwise",
+        "6281 headset recordings in SLURP's test split; 4237 are recordings of en-US tool-call requests, covering 1815 of 1952 requests; the rest are in no slice",
+        "native speakers: 1685 recordings by 40 speakers (22 female, 18 male)",
+        "nonnative speakers: 2112 recordings by 53 speakers (33 female, 20 male)",
+        "unknown speakers: 440 recordings by 21 speakers (21 unknown) (in no slice: the speaker code doesn't give a first language)",
+        "234 of the 4237 joined recordings have a reference text that differs from the request's text in MASSIVE (respellings such as 'p. m.' and 'color')"
+      ],
+      "provenance": {
+        "audio": "slurp_real.tar.gz",
+        "audio_digest": "md5:9efc0f058ced47bf5131c7cb2cade513",
+        "market": "en-US",
+        "repo": "pswietojanski/slurp",
+        "revision": "8eb16545762be97ace75334109d73824217311f1"
+      },
+      "tables": []
+    },
+    "speech_massive": {
+      "checks": [
+        "speaker disjointness is not asserted: dev is carved out of the test split by request, so 216 speakers are in both dev and test; the source is evaluation-only and never training data"
+      ],
+      "citation": "Lee, Calapodescu, Gaido, Negri and Besacier. Speech-MASSIVE: A Multilingual Speech Dataset for SLU and Beyond. Interspeech 2024.",
+      "license": "CC BY-NC-SA 4.0 (non-commercial; evaluation only here)",
+      "notes": [
+        "es-ES: 2974 test recordings by 85 speakers; 913 are of a tool-call request, covering 913 of 913 requests, by 81 speakers; the rest are in no slice. 0 of the joined recordings have a text that differs from the request's",
+        "fr-FR: 2974 test recordings by 75 speakers; 972 are of a tool-call request, covering 972 of 972 requests, by 72 speakers; the rest are in no slice. 0 of the joined recordings have a text that differs from the request's",
+        "ko-KR: 2974 test recordings by 31 speakers; 840 are of a tool-call request, covering 840 of 840 requests, by 31 speakers; the rest are in no slice. 0 of the joined recordings have a text that differs from the request's",
+        "pt-PT: 2974 test recordings by 102 speakers; 536 are of a tool-call request, covering 536 of 536 requests, by 99 speakers; the rest are in no slice. 0 of the joined recordings have a text that differs from the request's"
+      ],
+      "provenance": {
+        "markets": [
+          "es-ES",
+          "fr-FR",
+          "ko-KR",
+          "pt-PT"
+        ],
+        "repo_id": "FBK-MT/Speech-MASSIVE-test",
+        "revision": "2e6d34fb35e3ac7021980fb018e7894b151a5c8e"
+      },
+      "tables": [
+        {
+          "columns": [
+            "Market",
+            "Split",
+            "Recordings",
+            "Audio not validated",
+            "Transcript reported",
+            "Both",
+            "In the reported slice",
+            "Of those, transcript not reported"
+          ],
+          "intro": "Recordings of tool-call requests. \"Audio not validated\" recordings are left out of the reported slices and kept in a supplement slice; \"transcript reported\" recordings stay in.",
+          "rows": [
+            [
+              "es-ES",
+              "dev",
+              172,
+              2,
+              18,
+              0,
+              170,
+              152
+            ],
+            [
+              "es-ES",
+              "test",
+              741,
+              6,
+              57,
+              2,
+              735,
+              680
+            ],
+            [
+              "fr-FR",
+              "dev",
+              184,
+              5,
+              26,
+              2,
+              179,
+              155
+            ],
+            [
+              "fr-FR",
+              "test",
+              788,
+              26,
+              75,
+              0,
+              762,
+              687
+            ],
+            [
+              "ko-KR",
+              "dev",
+              166,
+              0,
+              7,
+              0,
+              166,
+              159
+            ],
+            [
+              "ko-KR",
+              "test",
+              674,
+              0,
+              18,
+              0,
+              674,
+              656
+            ],
+            [
+              "pt-PT",
+              "dev",
+              111,
+              0,
+              8,
+              0,
+              111,
+              103
+            ],
+            [
+              "pt-PT",
+              "test",
+              425,
+              0,
+              27,
+              0,
+              425,
+              398
+            ]
+          ],
+          "title": "Speech-MASSIVE: flagged recordings by market"
+        },
+        {
+          "columns": [
+            "Market",
+            "Country of birth",
+            "Speakers",
+            "Recordings",
+            "Test speakers",
+            "Test recordings"
+          ],
+          "intro": "Speakers and recordings in the reported slices (dev and test together), from the speaker metadata. A group with fewer than 3 speakers is pooled as \"other\".",
+          "rows": [
+            [
+              "es-ES",
+              "Mexico",
+              36,
+              412,
+              36,
+              331
+            ],
+            [
+              "es-ES",
+              "Spain",
+              18,
+              235,
+              18,
+              202
+            ],
+            [
+              "es-ES",
+              "Chile",
+              10,
+              127,
+              10,
+              91
+            ],
+            [
+              "es-ES",
+              "Unidentified",
+              13,
+              102,
+              13,
+              91
+            ],
+            [
+              "es-ES",
+              "other (3)",
+              4,
+              29,
+              4,
+              20
+            ],
+            [
+              "fr-FR",
+              "France",
+              49,
+              608,
+              49,
+              487
+            ],
+            [
+              "fr-FR",
+              "Canada",
+              7,
+              133,
+              7,
+              111
+            ],
+            [
+              "fr-FR",
+              "Unidentified",
+              6,
+              52,
+              6,
+              45
+            ],
+            [
+              "fr-FR",
+              "other (8)",
+              10,
+              148,
+              10,
+              119
+            ],
+            [
+              "ko-KR",
+              "Korea",
+              26,
+              752,
+              26,
+              608
+            ],
+            [
+              "ko-KR",
+              "Unidentified",
+              3,
+              28,
+              3,
+              22
+            ],
+            [
+              "ko-KR",
+              "other (2)",
+              2,
+              60,
+              2,
+              44
+            ],
+            [
+              "pt-PT",
+              "Portugal",
+              97,
+              529,
+              97,
+              419
+            ],
+            [
+              "pt-PT",
+              "other (1)",
+              2,
+              7,
+              1,
+              6
+            ]
+          ],
+          "title": "Speech-MASSIVE: speakers by country of birth"
+        },
+        {
+          "columns": [
+            "Market",
+            "First language",
+            "Speakers",
+            "Recordings",
+            "Test speakers",
+            "Test recordings"
+          ],
+          "intro": "Speakers and recordings in the reported slices (dev and test together), from the speaker metadata. A group with fewer than 3 speakers is pooled as \"other\".",
+          "rows": [
+            [
+              "es-ES",
+              "Spanish",
+              69,
+              819,
+              69,
+              657
+            ],
+            [
+              "es-ES",
+              "Unidentified",
+              12,
+              86,
+              12,
+              78
+            ],
+            [
+              "fr-FR",
+              "French",
+              66,
+              889,
+              66,
+              717
+            ],
+            [
+              "fr-FR",
+              "Unidentified",
+              6,
+              52,
+              6,
+              45
+            ],
+            [
+              "ko-KR",
+              "Korean",
+              28,
+              812,
+              28,
+              652
+            ],
+            [
+              "ko-KR",
+              "Unidentified",
+              3,
+              28,
+              3,
+              22
+            ],
+            [
+              "pt-PT",
+              "Portuguese",
+              97,
+              529,
+              97,
+              419
+            ],
+            [
+              "pt-PT",
+              "other (1)",
+              2,
+              7,
+              1,
+              6
+            ]
+          ],
+          "title": "Speech-MASSIVE: speakers by first language"
+        },
+        {
+          "columns": [
+            "Market",
+            "Country of residence",
+            "Speakers",
+            "Recordings",
+            "Test speakers",
+            "Test recordings"
+          ],
+          "intro": "Speakers and recordings in the reported slices (dev and test together), from the speaker metadata. A group with fewer than 3 speakers is pooled as \"other\".",
+          "rows": [
+            [
+              "es-ES",
+              "Mexico",
+              36,
+              412,
+              36,
+              331
+            ],
+            [
+              "es-ES",
+              "Spain",
+              17,
+              228,
+              17,
+              196
+            ],
+            [
+              "es-ES",
+              "Chile",
+              11,
+              136,
+              11,
+              96
+            ],
+            [
+              "es-ES",
+              "Unidentified",
+              13,
+              102,
+              13,
+              91
+            ],
+            [
+              "es-ES",
+              "other (3)",
+              4,
+              27,
+              4,
+              21
+            ],
+            [
+              "fr-FR",
+              "France",
+              37,
+              457,
+              37,
+              358
+            ],
+            [
+              "fr-FR",
+              "Canada",
+              8,
+              157,
+              8,
+              130
+            ],
+            [
+              "fr-FR",
+              "United Kingdom",
+              9,
+              93,
+              9,
+              75
+            ],
+            [
+              "fr-FR",
+              "Unidentified",
+              6,
+              52,
+              6,
+              45
+            ],
+            [
+              "fr-FR",
+              "other (8)",
+              12,
+              182,
+              12,
+              154
+            ],
+            [
+              "ko-KR",
+              "Canada",
+              9,
+              361,
+              9,
+              294
+            ],
+            [
+              "ko-KR",
+              "United States",
+              10,
+              264,
+              10,
+              219
+            ],
+            [
+              "ko-KR",
+              "United Kingdom",
+              4,
+              97,
+              4,
+              71
+            ],
+            [
+              "ko-KR",
+              "Korea",
+              3,
+              43,
+              3,
+              32
+            ],
+            [
+              "ko-KR",
+              "Unidentified",
+              3,
+              28,
+              3,
+              22
+            ],
+            [
+              "ko-KR",
+              "other (2)",
+              2,
+              47,
+              2,
+              36
+            ],
+            [
+              "pt-PT",
+              "Portugal",
+              97,
+              529,
+              97,
+              419
+            ],
+            [
+              "pt-PT",
+              "other (1)",
+              2,
+              7,
+              1,
+              6
+            ]
+          ],
+          "title": "Speech-MASSIVE: speakers by country of residence"
+        }
+      ]
+    }
+  },
+  "version": 1
+}

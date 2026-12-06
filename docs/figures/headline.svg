@@ -1,0 +1,461 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 884 1384" width="884" height="1384" role="img" class="viz">
+<title>Error rate by slice, market by market</title>
+<desc>Error rate by slice on the test split, one panel per market and unit, each on its own scale: markets hold different recordings and are not ranked against each other, and a character rate is never set beside a word rate. Blue: the system that was best on the slice&#x27;s dev split, with its 95% interval and its rate printed at the right. Gray: the other systems. Hollow: a low-n slice.</desc>
+<style>
+.viz { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 12px; }
+.surface { fill: #fcfcfb; }
+.ink { fill: #0b0b0b; }
+.ink2 { fill: #52514e; }
+.muted { fill: #898781; }
+.grid { stroke: #e1e0d9; stroke-width: 1; }
+.axis { stroke: #c3c2b7; stroke-width: 1; }
+.accent { fill: #2a78d6; stroke: #fcfcfb; stroke-width: 2; }
+.accent-line { stroke: #2a78d6; stroke-width: 2; stroke-linecap: round; }
+.before { fill: #86b6ef; stroke: #fcfcfb; stroke-width: 2; }
+.context { fill: #898781; stroke: #fcfcfb; stroke-width: 2; }
+.context-line { stroke: #898781; stroke-width: 2; stroke-linecap: round; }
+.link { stroke: #c3c2b7; stroke-width: 2; stroke-linecap: round; }
+.hollow { fill: #fcfcfb; stroke-width: 2; }
+.hollow.accent { stroke: #2a78d6; }
+.hollow.context { stroke: #898781; }
+.hollow.before { stroke: #86b6ef; }
+@media (prefers-color-scheme: dark) {
+  .surface { fill: #1a1a19; }
+  .ink { fill: #f0efec; }
+  .ink2 { fill: #c3c2b7; }
+  .grid { stroke: #2c2c2a; }
+  .axis { stroke: #383835; }
+  .accent { fill: #3987e5; stroke: #1a1a19; }
+  .accent-line { stroke: #3987e5; }
+  .before { fill: #184f95; stroke: #1a1a19; }
+  .context { stroke: #1a1a19; }
+  .link { stroke: #383835; }
+  .hollow { fill: #1a1a19; }
+  .hollow.accent { stroke: #3987e5; }
+  .hollow.context { stroke: #898781; }
+  .hollow.before { stroke: #184f95; }
+}
+</style>
+<rect width="884" height="1384" class="surface"/>
+<g transform="translate(12 6)">
+<line x1="6" y1="14" x2="30" y2="14" class="accent-line"/>
+<circle cx="18" cy="14" r="5" class="accent"/>
+<text x="38" y="18" class="ink2" text-anchor="start">best system on dev, 95% interval</text>
+<circle cx="282.8" cy="14" r="4" class="context"/>
+<text x="302.8" y="18" class="ink2" text-anchor="start">the other systems</text>
+<line x1="439.6" y1="14" x2="463.6" y2="14" class="accent-line"/>
+<circle cx="451.6" cy="14" r="4" class="hollow accent"/>
+<text x="471.6" y="18" class="ink2" text-anchor="start">low-n: direction only</text>
+<text x="860" y="18" class="muted" text-anchor="end" font-size="11">Scale: %</text>
+<text x="0" y="52" class="ink" text-anchor="start" font-weight="600">Japanese</text>
+<line x1="250" y1="60" x2="250" y2="106" class="axis"/>
+<text x="250" y="119" class="muted" text-anchor="middle" font-size="11">0</text>
+<line x1="357.6" y1="60" x2="357.6" y2="106" class="grid"/>
+<text x="357.6" y="119" class="muted" text-anchor="middle" font-size="11">10</text>
+<line x1="465.2" y1="60" x2="465.2" y2="106" class="grid"/>
+<text x="465.2" y="119" class="muted" text-anchor="middle" font-size="11">20</text>
+<line x1="572.8" y1="60" x2="572.8" y2="106" class="grid"/>
+<text x="572.8" y="119" class="muted" text-anchor="middle" font-size="11">30</text>
+<line x1="680.4" y1="60" x2="680.4" y2="106" class="grid"/>
+<text x="680.4" y="119" class="muted" text-anchor="middle" font-size="11">40</text>
+<line x1="788" y1="60" x2="788" y2="106" class="grid"/>
+<text x="788" y="119" class="muted" text-anchor="middle" font-size="11">50</text>
+<text x="238" y="78" class="ink2" text-anchor="end">ja/cv · CER</text>
+<circle cx="773.1" cy="74" r="4" class="context"/>
+<circle cx="534.1" cy="74" r="4" class="context"/>
+<circle cx="553.2" cy="74" r="4" class="context"/>
+<circle cx="537" cy="74" r="4" class="context"/>
+<line x1="463.3" y1="74" x2="556.7" y2="74" class="accent-line"/>
+<circle cx="502.8" cy="74" r="5" class="accent"/>
+<text x="852" y="78" class="ink2" text-anchor="end">23.5</text>
+<text x="238" y="98" class="ink2" text-anchor="end">ja/fleurs · CER</text>
+<circle cx="406.7" cy="94" r="4" class="context"/>
+<circle cx="332.3" cy="94" r="4" class="context"/>
+<circle cx="359.1" cy="94" r="4" class="context"/>
+<circle cx="324.1" cy="94" r="4" class="context"/>
+<line x1="307.9" y1="94" x2="372.8" y2="94" class="accent-line"/>
+<circle cx="332.4" cy="94" r="5" class="accent"/>
+<text x="852" y="98" class="ink2" text-anchor="end">7.7</text>
+<text x="0" y="148" class="ink" text-anchor="start" font-weight="600">Spanish</text>
+<line x1="250" y1="156" x2="250" y2="482" class="axis"/>
+<text x="250" y="495" class="muted" text-anchor="middle" font-size="11">0</text>
+<line x1="429.3" y1="156" x2="429.3" y2="482" class="grid"/>
+<text x="429.3" y="495" class="muted" text-anchor="middle" font-size="11">5</text>
+<line x1="608.7" y1="156" x2="608.7" y2="482" class="grid"/>
+<text x="608.7" y="495" class="muted" text-anchor="middle" font-size="11">10</text>
+<line x1="788" y1="156" x2="788" y2="482" class="grid"/>
+<text x="788" y="495" class="muted" text-anchor="middle" font-size="11">15</text>
+<text x="238" y="174" class="ink2" text-anchor="end">es-es/smassive · WER</text>
+<circle cx="613.5" cy="170" r="4" class="context"/>
+<circle cx="428.9" cy="170" r="4" class="context"/>
+<circle cx="475" cy="170" r="4" class="context"/>
+<circle cx="416.6" cy="170" r="4" class="context"/>
+<line x1="383.9" y1="170" x2="456.4" y2="170" class="accent-line"/>
+<circle cx="417.3" cy="170" r="5" class="accent"/>
+<text x="852" y="174" class="ink2" text-anchor="end">4.7</text>
+<text x="238" y="194" class="ink2" text-anchor="end">es-es/smassive/born-mexico · WER</text>
+<circle cx="562.1" cy="190" r="4" class="context"/>
+<circle cx="405.2" cy="190" r="4" class="context"/>
+<circle cx="452.6" cy="190" r="4" class="context"/>
+<circle cx="402" cy="190" r="4" class="context"/>
+<line x1="352" y1="190" x2="431.6" y2="190" class="accent-line"/>
+<circle cx="388.9" cy="190" r="5" class="accent"/>
+<text x="852" y="194" class="ink2" text-anchor="end">3.9</text>
+<text x="238" y="214" class="ink2" text-anchor="end">es-es/smassive/born-spain · WER</text>
+<circle cx="665.1" cy="210" r="4" class="context"/>
+<circle cx="409.6" cy="210" r="4" class="context"/>
+<circle cx="500.1" cy="210" r="4" class="context"/>
+<circle cx="415" cy="210" r="4" class="context"/>
+<line x1="357.5" y1="210" x2="521.4" y2="210" class="accent-line"/>
+<circle cx="428.3" cy="210" r="4" class="hollow accent"/>
+<text x="852" y="214" class="ink2" text-anchor="end">5.0</text>
+<text x="238" y="234" class="ink2" text-anchor="end">es/cv/mexico · WER</text>
+<circle cx="608.6" cy="230" r="4" class="context"/>
+<circle cx="410.9" cy="230" r="4" class="context"/>
+<circle cx="434.4" cy="230" r="4" class="context"/>
+<circle cx="463.6" cy="230" r="4" class="context"/>
+<line x1="378.6" y1="230" x2="419.9" y2="230" class="accent-line"/>
+<circle cx="398.6" cy="230" r="5" class="accent"/>
+<text x="852" y="234" class="ink2" text-anchor="end">4.1</text>
+<text x="238" y="254" class="ink2" text-anchor="end">es/cv/caribe · WER</text>
+<circle cx="619" cy="250" r="4" class="context"/>
+<circle cx="404.6" cy="250" r="4" class="context"/>
+<circle cx="424.2" cy="250" r="4" class="context"/>
+<circle cx="473.7" cy="250" r="4" class="context"/>
+<line x1="359.8" y1="250" x2="431.9" y2="250" class="accent-line"/>
+<circle cx="393.3" cy="250" r="5" class="accent"/>
+<text x="852" y="254" class="ink2" text-anchor="end">4.0</text>
+<text x="238" y="274" class="ink2" text-anchor="end">es/cv/andino · WER</text>
+<circle cx="628.8" cy="270" r="4" class="context"/>
+<circle cx="394.7" cy="270" r="4" class="context"/>
+<circle cx="421.8" cy="270" r="4" class="context"/>
+<circle cx="484" cy="270" r="4" class="context"/>
+<line x1="369.6" y1="270" x2="420.4" y2="270" class="accent-line"/>
+<circle cx="394.1" cy="270" r="5" class="accent"/>
+<text x="852" y="274" class="ink2" text-anchor="end">4.0</text>
+<text x="238" y="294" class="ink2" text-anchor="end">es/cv/rioplatense · WER</text>
+<circle cx="694.2" cy="290" r="4" class="context"/>
+<circle cx="424.4" cy="290" r="4" class="context"/>
+<circle cx="451.2" cy="290" r="4" class="context"/>
+<circle cx="515.3" cy="290" r="4" class="context"/>
+<line x1="376.8" y1="290" x2="470" y2="290" class="accent-line"/>
+<circle cx="419.9" cy="290" r="5" class="accent"/>
+<text x="852" y="294" class="ink2" text-anchor="end">4.7</text>
+<text x="238" y="314" class="ink2" text-anchor="end">es/cv/centroamerica · WER</text>
+<circle cx="572" cy="310" r="4" class="context"/>
+<circle cx="386.8" cy="310" r="4" class="context"/>
+<circle cx="406.8" cy="310" r="4" class="context"/>
+<circle cx="446.8" cy="310" r="4" class="context"/>
+<line x1="353.1" y1="310" x2="427.3" y2="310" class="accent-line"/>
+<circle cx="388.5" cy="310" r="5" class="accent"/>
+<text x="852" y="314" class="ink2" text-anchor="end">3.9</text>
+<text x="238" y="334" class="ink2" text-anchor="end">es/cv/spain_north · WER</text>
+<circle cx="592.6" cy="330" r="4" class="context"/>
+<circle cx="408.9" cy="330" r="4" class="context"/>
+<circle cx="425.6" cy="330" r="4" class="context"/>
+<circle cx="483.3" cy="330" r="4" class="context"/>
+<line x1="359" y1="330" x2="407.4" y2="330" class="accent-line"/>
+<circle cx="382.1" cy="330" r="5" class="accent"/>
+<text x="852" y="334" class="ink2" text-anchor="end">3.7</text>
+<text x="238" y="354" class="ink2" text-anchor="end">es/cv/spain_south · WER</text>
+<circle cx="739.1" cy="350" r="4" class="context"/>
+<circle cx="512.7" cy="350" r="4" class="context"/>
+<circle cx="580.6" cy="350" r="4" class="context"/>
+<circle cx="462.8" cy="350" r="4" class="context"/>
+<line x1="392.1" y1="350" x2="475.5" y2="350" class="accent-line"/>
+<circle cx="432.7" cy="350" r="5" class="accent"/>
+<text x="852" y="354" class="ink2" text-anchor="end">5.1</text>
+<text x="238" y="374" class="ink2" text-anchor="end">es-419/fleurs · WER</text>
+<circle cx="487.8" cy="370" r="4" class="context"/>
+<circle cx="356.1" cy="370" r="4" class="context"/>
+<circle cx="411.8" cy="370" r="4" class="context"/>
+<circle cx="353.2" cy="370" r="4" class="context"/>
+<line x1="327.5" y1="370" x2="357.6" y2="370" class="accent-line"/>
+<circle cx="342.1" cy="370" r="5" class="accent"/>
+<text x="852" y="374" class="ink2" text-anchor="end">2.6</text>
+<text x="238" y="394" class="ink2" text-anchor="end">es/slr/ar · WER</text>
+<circle cx="438.9" cy="390" r="4" class="context"/>
+<circle cx="340.7" cy="390" r="4" class="context"/>
+<circle cx="407.1" cy="390" r="4" class="context"/>
+<circle cx="362.6" cy="390" r="4" class="context"/>
+<line x1="324.1" y1="390" x2="360.1" y2="390" class="accent-line"/>
+<circle cx="341.1" cy="390" r="4" class="hollow accent"/>
+<text x="852" y="394" class="ink2" text-anchor="end">2.5</text>
+<text x="238" y="414" class="ink2" text-anchor="end">es/slr/cl · WER</text>
+<circle cx="460.6" cy="410" r="4" class="context"/>
+<circle cx="353.6" cy="410" r="4" class="context"/>
+<circle cx="410.7" cy="410" r="4" class="context"/>
+<circle cx="361.2" cy="410" r="4" class="context"/>
+<line x1="306.8" y1="410" x2="361.3" y2="410" class="accent-line"/>
+<circle cx="331.1" cy="410" r="4" class="hollow accent"/>
+<text x="852" y="414" class="ink2" text-anchor="end">2.3</text>
+<text x="238" y="434" class="ink2" text-anchor="end">es/slr/co · WER</text>
+<circle cx="512.2" cy="430" r="4" class="context"/>
+<circle cx="356.5" cy="430" r="4" class="context"/>
+<circle cx="422.1" cy="430" r="4" class="context"/>
+<circle cx="366.9" cy="430" r="4" class="context"/>
+<line x1="320.8" y1="430" x2="357" y2="430" class="accent-line"/>
+<circle cx="337.9" cy="430" r="4" class="hollow accent"/>
+<text x="852" y="434" class="ink2" text-anchor="end">2.5</text>
+<text x="238" y="454" class="ink2" text-anchor="end">es/slr/pe · WER</text>
+<circle cx="431.9" cy="450" r="4" class="context"/>
+<circle cx="338.8" cy="450" r="4" class="context"/>
+<circle cx="380.2" cy="450" r="4" class="context"/>
+<circle cx="341.5" cy="450" r="4" class="context"/>
+<line x1="299.4" y1="450" x2="326.7" y2="450" class="accent-line"/>
+<circle cx="312.3" cy="450" r="4" class="hollow accent"/>
+<text x="852" y="454" class="ink2" text-anchor="end">1.7</text>
+<text x="238" y="474" class="ink2" text-anchor="end">es/slr/ve · WER</text>
+<circle cx="456.7" cy="470" r="4" class="context"/>
+<circle cx="340.1" cy="470" r="4" class="context"/>
+<circle cx="399" cy="470" r="4" class="context"/>
+<circle cx="354.5" cy="470" r="4" class="context"/>
+<line x1="319.5" y1="470" x2="347.2" y2="470" class="accent-line"/>
+<circle cx="333.4" cy="470" r="4" class="hollow accent"/>
+<text x="852" y="474" class="ink2" text-anchor="end">2.3</text>
+<text x="0" y="524" class="ink" text-anchor="start" font-weight="600">Korean</text>
+<line x1="250" y1="532" x2="250" y2="578" class="axis"/>
+<text x="250" y="591" class="muted" text-anchor="middle" font-size="11">0</text>
+<line x1="357.6" y1="532" x2="357.6" y2="578" class="grid"/>
+<text x="357.6" y="591" class="muted" text-anchor="middle" font-size="11">2.5</text>
+<line x1="465.2" y1="532" x2="465.2" y2="578" class="grid"/>
+<text x="465.2" y="591" class="muted" text-anchor="middle" font-size="11">5</text>
+<line x1="572.8" y1="532" x2="572.8" y2="578" class="grid"/>
+<text x="572.8" y="591" class="muted" text-anchor="middle" font-size="11">7.5</text>
+<line x1="680.4" y1="532" x2="680.4" y2="578" class="grid"/>
+<text x="680.4" y="591" class="muted" text-anchor="middle" font-size="11">10</text>
+<line x1="788" y1="532" x2="788" y2="578" class="grid"/>
+<text x="788" y="591" class="muted" text-anchor="middle" font-size="11">12.5</text>
+<text x="238" y="550" class="ink2" text-anchor="end">ko-kr/smassive · CER</text>
+<circle cx="763.4" cy="546" r="4" class="context"/>
+<circle cx="508.6" cy="546" r="4" class="context"/>
+<circle cx="533.5" cy="546" r="4" class="context"/>
+<circle cx="524.1" cy="546" r="4" class="context"/>
+<line x1="370.6" y1="546" x2="479.7" y2="546" class="accent-line"/>
+<circle cx="417.8" cy="546" r="5" class="accent"/>
+<text x="852" y="550" class="ink2" text-anchor="end">3.9</text>
+<text x="238" y="570" class="ink2" text-anchor="end">ko/fleurs · CER</text>
+<circle cx="499.6" cy="566" r="4" class="context"/>
+<circle cx="382.3" cy="566" r="4" class="context"/>
+<circle cx="397.6" cy="566" r="4" class="context"/>
+<circle cx="420.6" cy="566" r="4" class="context"/>
+<line x1="335.8" y1="566" x2="402.7" y2="566" class="accent-line"/>
+<circle cx="366.9" cy="566" r="5" class="accent"/>
+<text x="852" y="570" class="ink2" text-anchor="end">2.7</text>
+<text x="0" y="620" class="ink" text-anchor="start" font-weight="600">French</text>
+<line x1="250" y1="628" x2="250" y2="674" class="axis"/>
+<text x="250" y="687" class="muted" text-anchor="middle" font-size="11">0</text>
+<line x1="384.5" y1="628" x2="384.5" y2="674" class="grid"/>
+<text x="384.5" y="687" class="muted" text-anchor="middle" font-size="11">5</text>
+<line x1="519" y1="628" x2="519" y2="674" class="grid"/>
+<text x="519" y="687" class="muted" text-anchor="middle" font-size="11">10</text>
+<line x1="653.5" y1="628" x2="653.5" y2="674" class="grid"/>
+<text x="653.5" y="687" class="muted" text-anchor="middle" font-size="11">15</text>
+<line x1="788" y1="628" x2="788" y2="674" class="grid"/>
+<text x="788" y="687" class="muted" text-anchor="middle" font-size="11">20</text>
+<text x="238" y="646" class="ink2" text-anchor="end">fr-fr/smassive · WER</text>
+<circle cx="716.7" cy="642" r="4" class="context"/>
+<circle cx="475.3" cy="642" r="4" class="context"/>
+<circle cx="489.1" cy="642" r="4" class="context"/>
+<circle cx="503.7" cy="642" r="4" class="context"/>
+<line x1="417.5" y1="642" x2="469.1" y2="642" class="accent-line"/>
+<circle cx="441.9" cy="642" r="5" class="accent"/>
+<text x="852" y="646" class="ink2" text-anchor="end">7.1</text>
+<text x="238" y="666" class="ink2" text-anchor="end">fr/fleurs · WER</text>
+<circle cx="670.5" cy="662" r="4" class="context"/>
+<circle cx="433.6" cy="662" r="4" class="context"/>
+<circle cx="437.9" cy="662" r="4" class="context"/>
+<circle cx="481.6" cy="662" r="4" class="context"/>
+<line x1="381.8" y1="662" x2="431.4" y2="662" class="accent-line"/>
+<circle cx="405.2" cy="662" r="5" class="accent"/>
+<text x="852" y="666" class="ink2" text-anchor="end">5.8</text>
+<text x="0" y="716" class="ink" text-anchor="start" font-weight="600">Portuguese (Portugal)</text>
+<line x1="250" y1="724" x2="250" y2="750" class="axis"/>
+<text x="250" y="763" class="muted" text-anchor="middle" font-size="11">0</text>
+<line x1="357.6" y1="724" x2="357.6" y2="750" class="grid"/>
+<text x="357.6" y="763" class="muted" text-anchor="middle" font-size="11">5</text>
+<line x1="465.2" y1="724" x2="465.2" y2="750" class="grid"/>
+<text x="465.2" y="763" class="muted" text-anchor="middle" font-size="11">10</text>
+<line x1="572.8" y1="724" x2="572.8" y2="750" class="grid"/>
+<text x="572.8" y="763" class="muted" text-anchor="middle" font-size="11">15</text>
+<line x1="680.4" y1="724" x2="680.4" y2="750" class="grid"/>
+<text x="680.4" y="763" class="muted" text-anchor="middle" font-size="11">20</text>
+<line x1="788" y1="724" x2="788" y2="750" class="grid"/>
+<text x="788" y="763" class="muted" text-anchor="middle" font-size="11">25</text>
+<text x="238" y="742" class="ink2" text-anchor="end">pt-pt/smassive · WER</text>
+<circle cx="717.8" cy="738" r="4" class="context"/>
+<circle cx="404.4" cy="738" r="4" class="context"/>
+<circle cx="599.7" cy="738" r="4" class="context"/>
+<circle cx="412" cy="738" r="4" class="context"/>
+<line x1="384.9" y1="738" x2="460.8" y2="738" class="accent-line"/>
+<circle cx="419.6" cy="738" r="5" class="accent"/>
+<text x="852" y="742" class="ink2" text-anchor="end">7.9</text>
+<text x="0" y="792" class="ink" text-anchor="start" font-weight="600">Portuguese (Brazil)</text>
+<line x1="250" y1="800" x2="250" y2="826" class="axis"/>
+<text x="250" y="839" class="muted" text-anchor="middle" font-size="11">0</text>
+<line x1="357.6" y1="800" x2="357.6" y2="826" class="grid"/>
+<text x="357.6" y="839" class="muted" text-anchor="middle" font-size="11">2</text>
+<line x1="465.2" y1="800" x2="465.2" y2="826" class="grid"/>
+<text x="465.2" y="839" class="muted" text-anchor="middle" font-size="11">4</text>
+<line x1="572.8" y1="800" x2="572.8" y2="826" class="grid"/>
+<text x="572.8" y="839" class="muted" text-anchor="middle" font-size="11">6</text>
+<line x1="680.4" y1="800" x2="680.4" y2="826" class="grid"/>
+<text x="680.4" y="839" class="muted" text-anchor="middle" font-size="11">8</text>
+<line x1="788" y1="800" x2="788" y2="826" class="grid"/>
+<text x="788" y="839" class="muted" text-anchor="middle" font-size="11">10</text>
+<text x="238" y="818" class="ink2" text-anchor="end">pt-br/fleurs · WER</text>
+<circle cx="750.9" cy="814" r="4" class="context"/>
+<circle cx="573.1" cy="814" r="4" class="context"/>
+<circle cx="687.6" cy="814" r="4" class="context"/>
+<circle cx="565.6" cy="814" r="4" class="context"/>
+<line x1="503.9" y1="814" x2="618.6" y2="814" class="accent-line"/>
+<circle cx="557.8" cy="814" r="5" class="accent"/>
+<text x="852" y="818" class="ink2" text-anchor="end">5.7</text>
+<text x="0" y="868" class="ink" text-anchor="start" font-weight="600">Taiwan Mandarin</text>
+<line x1="250" y1="876" x2="250" y2="902" class="axis"/>
+<text x="250" y="915" class="muted" text-anchor="middle" font-size="11">0</text>
+<line x1="384.5" y1="876" x2="384.5" y2="902" class="grid"/>
+<text x="384.5" y="915" class="muted" text-anchor="middle" font-size="11">5</text>
+<line x1="519" y1="876" x2="519" y2="902" class="grid"/>
+<text x="519" y="915" class="muted" text-anchor="middle" font-size="11">10</text>
+<line x1="653.5" y1="876" x2="653.5" y2="902" class="grid"/>
+<text x="653.5" y="915" class="muted" text-anchor="middle" font-size="11">15</text>
+<line x1="788" y1="876" x2="788" y2="902" class="grid"/>
+<text x="788" y="915" class="muted" text-anchor="middle" font-size="11">20</text>
+<text x="238" y="894" class="ink2" text-anchor="end">zh-tw/cv · CER</text>
+<circle cx="771.6" cy="890" r="4" class="context"/>
+<circle cx="498.7" cy="890" r="4" class="context"/>
+<circle cx="543.5" cy="890" r="4" class="context"/>
+<circle cx="413.4" cy="890" r="4" class="context"/>
+<line x1="326.6" y1="890" x2="362" y2="890" class="accent-line"/>
+<circle cx="343.5" cy="890" r="5" class="accent"/>
+<text x="852" y="894" class="ink2" text-anchor="end">3.5</text>
+<text x="0" y="944" class="ink" text-anchor="start" font-weight="600">English (the control)</text>
+<line x1="250" y1="952" x2="250" y2="1018" class="axis"/>
+<text x="250" y="1031" class="muted" text-anchor="middle" font-size="11">0</text>
+<line x1="384.5" y1="952" x2="384.5" y2="1018" class="grid"/>
+<text x="384.5" y="1031" class="muted" text-anchor="middle" font-size="11">5</text>
+<line x1="519" y1="952" x2="519" y2="1018" class="grid"/>
+<text x="519" y="1031" class="muted" text-anchor="middle" font-size="11">10</text>
+<line x1="653.5" y1="952" x2="653.5" y2="1018" class="grid"/>
+<text x="653.5" y="1031" class="muted" text-anchor="middle" font-size="11">15</text>
+<line x1="788" y1="952" x2="788" y2="1018" class="grid"/>
+<text x="788" y="1031" class="muted" text-anchor="middle" font-size="11">20</text>
+<text x="238" y="970" class="ink2" text-anchor="end">en/slurp/native · WER</text>
+<circle cx="709.7" cy="966" r="4" class="context"/>
+<circle cx="579.4" cy="966" r="4" class="context"/>
+<circle cx="613.8" cy="966" r="4" class="context"/>
+<circle cx="581.9" cy="966" r="4" class="context"/>
+<line x1="505.5" y1="966" x2="600.8" y2="966" class="accent-line"/>
+<circle cx="549.3" cy="966" r="5" class="accent"/>
+<text x="852" y="970" class="ink2" text-anchor="end">11.1</text>
+<text x="238" y="990" class="ink2" text-anchor="end">en/slurp/nonnative · WER</text>
+<circle cx="732.5" cy="986" r="4" class="context"/>
+<circle cx="522.7" cy="986" r="4" class="context"/>
+<circle cx="508.3" cy="986" r="4" class="context"/>
+<circle cx="500.9" cy="986" r="4" class="context"/>
+<line x1="485.4" y1="986" x2="553.5" y2="986" class="accent-line"/>
+<circle cx="516" cy="986" r="5" class="accent"/>
+<text x="852" y="990" class="ink2" text-anchor="end">9.9</text>
+<text x="238" y="1010" class="ink2" text-anchor="end">en/fleurs · WER</text>
+<circle cx="424.6" cy="1006" r="4" class="context"/>
+<circle cx="358.7" cy="1006" r="4" class="context"/>
+<circle cx="367.3" cy="1006" r="4" class="context"/>
+<circle cx="362.2" cy="1006" r="4" class="context"/>
+<line x1="321.4" y1="1006" x2="346.4" y2="1006" class="accent-line"/>
+<circle cx="333.5" cy="1006" r="5" class="accent"/>
+<text x="852" y="1010" class="ink2" text-anchor="end">3.1</text>
+<text x="0" y="1060" class="ink" text-anchor="start" font-weight="600">Mandarin–English code-switching, CER</text>
+<line x1="250" y1="1068" x2="250" y2="1094" class="axis"/>
+<text x="250" y="1107" class="muted" text-anchor="middle" font-size="11">0</text>
+<line x1="357.6" y1="1068" x2="357.6" y2="1094" class="grid"/>
+<text x="357.6" y="1107" class="muted" text-anchor="middle" font-size="11">5</text>
+<line x1="465.2" y1="1068" x2="465.2" y2="1094" class="grid"/>
+<text x="465.2" y="1107" class="muted" text-anchor="middle" font-size="11">10</text>
+<line x1="572.8" y1="1068" x2="572.8" y2="1094" class="grid"/>
+<text x="572.8" y="1107" class="muted" text-anchor="middle" font-size="11">15</text>
+<line x1="680.4" y1="1068" x2="680.4" y2="1094" class="grid"/>
+<text x="680.4" y="1107" class="muted" text-anchor="middle" font-size="11">20</text>
+<line x1="788" y1="1068" x2="788" y2="1094" class="grid"/>
+<text x="788" y="1107" class="muted" text-anchor="middle" font-size="11">25</text>
+<text x="238" y="1086" class="ink2" text-anchor="end">zh-en/ascend/zh · CER</text>
+<circle cx="680.6" cy="1082" r="4" class="context"/>
+<circle cx="553.9" cy="1082" r="4" class="context"/>
+<circle cx="584.4" cy="1082" r="4" class="context"/>
+<circle cx="413.8" cy="1082" r="4" class="context"/>
+<line x1="348.1" y1="1082" x2="438.2" y2="1082" class="accent-line"/>
+<circle cx="405.5" cy="1082" r="4" class="hollow accent"/>
+<text x="852" y="1086" class="ink2" text-anchor="end">7.2</text>
+<text x="0" y="1136" class="ink" text-anchor="start" font-weight="600">Mandarin–English code-switching, WER</text>
+<line x1="250" y1="1144" x2="250" y2="1170" class="axis"/>
+<text x="250" y="1183" class="muted" text-anchor="middle" font-size="11">0</text>
+<line x1="357.6" y1="1144" x2="357.6" y2="1170" class="grid"/>
+<text x="357.6" y="1183" class="muted" text-anchor="middle" font-size="11">20</text>
+<line x1="465.2" y1="1144" x2="465.2" y2="1170" class="grid"/>
+<text x="465.2" y="1183" class="muted" text-anchor="middle" font-size="11">40</text>
+<line x1="572.8" y1="1144" x2="572.8" y2="1170" class="grid"/>
+<text x="572.8" y="1183" class="muted" text-anchor="middle" font-size="11">60</text>
+<line x1="680.4" y1="1144" x2="680.4" y2="1170" class="grid"/>
+<text x="680.4" y="1183" class="muted" text-anchor="middle" font-size="11">80</text>
+<line x1="788" y1="1144" x2="788" y2="1170" class="grid"/>
+<text x="788" y="1183" class="muted" text-anchor="middle" font-size="11">100</text>
+<text x="238" y="1162" class="ink2" text-anchor="end">zh-en/ascend/en · WER</text>
+<circle cx="752.2" cy="1158" r="4" class="context"/>
+<circle cx="758.2" cy="1158" r="4" class="context"/>
+<circle cx="675" cy="1158" r="4" class="context"/>
+<circle cx="393.6" cy="1158" r="4" class="context"/>
+<line x1="345.6" y1="1158" x2="374.9" y2="1158" class="accent-line"/>
+<circle cx="362.2" cy="1158" r="4" class="hollow accent"/>
+<text x="852" y="1162" class="ink2" text-anchor="end">20.9</text>
+<text x="0" y="1212" class="ink" text-anchor="start" font-weight="600">Mandarin–English code-switching, MER</text>
+<line x1="250" y1="1220" x2="250" y2="1246" class="axis"/>
+<text x="250" y="1259" class="muted" text-anchor="middle" font-size="11">0</text>
+<line x1="357.6" y1="1220" x2="357.6" y2="1246" class="grid"/>
+<text x="357.6" y="1259" class="muted" text-anchor="middle" font-size="11">10</text>
+<line x1="465.2" y1="1220" x2="465.2" y2="1246" class="grid"/>
+<text x="465.2" y="1259" class="muted" text-anchor="middle" font-size="11">20</text>
+<line x1="572.8" y1="1220" x2="572.8" y2="1246" class="grid"/>
+<text x="572.8" y="1259" class="muted" text-anchor="middle" font-size="11">30</text>
+<line x1="680.4" y1="1220" x2="680.4" y2="1246" class="grid"/>
+<text x="680.4" y="1259" class="muted" text-anchor="middle" font-size="11">40</text>
+<line x1="788" y1="1220" x2="788" y2="1246" class="grid"/>
+<text x="788" y="1259" class="muted" text-anchor="middle" font-size="11">50</text>
+<text x="238" y="1238" class="ink2" text-anchor="end">zh-en/ascend/mixed · MER</text>
+<circle cx="689.5" cy="1234" r="4" class="context"/>
+<circle cx="543.1" cy="1234" r="4" class="context"/>
+<circle cx="638" cy="1234" r="4" class="context"/>
+<circle cx="386.6" cy="1234" r="4" class="context"/>
+<line x1="357.3" y1="1234" x2="394.7" y2="1234" class="accent-line"/>
+<circle cx="372.9" cy="1234" r="4" class="hollow accent"/>
+<text x="852" y="1238" class="ink2" text-anchor="end">11.4</text>
+<text x="0" y="1288" class="ink" text-anchor="start" font-weight="600">Mandarin, mainland (comparison only)</text>
+<line x1="250" y1="1296" x2="250" y2="1342" class="axis"/>
+<text x="250" y="1355" class="muted" text-anchor="middle" font-size="11">0</text>
+<line x1="357.6" y1="1296" x2="357.6" y2="1342" class="grid"/>
+<text x="357.6" y="1355" class="muted" text-anchor="middle" font-size="11">5</text>
+<line x1="465.2" y1="1296" x2="465.2" y2="1342" class="grid"/>
+<text x="465.2" y="1355" class="muted" text-anchor="middle" font-size="11">10</text>
+<line x1="572.8" y1="1296" x2="572.8" y2="1342" class="grid"/>
+<text x="572.8" y="1355" class="muted" text-anchor="middle" font-size="11">15</text>
+<line x1="680.4" y1="1296" x2="680.4" y2="1342" class="grid"/>
+<text x="680.4" y="1355" class="muted" text-anchor="middle" font-size="11">20</text>
+<line x1="788" y1="1296" x2="788" y2="1342" class="grid"/>
+<text x="788" y="1355" class="muted" text-anchor="middle" font-size="11">25</text>
+<text x="238" y="1314" class="ink2" text-anchor="end">zh/cv · CER</text>
+<circle cx="697" cy="1310" r="4" class="context"/>
+<circle cx="515.8" cy="1310" r="4" class="context"/>
+<circle cx="548" cy="1310" r="4" class="context"/>
+<circle cx="383.2" cy="1310" r="4" class="context"/>
+<line x1="339" y1="1310" x2="370.7" y2="1310" class="accent-line"/>
+<circle cx="353.7" cy="1310" r="5" class="accent"/>
+<text x="852" y="1314" class="ink2" text-anchor="end">4.8</text>
+<text x="238" y="1334" class="ink2" text-anchor="end">zh/fleurs · CER</text>
+<circle cx="459.5" cy="1330" r="4" class="context"/>
+<circle cx="347.2" cy="1330" r="4" class="context"/>
+<circle cx="363.4" cy="1330" r="4" class="context"/>
+<circle cx="345.2" cy="1330" r="4" class="context"/>
+<line x1="320.6" y1="1330" x2="347.4" y2="1330" class="accent-line"/>
+<circle cx="333.5" cy="1330" r="5" class="accent"/>
+<text x="852" y="1334" class="ink2" text-anchor="end">3.9</text>
+</g>
+</svg>

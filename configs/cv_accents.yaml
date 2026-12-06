@@ -1,0 +1,166 @@
+# Common Voice accent labels -> buckets, one map per locale that has accent slices
+# (docs/DATA.md explains). Only Spanish has accent slices so far; another
+# locale's are a new entry under `locales`.
+#
+# Labels are speakers' self-reported accents from their profile, joined by "|" in the data.
+# A contributor can pick one of Common Voice's predefined accents or type a label of their
+# own.
+#   predefined: Common Voice's own labels (its accent seed data), in clear.
+#   typed:      labels contributors typed, each as the SHA-256 of its exact text (UTF-8, as
+#               the data spells it). No text a contributor typed is in this repo: the
+#               build hashes a label that is not predefined and looks the digest up here.
+#
+# Every label found in train, dev or test must be listed: an unmapped label stops the build,
+# which prints it on the machine that holds the data, with its counts and its digest.
+# `uv run asr-eval data accents es` lists every label with its bucket and digest. Add a new
+# typed label by its digest, never by its text: only the predefined labels may stand in
+# clear here.
+#
+# A clip's bucket: the regional buckets of its labels, ignoring `other`.
+#   no label -> "unlabeled"; only `other` labels -> "other"; one region -> that bucket;
+#   two or more regions -> "multiple" (left out of the accent slices, but counted).
+release: cv-corpus-27.0-2026-09-11
+separator: "|"
+locales:
+  es:
+    buckets:
+      # Typed labels are mapped by one conservative rule: a label gets a region only when it
+      # names a country or area that falls inside exactly one predefined bucket, by the
+      # predefined labels' own country lists. So a label that names Colombia alone is andino
+      # (only the Caribbean coast of Colombia is in the Caribbean list), and one that names
+      # Venezuela or Panama alone is caribe. Anything else is `other`: neutral, non-native or
+      # ambiguous labels, the US, and Spain's bilingual regions (Catalonia, Valencia, the
+      # Balearics, Galicia), which the predefined Spain lists leave out.
+      mexico:
+        predefined:
+          - "México"
+        typed:
+          - 283c7eff3e8ebd395bf05a5edb23558c5e6b27f426b943df8a54a4cab9a60fe7
+          - 2d26177a7a2e534efc885c2b5d49c1bacf11d9bb3c81d227ab9353ef782d2921
+          - 39581dec75e10e6ebedfc1d9aba94a6129ddf177402380e431261ced8ed00188
+          - 53c4f1980241e991af05f170b91e775caf4ab74fbb481b53582e1774162c755c
+          - 5b3fd9d48dce77d9d6cff734198678f39c3219f22324e3bf1e32ba83028761c9
+          - 8befd543b4c405540abb6f566967e323031e39d35165c9ad34863ab3fef72ccd
+          - 9a3cb22625ceaeab1ac61ed7f8db78e3ce193c63192df822c6b6a5ecd22d080c
+          - b153f955bb10b73a89a115b415408c30fb3d9912485e82910e96b00f18a707fe
+          - b1a940502acadb823075d70df29bb1eabec14e7a884c9dd1a4d1acacc6fc22b1
+          - e16b2f13ba6826552a2e70a290661efe5d2e90d3e8e88a5d969a529f616664cc
+          - fb914add3e85bf8301f2124792760d1b4186715ea9f8eabc812a55e9743979d6
+      caribe:
+        predefined:
+          - "Caribe: Cuba, Venezuela, Puerto Rico, República Dominicana, Panamá, Colombia caribeña, México caribeño, Costa del golfo de México"
+        typed:
+          - 0d0b4e41022259f081e7ed941aabf8f4ed12fac2ee44d560fec1aeb564f6c9e6
+          - 7b08a5c99332afc0476920ad5fa9aa28010c6a48e5f56f516c48dcbc003fbaa6
+          - 83749c5ce4d32ca4be5d978398011dedbabd3fffb4fb151630d6a3230e4b6d57
+          - 9280d8f03117d7b04318ebeae2e04f426f8ce8611b3c080862955757b5e09a71
+          - d9464df5c9a1b863180731315cc4f33f7f3a91d18844756d1a5b2d6b937cf446
+          - f64ff1837f1845a6870260b3de5589558c68df6d70700131846ad8ecd17b8131
+      andino:
+        predefined:
+          - "Andino-Pacífico: Colombia, Perú, Ecuador, oeste de Bolivia y Venezuela andina"
+        typed:
+          - 206e158c3379d7c7783b18e9b25f0e366d7c318d4eddb5136a8aef74ee7b7236
+          - 26baa8c809471674f9c727bc486a5704e6c3bd0b29a95272b44d7c4403aab52b
+          - a633fd8942708789a12b416f3cfb873b811e002cd09b4c65cb5a53a9d20e1fc0
+          - ad0f234feb6d0a3a8fa1dcf54c9d14efe5b6c4f7487770a0423caa185c27e19f
+          - b691f7cbd57579e3bab12a937aeca5e9e950bcc56b04b427d0509948bfc72870
+          - c91bd9c288c0a7c5ca1bb807cbd5d89c5ab33764862eb46808417733da2af873
+          - cf76be06c50ffa4e104c355da7e8f0d31435d2994befdbf3be62439958d89ea5
+          - df8259199dbc630229263c7c1ee18bb77be6c11298421e7386e9b3ee3994e8ab
+          - e15b10e9bf1816c99af636dd9dbd268142daffc76bfe9991215cd76cc6cd9221
+          - e5640e0407cc38c3acbb70812b97d23948c1c3adc059c3e9c38fb30f0afd1559
+          - e5d83427154641e567118df1eaf2d4316a39166bd92c63cb01705d57d9f64f27
+          - ea8a20676368e3c0b5d55cf826aebad6d2607eb4d12550d8783b1c42ccdb94ee
+          - f5ab1ee52cd8a74994efbe8e568a36035b3ddfd8f9cbc3ed5a4040f249bfbf9c
+          - fbdf664f43f5c11cecf920ecd1f0bd940a18dcea3b8d8bf22c308765ce93ab2f
+      rioplatense:
+        predefined:
+          - "Rioplatense: Argentina, Uruguay, este de Bolivia, Paraguay"
+        typed:
+          - 0c245c0ea738f91088ce54e95ab86d478cfb2a26cc1e8deb8d2dacc30f80dbae
+          - 3d530077beec4a3ec5894dda22d522c45c038854357de037c7396fa7313cafe3
+          - 6d5ef9707cfdf029bca9d852ee713075110248d4cc4b94cad5f7da6fb7b3c959
+          - c823b9068387ca27e0b36b78ccb387f4f07dbea8af7a8e5fd72f127307772c9b
+          - eab461f58c9eca91f4184603af2598e4c05fb36f61874e02c5fd1e1012d9f0be
+      chileno:
+        predefined:
+          - "Chileno: Chile, Cuyo"
+        typed:
+          - 4168b4174a6bd5d5e940049f48dcdc428ba6b31dcef09d38faf025116ebe6c9d
+      centroamerica:
+        predefined:
+          - "América central"
+        typed:
+          - 121a932df2c6041bb2733446735084e8f4e960cc0ae7bd208e62d6b7d7e47936
+          - 45a15a2470e1d1824536af27f81455818ddfc5c4b353080918b24d0bdde02e0b
+          - 74a4bb9321cb29f3de476770996f3e4703547b496f4c10c759ceeeef125e193b
+          - a298bbce3c6b9eda0fece6455311e8b58c8c4a4ba8fb2036b01bc26775f64614
+          - b729589f011cdf1669dbdc5e8d2e3b52e8fbd5aea7c429963392ec492cbf072e
+      # "Spain north": northern and central peninsular Spanish.
+      spain_north:
+        predefined:
+          - "España: Norte peninsular (Asturias, Castilla y León, Cantabria, País Vasco, Navarra, Aragón, La Rioja, Guadalajara, Cuenca)"
+          - "España: Centro-Sur peninsular (Madrid, Toledo, Castilla-La Mancha)"
+      # "Spain south": southern peninsular (Andalusian-type) Spanish and Canarian.
+      spain_south:
+        predefined:
+          - "España: Sur peninsular (Andalucia, Extremadura, Murcia)"
+          - "España: Islas Canarias"
+      filipinas:  # 3 speakers in the whole release: a bucket, not a slice
+        predefined:
+          - "Español de Filipinas"
+      other:  # typed labels that name no single predefined region
+        typed:
+          - 062dda15f8838576019a50b01bdf29cc5046008bbfcfaa292350ccd382b51ec9
+          - 06b2d72d63c9f690c92262daf28f1012a09feaedef0dcf1a3aeb42fd3df49175
+          - 0b4809461ac19c007cd8741005d945d0160beef8421873dcb830e7da003f7c65
+          - 0baaf6f25d1c5da82d9e4a3229cd45bd99e151c41dce518d7c7e526d86283f24
+          - 0d0fe3f1e1664c8ed8843c514d35ed08a2942a283904dcf55032397a29b6fd81
+          - 16a172a3970dc8b3614adfa7a4ba5ddf200eb3cf4edff12a8ff1a12612e0329d
+          - 19288f4b1e3df8c1f39d461fc5241533d49ae9643959253c8ccd2e6c9f3412cc
+          - 1c2c144409f3aadb6f30fe4779b9781aa34f6e78dd90d557c13fc58ff8277534
+          - 1c39f9ef087a07eb300f62fd3bf4c914cc2e959b30ad824ef81ca3a4d8c18842
+          - 20d1a5eb0b1a7bc0405a45d21b7b81d1e262b81bdff7f5f87712035893a0455c
+          - 21bd4fec0b7bdf4b4a5a38d42639b0982f112b843c45032d5d32c88d970706bb
+          - 261ad19ed05d4b5abf0a59361cfa094c6e7ee7eafbc92e3f5d0ba18cbcbe29b1
+          - 2b3808601ad4ed8a651fbf18384dc599a3ad1672585a6dc2fa55162167509e52
+          - 2b42f70de7f41739f70035cca0def0a1701db204ae45b93ba1118ee71a1e2507
+          - 2bc00b92bb50d6de92f1393ee6c99a3a3483367c832920edd1e999469be8ef74
+          - 2e4f48ca242e0783a1378c1b58a687b5021381dcd39724b6daed296ebec8d5d8
+          - 33758a6bfba2f854d794cf4afa39b12907e99dc1509cd8f6f48d4f0efbeaa997
+          - 39cef917aa60e35d2b30187ec96dd3233879994079b198d0af23a545817a1de1
+          - 3b7e3b28022b76e7cad794bec34a2480f06ec792de8e014f1d6ee76f88dd58fb
+          - 4b80ca623e392e759522f36fcc4ea7893b68f1fb3f5ade191ed82c9ba1e4578c
+          - 50270c12c086cb3616ad7f7b98199589b7bb8f181dfd0d6dbf887b4b1a2552c0
+          - 5ab0526b0972a48ecce6c4a20000d9275b216902154d88a8f283bf5c57ffeb46
+          - 621015a2330280d32ef8e78e6dd001cdad04308dedf5244941b17d18513785ed
+          - 6641c5a7ff9f56ef2baceefb41d9906583b9816a7b3e9c4c23773646be584caf
+          - 6f424303fa128a066aeeab07825892f4db33b65f8b342f9b0aab377b7293a2c7
+          - 725645fdb7a6c48c9d7a06c6007755be7410b413360b4727c7111dbbe1634cff
+          - 7840407eb0856b6a7900bb62b6337da2bf68f0b07df331ded08fc71ac597d93e
+          - 785fcdba4e581c0cc1cdd5648591549df7391cac21cce77ce88658ef6ee8c0c0
+          - 7b3454186fbb91400a5434169d86dd7a59f9c1a9e0c9fb0d0693dcab99d6bfd4
+          - 7da8a59851340d2017f24aa7327e57a1a4ee23be913aa159e2c9654e2e2cc8f7
+          - 7e2372f4115c43bac7248772d891df3dbc830a85aa27eeed933688f61c44226c
+          - 864af0daf9d496dc60b60a6235fa7875ac0294d30a1de8a745540ae41a564073
+          - 8806794d16d297624476a19b545223a10f5a07c59e22915a57030c15b52ba964
+          - 895af0f6197f6d73212971f0a8609d1ac11043418dd20d1afbcc32110b969c29
+          - 9cd9739fcac2f700bd02afc4298da63614b251046e455138069a01c49b1f326a
+          - 9dd3ee8fcbc1327a8cb324a52085abd708461ba27e19fe596ae13243d58dcedc
+          - a14fdb3da7e11678080f02b36bbbec5b43e7e5e3772c0471b5b185d82fbe99bd
+          - af6bd7eaf0712f3ba3be09f344f31fde84a9573154a2ee5754fe15ac8ff5a658
+          - b1654d6cc28d4a5bb6338afac36ead0709150a9cf15d46990c97ebb5840ef685
+          - ba118bf7fc9c1aedc1edb28a0aa86e0b43b681f222af6616e13c43be87815b06
+          - bced714535fa65a803f3d21013992d850868c0cc66298a938e2bf70886433347
+          - bf7e078bb26cb0e92994875873a82b510f1ee465e5afe27b07fa0a5750a40a83
+          - c49f64dc1822d6190b997a2e09865e7135ff217b3ccc11c310393b6a8f435f12
+          - c83b6ba46f4807ae266b5f8959221b8b04755ceb656920da2ef17ef59fe9fc05
+          - c8f3056f59c5708f8d6ab57c1d898f69632c0615836a7a29e56f7b797abaf473
+          - cb0d804cddaaa7d9d601cf1bf862b397a20b0f9b5a04612c8c120b17d9ff1cfa
+          - d509e493885298a23c55f83c133e5d725f24dd6cc67cf734baa2c11b220ab809
+          - e237df8a2e101ea0ccb38489d4ae7fba83893b8a943218cbbfb29d1645f71080
+          - e308340d98b88913cadd8b574022d948aa27273ee83cb866e55df16687b34d38
+          - ebb00ae9eb3506f4f09b727181e5e9a724202d5d675a8b030c5784aa70258f25
+          - fed34f0449c27518a2b7c2892633fd9ba80365ff0e5afbd6a80c78afa8877358
+          - fefdb63dbed2622ea36e01426f1486aaa14f7d1d31af6afe549290b43adbb08f

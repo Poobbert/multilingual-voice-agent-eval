@@ -1,0 +1,73 @@
+# How results are resampled and gated, and which normalization rules are frozen
+# (docs/METRICS.md explains each choice).
+
+bootstrap:
+  # Resamples per interval. Gate verdicts depend on the interval's endpoints, and 1,000
+  # leaves visible noise there. Resampling works on per-cluster sums, so this stays fast.
+  resamples: 10000
+  confidence: 0.95  # a percentile interval
+
+gate:  # the release gate: the margin a regression has to stay inside
+  error_rate_margin: 0.05  # relative change in an error rate
+  task_success_margin: 0.02  # absolute change in task success (2 points)
+
+# Edges, in seconds, of the duration buckets that short-utterance slices are also reported
+# by: under 1 s, 1–2, 2–4, 4–8, and 8 or more. Chosen from ASCEND's dev durations.
+duration_buckets_s: [1, 2, 4, 8]
+
+# Frozen normalization rules: one per language at most, the same for every system. A
+# language that is not listed is not frozen yet and uses the default.
+#
+# parentheses: whether the words inside parentheses are dropped (the default, Whisper's
+# convention) or kept, on both the reference and the hypothesis. A rule is frozen from what
+# speakers said in a dev sample that a person listened to
+# (`asr-eval data listen <slice> --where parentheses`), never from which variant gives the
+# lower error rate. The other variant is reported as a sensitivity row.
+# Frozen 2026-12-03 from the dev listening tally (`asr-eval data parentheses-tally`).
+# fr, ja, ko and pt were not judged, and zh-en has no parentheses in its dev references:
+# drop, the default.
+parentheses:
+  en: keep
+  es: keep
+  fr: drop
+  ja: drop
+  ko: drop
+  pt: drop
+  zh: keep_cjk
+  zh-en: drop
+# numbers: how a number written as digits on one side and as words on the other is handled.
+# `normalized` puts the language's number step into the headline row, and `as_written`
+# leaves it out; the other variant is reported beside it. en, es, fr, pt, ja and zh have a
+# step. ko and zh-en have none and can only be `as_written`. Frozen from a person's reading
+# of dev pairs (`asr-eval data numbers-review`): `normalized` with at least 10 pairs judged
+# and at most 1 in 20 of them a "no"; otherwise `as_written`. Until a language is frozen,
+# English is scored with its step and every other language without. A comparison across
+# languages always uses the as-written rows.
+# Frozen 2026-12-03 from the dev reading tally of number pairs (`asr-eval data numbers-tally`).
+# ja and zh were left unanswered, so they are as written; ko and zh-en have no step.
+numbers:
+  en: normalized
+  es: normalized
+  fr: normalized
+  ja: as_written
+  ko: as_written
+  pt: normalized
+  zh: as_written
+  zh-en: as_written
+
+# What each rule above was frozen from: the answers a person gave on dev. A language with
+# no entry was not judged and is on the default. Chinese parentheses were judged by what
+# they hold (`said_cjk`, `said_latin`). A test holds every rule to the rule its tally gives.
+tallies:
+  parentheses:
+    en: {"yes": 20, "no": 5, "unclear": 0}
+    es: {"yes": 27, "no": 2, "unclear": 0}
+  parentheses_by_script:
+    zh:
+      cjk: {"yes": 19, "no": 3, "unclear": 0}
+      latin: {"yes": 13, "no": 33, "unclear": 0}
+  numbers:
+    en: {"yes": 38, "no": 2, "unclear": 0}
+    es: {"yes": 40, "no": 0, "unclear": 0}
+    fr: {"yes": 30, "no": 0, "unclear": 0}
+    pt: {"yes": 24, "no": 0, "unclear": 0}

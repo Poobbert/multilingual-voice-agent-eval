@@ -1,0 +1,3336 @@
+{
+  "baseline": {
+    "fingerprint": "e5409391b7f9b07357aa133e82bff00e88e9922575e4971e9b1463dc995b7426",
+    "hypotheses_sha256": "7cef9fa1b8f41a678df0917735427d3eb16b840dae2f7dec972c1c1a51595386",
+    "kind": "full",
+    "lang": "forced",
+    "model": "whisper-large-v3",
+    "run_id": "20261203-whisper-large-v3-test-forced-e5409391",
+    "variant": null
+  },
+  "candidate": {
+    "fingerprint": "06f61154b19df74a2c8c69068a6aa0ab0a9b1f8ca947b99a8d580586c6e8b012",
+    "hypotheses_sha256": "1fff53465434aa6dd0a8681d213384df39106d022c35d13137a3b94a0b7c57c4",
+    "kind": "full",
+    "lang": "forced",
+    "model": "whisper-small",
+    "run_id": "20261203-whisper-small-test-forced-06f61154",
+    "variant": null
+  },
+  "format": 1,
+  "limit": null,
+  "settings": {
+    "confidence": 0.95,
+    "error_rate_margin": null,
+    "gate": false,
+    "low_n_clusters": 30,
+    "resamples": 10000,
+    "seed": 1234,
+    "targets": []
+  },
+  "slices": {
+    "en/fleurs": {
+      "language": "en",
+      "metric": "wer",
+      "n": {
+        "cluster_kind": "sentence",
+        "clusters": 350,
+        "low_n": false,
+        "scope": null,
+        "utterances": 647
+      },
+      "role": "reported",
+      "rows": [
+        {
+          "baseline": 0.040392938105378855,
+          "candidate": 0.06491722195507316,
+          "delta": {
+            "high": 0.03083371636894045,
+            "low": 0.018855228658834534,
+            "point": 0.024524283849694302
+          },
+          "excludes_zero": true,
+          "name": "wer",
+          "numbers": "normalized",
+          "options": "parentheses=keep,numbers=normalized",
+          "reading": false,
+          "relative": {
+            "high": 0.7913710074285848,
+            "low": 0.4551058623789076,
+            "point": 0.6071428571428571
+          },
+          "resamples": 10000,
+          "role": "primary",
+          "unit": "word"
+        },
+        {
+          "baseline": 0.04376803627868627,
+          "candidate": 0.06795382712656314,
+          "delta": {
+            "high": 0.030469799540027886,
+            "low": 0.018485567808237922,
+            "point": 0.02418579084787687
+          },
+          "excludes_zero": true,
+          "name": "wer_no_number_step",
+          "numbers": "as_written",
+          "options": "parentheses=keep,numbers=as_written",
+          "reading": false,
+          "relative": {
+            "high": 0.724370740422153,
+            "low": 0.41166789000240944,
+            "point": 0.5525902668759811
+          },
+          "resamples": 10000,
+          "role": "sensitivity",
+          "unit": "word"
+        },
+        {
+          "baseline": 0.056726661530919535,
+          "candidate": 0.08284893900133063,
+          "delta": {
+            "high": 0.03249563420204092,
+            "low": 0.020377533835506577,
+            "point": 0.02612227747041109
+          },
+          "excludes_zero": true,
+          "name": "wer_parentheses_drop",
+          "numbers": "normalized",
+          "options": "numbers=normalized",
+          "reading": false,
+          "relative": {
+            "high": 0.6056754194253392,
+            "low": 0.34169084289024315,
+            "point": 0.46049382716049375
+          },
+          "resamples": 10000,
+          "role": "sensitivity",
+          "unit": "word"
+        }
+      ]
+    },
+    "en/slurp/native": {
+      "language": "en",
+      "metric": "wer",
+      "n": {
+        "cluster_kind": "speaker",
+        "clusters": 40,
+        "low_n": false,
+        "scope": null,
+        "utterances": 1356
+      },
+      "role": "reported",
+      "rows": [
+        {
+          "baseline": 0.12245373064835292,
+          "candidate": 0.17087649866138982,
+          "delta": {
+            "high": 0.061913303181139336,
+            "low": 0.03511433741228732,
+            "point": 0.048422768013036896
+          },
+          "excludes_zero": true,
+          "name": "wer",
+          "numbers": "normalized",
+          "options": "parentheses=keep,numbers=normalized",
+          "reading": false,
+          "relative": {
+            "high": 0.49473936500543403,
+            "low": 0.2993096983885534,
+            "point": 0.39543726235741444
+          },
+          "resamples": 10000,
+          "role": "primary",
+          "unit": "word"
+        },
+        {
+          "baseline": 0.14853195164075994,
+          "candidate": 0.195048934945308,
+          "delta": {
+            "high": 0.0591321790458133,
+            "low": 0.03427288206692155,
+            "point": 0.046516983304548065
+          },
+          "excludes_zero": true,
+          "name": "wer_no_number_step",
+          "numbers": "as_written",
+          "options": "parentheses=keep,numbers=as_written",
+          "reading": false,
+          "relative": {
+            "high": 0.39396607124440286,
+            "low": 0.2385435793314501,
+            "point": 0.3131782945736433
+          },
+          "resamples": 10000,
+          "role": "sensitivity",
+          "unit": "word"
+        },
+        {
+          "baseline": 0.12245373064835292,
+          "candidate": 0.17087649866138982,
+          "delta": {
+            "high": 0.061913303181139336,
+            "low": 0.03511433741228732,
+            "point": 0.048422768013036896
+          },
+          "excludes_zero": true,
+          "name": "wer_parentheses_drop",
+          "numbers": "normalized",
+          "options": "numbers=normalized",
+          "reading": false,
+          "relative": {
+            "high": 0.49473936500543403,
+            "low": 0.2993096983885534,
+            "point": 0.39543726235741444
+          },
+          "resamples": 10000,
+          "role": "sensitivity",
+          "unit": "word"
+        }
+      ]
+    },
+    "en/slurp/nonnative": {
+      "language": "en",
+      "metric": "wer",
+      "n": {
+        "cluster_kind": "speaker",
+        "clusters": 52,
+        "low_n": false,
+        "scope": null,
+        "utterances": 1663
+      },
+      "role": "reported",
+      "rows": [
+        {
+          "baseline": 0.0988843329836941,
+          "candidate": 0.1793649280061028,
+          "delta": {
+            "high": 0.15179433010289836,
+            "low": 0.03358488611558584,
+            "point": 0.08048059502240869
+          },
+          "excludes_zero": true,
+          "name": "wer",
+          "numbers": "normalized",
+          "options": "parentheses=keep,numbers=normalized",
+          "reading": false,
+          "relative": {
+            "high": 1.5680794167776755,
+            "low": 0.33389145810035203,
+            "point": 0.8138862102217935
+          },
+          "resamples": 10000,
+          "role": "primary",
+          "unit": "word"
+        },
+        {
+          "baseline": 0.12784439618544047,
+          "candidate": 0.21074497214616184,
+          "delta": {
+            "high": 0.15251715683824169,
+            "low": 0.03692019394562596,
+            "point": 0.08290057596072137
+          },
+          "excludes_zero": true,
+          "name": "wer_no_number_step",
+          "numbers": "as_written",
+          "options": "parentheses=keep,numbers=as_written",
+          "reading": false,
+          "relative": {
+            "high": 1.2193352320675106,
+            "low": 0.28232450609499793,
+            "point": 0.6484490398818317
+          },
+          "resamples": 10000,
+          "role": "sensitivity",
+          "unit": "word"
+        },
+        {
+          "baseline": 0.0988843329836941,
+          "candidate": 0.1793649280061028,
+          "delta": {
+            "high": 0.15179433010289836,
+            "low": 0.03358488611558584,
+            "point": 0.08048059502240869
+          },
+          "excludes_zero": true,
+          "name": "wer_parentheses_drop",
+          "numbers": "normalized",
+          "options": "numbers=normalized",
+          "reading": false,
+          "relative": {
+            "high": 1.5680794167776755,
+            "low": 0.33389145810035203,
+            "point": 0.8138862102217935
+          },
+          "resamples": 10000,
+          "role": "sensitivity",
+          "unit": "word"
+        }
+      ]
+    },
+    "es-419/fleurs": {
+      "language": "es",
+      "metric": "wer",
+      "n": {
+        "cluster_kind": "sentence",
+        "clusters": 348,
+        "low_n": false,
+        "scope": null,
+        "utterances": 907
+      },
+      "role": "reported",
+      "rows": [
+        {
+          "baseline": 0.02568073299780617,
+          "candidate": 0.0662881231986923,
+          "delta": {
+            "high": 0.06247948567976757,
+            "low": 0.02834973375036997,
+            "point": 0.040607390200886134
+          },
+          "excludes_zero": true,
+          "name": "wer",
+          "numbers": "normalized",
+          "options": "parentheses=keep,numbers=normalized",
+          "reading": false,
+          "relative": {
+            "high": 2.5493322787698105,
+            "low": 1.0465413283238394,
+            "point": 1.5812395309882745
+          },
+          "resamples": 10000,
+          "role": "primary",
+          "unit": "word"
+        },
+        {
+          "baseline": 0.024132146083365596,
+          "candidate": 0.06301888415709554,
+          "delta": {
+            "high": 0.06059059216335148,
+            "low": 0.02674185228054577,
+            "point": 0.03888673807372994
+          },
+          "excludes_zero": true,
+          "name": "wer_no_diacritics",
+          "numbers": "normalized",
+          "options": "parentheses=keep,fold_diacritics=True,numbers=normalized",
+          "reading": false,
+          "relative": {
+            "high": 2.6518375241779495,
+            "low": 1.0431112295664535,
+            "point": 1.6114081996434937
+          },
+          "resamples": 10000,
+          "role": "sensitivity",
+          "unit": "word"
+        },
+        {
+          "baseline": 0.0268421731836366,
+          "candidate": 0.06796575902266959,
+          "delta": {
+            "high": 0.06303888792832693,
+            "low": 0.028849091756732767,
+            "point": 0.041123585839032986
+          },
+          "excludes_zero": true,
+          "name": "wer_no_number_step",
+          "numbers": "as_written",
+          "options": "parentheses=keep,numbers=as_written",
+          "reading": false,
+          "relative": {
+            "high": 2.458763079800306,
+            "low": 1.0205719324766946,
+            "point": 1.5320512820512817
+          },
+          "resamples": 10000,
+          "role": "sensitivity",
+          "unit": "word"
+        },
+        {
+          "baseline": 0.04097249551795006,
+          "candidate": 0.08107044470680834,
+          "delta": {
+            "high": 0.062302824306581774,
+            "low": 0.02775246525228027,
+            "point": 0.04009794918885828
+          },
+          "excludes_zero": true,
+          "name": "wer_parentheses_drop",
+          "numbers": "normalized",
+          "options": "numbers=normalized",
+          "reading": false,
+          "relative": {
+            "high": 1.6329823627960969,
+            "low": 0.6254620726781868,
+            "point": 0.9786552828175026
+          },
+          "resamples": 10000,
+          "role": "sensitivity",
+          "unit": "word"
+        }
+      ]
+    },
+    "es-es/smassive": {
+      "language": "es",
+      "metric": "wer",
+      "n": {
+        "cluster_kind": "speaker",
+        "clusters": 81,
+        "low_n": false,
+        "scope": null,
+        "utterances": 735
+      },
+      "role": "reported",
+      "rows": [
+        {
+          "baseline": 0.04665192036999799,
+          "candidate": 0.10134727528654736,
+          "delta": {
+            "high": 0.06586898353365418,
+            "low": 0.0443648860328252,
+            "point": 0.054695354916549366
+          },
+          "excludes_zero": true,
+          "name": "wer",
+          "numbers": "normalized",
+          "options": "parentheses=keep,numbers=normalized",
+          "reading": false,
+          "relative": {
+            "high": 1.5344896736123916,
+            "low": 0.8884661065854281,
+            "point": 1.1724137931034482
+          },
+          "resamples": 10000,
+          "role": "primary",
+          "unit": "word"
+        },
+        {
+          "baseline": 0.0361954554594812,
+          "candidate": 0.08425497687512568,
+          "delta": {
+            "high": 0.0589340438213389,
+            "low": 0.03802588390440388,
+            "point": 0.04805952141564448
+          },
+          "excludes_zero": true,
+          "name": "wer_no_diacritics",
+          "numbers": "normalized",
+          "options": "parentheses=keep,fold_diacritics=True,numbers=normalized",
+          "reading": false,
+          "relative": {
+            "high": 1.8300653594771241,
+            "low": 0.9581346446424692,
+            "point": 1.3277777777777777
+          },
+          "resamples": 10000,
+          "role": "sensitivity",
+          "unit": "word"
+        },
+        {
+          "baseline": 0.06788145774929916,
+          "candidate": 0.11994393271926311,
+          "delta": {
+            "high": 0.06329677980732065,
+            "low": 0.04184264550291271,
+            "point": 0.052062474969963954
+          },
+          "excludes_zero": true,
+          "name": "wer_no_number_step",
+          "numbers": "as_written",
+          "options": "parentheses=keep,numbers=as_written",
+          "reading": false,
+          "relative": {
+            "high": 0.9933126979556579,
+            "low": 0.5795414978475565,
+            "point": 0.7669616519174041
+          },
+          "resamples": 10000,
+          "role": "sensitivity",
+          "unit": "word"
+        },
+        {
+          "baseline": 0.04665192036999799,
+          "candidate": 0.10134727528654736,
+          "delta": {
+            "high": 0.06586898353365418,
+            "low": 0.0443648860328252,
+            "point": 0.054695354916549366
+          },
+          "excludes_zero": true,
+          "name": "wer_parentheses_drop",
+          "numbers": "normalized",
+          "options": "numbers=normalized",
+          "reading": false,
+          "relative": {
+            "high": 1.5344896736123916,
+            "low": 0.8884661065854281,
+            "point": 1.1724137931034482
+          },
+          "resamples": 10000,
+          "role": "sensitivity",
+          "unit": "word"
+        }
+      ]
+    },
+    "es-es/smassive/born-mexico": {
+      "language": "es",
+      "metric": "wer",
+      "n": {
+        "cluster_kind": "speaker",
+        "clusters": 36,
+        "low_n": false,
+        "scope": null,
+        "utterances": 331
+      },
+      "role": "reported",
+      "rows": [
+        {
+          "baseline": 0.0387243735763098,
+          "candidate": 0.08701594533029612,
+          "delta": {
+            "high": 0.06596450740108784,
+            "low": 0.03326899744220543,
+            "point": 0.04829157175398632
+          },
+          "excludes_zero": true,
+          "name": "wer",
+          "numbers": "normalized",
+          "options": "parentheses=keep,numbers=normalized",
+          "reading": false,
+          "relative": {
+            "high": 1.9682539682539681,
+            "low": 0.7747506435006435,
+            "point": 1.2470588235294113
+          },
+          "resamples": 10000,
+          "role": "primary",
+          "unit": "word"
+        },
+        {
+          "baseline": 0.03052391799544419,
+          "candidate": 0.07152619589977222,
+          "delta": {
+            "high": 0.057170579733371314,
+            "low": 0.02681583662876917,
+            "point": 0.041002277904328026
+          },
+          "excludes_zero": true,
+          "name": "wer_no_diacritics",
+          "numbers": "normalized",
+          "options": "parentheses=keep,fold_diacritics=True,numbers=normalized",
+          "reading": false,
+          "relative": {
+            "high": 2.2407407407407405,
+            "low": 0.7845945945945948,
+            "point": 1.3432835820895526
+          },
+          "resamples": 10000,
+          "role": "sensitivity",
+          "unit": "word"
+        },
+        {
+          "baseline": 0.054140127388535034,
+          "candidate": 0.10145586897179254,
+          "delta": {
+            "high": 0.06505189405693115,
+            "low": 0.032394223641443814,
+            "point": 0.047315741583257506
+          },
+          "excludes_zero": true,
+          "name": "wer_no_number_step",
+          "numbers": "as_written",
+          "options": "parentheses=keep,numbers=as_written",
+          "reading": false,
+          "relative": {
+            "high": 1.3048949864498645,
+            "low": 0.5661704104718812,
+            "point": 0.8739495798319328
+          },
+          "resamples": 10000,
+          "role": "sensitivity",
+          "unit": "word"
+        },
+        {
+          "baseline": 0.0387243735763098,
+          "candidate": 0.08701594533029612,
+          "delta": {
+            "high": 0.06596450740108784,
+            "low": 0.03326899744220543,
+            "point": 0.04829157175398632
+          },
+          "excludes_zero": true,
+          "name": "wer_parentheses_drop",
+          "numbers": "normalized",
+          "options": "numbers=normalized",
+          "reading": false,
+          "relative": {
+            "high": 1.9682539682539681,
+            "low": 0.7747506435006435,
+            "point": 1.2470588235294113
+          },
+          "resamples": 10000,
+          "role": "sensitivity",
+          "unit": "word"
+        }
+      ]
+    },
+    "es-es/smassive/born-spain": {
+      "language": "es",
+      "metric": "wer",
+      "n": {
+        "cluster_kind": "speaker",
+        "clusters": 18,
+        "low_n": true,
+        "scope": null,
+        "utterances": 202
+      },
+      "role": "reported",
+      "rows": [
+        {
+          "baseline": 0.04970326409495549,
+          "candidate": 0.11572700296735905,
+          "delta": {
+            "high": 0.0872540315701574,
+            "low": 0.0480382573775556,
+            "point": 0.06602373887240356
+          },
+          "excludes_zero": true,
+          "name": "wer",
+          "numbers": "normalized",
+          "options": "parentheses=keep,numbers=normalized",
+          "reading": false,
+          "relative": {
+            "high": 2.250113636363635,
+            "low": 0.7931034482758622,
+            "point": 1.328358208955224
+          },
+          "resamples": 10000,
+          "role": "primary",
+          "unit": "word"
+        },
+        {
+          "baseline": 0.04154302670623145,
+          "candidate": 0.09940652818991098,
+          "delta": {
+            "high": 0.07932990336176657,
+            "low": 0.03924728717025536,
+            "point": 0.05786350148367953
+          },
+          "excludes_zero": true,
+          "name": "wer_no_diacritics",
+          "numbers": "normalized",
+          "options": "parentheses=keep,fold_diacritics=True,numbers=normalized",
+          "reading": false,
+          "relative": {
+            "high": 2.7084821428571404,
+            "low": 0.7261863992172212,
+            "point": 1.392857142857143
+          },
+          "resamples": 10000,
+          "role": "sensitivity",
+          "unit": "word"
+        },
+        {
+          "baseline": 0.06379821958456973,
+          "candidate": 0.12833827893175073,
+          "delta": {
+            "high": 0.08577908363037781,
+            "low": 0.04617684260722179,
+            "point": 0.064540059347181
+          },
+          "excludes_zero": true,
+          "name": "wer_no_number_step",
+          "numbers": "as_written",
+          "options": "parentheses=keep,numbers=as_written",
+          "reading": false,
+          "relative": {
+            "high": 1.5964912280701753,
+            "low": 0.616822429906542,
+            "point": 1.0116279069767442
+          },
+          "resamples": 10000,
+          "role": "sensitivity",
+          "unit": "word"
+        },
+        {
+          "baseline": 0.04970326409495549,
+          "candidate": 0.11572700296735905,
+          "delta": {
+            "high": 0.0872540315701574,
+            "low": 0.0480382573775556,
+            "point": 0.06602373887240356
+          },
+          "excludes_zero": true,
+          "name": "wer_parentheses_drop",
+          "numbers": "normalized",
+          "options": "numbers=normalized",
+          "reading": false,
+          "relative": {
+            "high": 2.250113636363635,
+            "low": 0.7931034482758622,
+            "point": 1.328358208955224
+          },
+          "resamples": 10000,
+          "role": "sensitivity",
+          "unit": "word"
+        }
+      ]
+    },
+    "es/cv/andino": {
+      "language": "es",
+      "metric": "wer",
+      "n": {
+        "cluster_kind": "speaker",
+        "clusters": 239,
+        "low_n": false,
+        "scope": null,
+        "utterances": 533
+      },
+      "role": "reported",
+      "rows": [
+        {
+          "baseline": 0.04035451631152178,
+          "candidate": 0.10560060343201962,
+          "delta": {
+            "high": 0.0766558078898986,
+            "low": 0.05457419327896862,
+            "point": 0.06524608712049784
+          },
+          "excludes_zero": true,
+          "name": "wer",
+          "numbers": "normalized",
+          "options": "parentheses=keep,numbers=normalized",
+          "reading": false,
+          "relative": {
+            "high": 2.0000000000000004,
+            "low": 1.297160657361937,
+            "point": 1.6168224299065423
+          },
+          "resamples": 10000,
+          "role": "primary",
+          "unit": "word"
+        },
+        {
+          "baseline": 0.03658306618894965,
+          "candidate": 0.09975485574203281,
+          "delta": {
+            "high": 0.07423241714042969,
+            "low": 0.05262175062328178,
+            "point": 0.06317178955308317
+          },
+          "excludes_zero": true,
+          "name": "wer_no_diacritics",
+          "numbers": "normalized",
+          "options": "parentheses=keep,fold_diacritics=True,numbers=normalized",
+          "reading": false,
+          "relative": {
+            "high": 2.1513157894736845,
+            "low": 1.3834872062426276,
+            "point": 1.7268041237113403
+          },
+          "resamples": 10000,
+          "role": "sensitivity",
+          "unit": "word"
+        },
+        {
+          "baseline": 0.04331450094161959,
+          "candidate": 0.1088512241054614,
+          "delta": {
+            "high": 0.07686614433835313,
+            "low": 0.05486970738502375,
+            "point": 0.06553672316384182
+          },
+          "excludes_zero": true,
+          "name": "wer_no_number_step",
+          "numbers": "as_written",
+          "options": "parentheses=keep,numbers=as_written",
+          "reading": false,
+          "relative": {
+            "high": 1.876299251518147,
+            "low": 1.2148681169057345,
+            "point": 1.5130434782608697
+          },
+          "resamples": 10000,
+          "role": "sensitivity",
+          "unit": "word"
+        },
+        {
+          "baseline": 0.04035451631152178,
+          "candidate": 0.10560060343201962,
+          "delta": {
+            "high": 0.0766558078898986,
+            "low": 0.05457419327896862,
+            "point": 0.06524608712049784
+          },
+          "excludes_zero": true,
+          "name": "wer_parentheses_drop",
+          "numbers": "normalized",
+          "options": "numbers=normalized",
+          "reading": false,
+          "relative": {
+            "high": 2.0000000000000004,
+            "low": 1.297160657361937,
+            "point": 1.6168224299065423
+          },
+          "resamples": 10000,
+          "role": "sensitivity",
+          "unit": "word"
+        }
+      ]
+    },
+    "es/cv/caribe": {
+      "language": "es",
+      "metric": "wer",
+      "n": {
+        "cluster_kind": "speaker",
+        "clusters": 151,
+        "low_n": false,
+        "scope": null,
+        "utterances": 351
+      },
+      "role": "reported",
+      "rows": [
+        {
+          "baseline": 0.04310344827586207,
+          "candidate": 0.1028735632183908,
+          "delta": {
+            "high": 0.07212914597313894,
+            "low": 0.048088770077503624,
+            "point": 0.059770114942528735
+          },
+          "excludes_zero": true,
+          "name": "wer",
+          "numbers": "normalized",
+          "options": "parentheses=keep,numbers=normalized",
+          "reading": false,
+          "relative": {
+            "high": 1.892328244274809,
+            "low": 1.0225658131987023,
+            "point": 1.3866666666666665
+          },
+          "resamples": 10000,
+          "role": "primary",
+          "unit": "word"
+        },
+        {
+          "baseline": 0.038505747126436785,
+          "candidate": 0.09741379310344828,
+          "delta": {
+            "high": 0.07130053847976325,
+            "low": 0.04702722586007436,
+            "point": 0.05890804597701149
+          },
+          "excludes_zero": true,
+          "name": "wer_no_diacritics",
+          "numbers": "normalized",
+          "options": "parentheses=keep,fold_diacritics=True,numbers=normalized",
+          "reading": false,
+          "relative": {
+            "high": 2.1284471795803435,
+            "low": 1.1110957642725598,
+            "point": 1.5298507462686566
+          },
+          "resamples": 10000,
+          "role": "sensitivity",
+          "unit": "word"
+        },
+        {
+          "baseline": 0.045689655172413794,
+          "candidate": 0.10574712643678161,
+          "delta": {
+            "high": 0.07239169012416038,
+            "low": 0.048240335737184635,
+            "point": 0.060057471264367814
+          },
+          "excludes_zero": true,
+          "name": "wer_no_number_step",
+          "numbers": "as_written",
+          "options": "parentheses=keep,numbers=as_written",
+          "reading": false,
+          "relative": {
+            "high": 1.7812499999999996,
+            "low": 0.9736807296017824,
+            "point": 1.3144654088050314
+          },
+          "resamples": 10000,
+          "role": "sensitivity",
+          "unit": "word"
+        },
+        {
+          "baseline": 0.04310344827586207,
+          "candidate": 0.1028735632183908,
+          "delta": {
+            "high": 0.07212914597313894,
+            "low": 0.048088770077503624,
+            "point": 0.059770114942528735
+          },
+          "excludes_zero": true,
+          "name": "wer_parentheses_drop",
+          "numbers": "normalized",
+          "options": "numbers=normalized",
+          "reading": false,
+          "relative": {
+            "high": 1.892328244274809,
+            "low": 1.0225658131987023,
+            "point": 1.3866666666666665
+          },
+          "resamples": 10000,
+          "role": "sensitivity",
+          "unit": "word"
+        }
+      ]
+    },
+    "es/cv/centroamerica": {
+      "language": "es",
+      "metric": "wer",
+      "n": {
+        "cluster_kind": "speaker",
+        "clusters": 95,
+        "low_n": false,
+        "scope": null,
+        "utterances": 216
+      },
+      "role": "reported",
+      "rows": [
+        {
+          "baseline": 0.03813953488372093,
+          "candidate": 0.08976744186046512,
+          "delta": {
+            "high": 0.06684150307328936,
+            "low": 0.03724182398392393,
+            "point": 0.05162790697674419
+          },
+          "excludes_zero": true,
+          "name": "wer",
+          "numbers": "normalized",
+          "options": "parentheses=keep,numbers=normalized",
+          "reading": false,
+          "relative": {
+            "high": 2.0285924369747894,
+            "low": 0.8860759493670886,
+            "point": 1.3536585365853657
+          },
+          "resamples": 10000,
+          "role": "primary",
+          "unit": "word"
+        },
+        {
+          "baseline": 0.03488372093023256,
+          "candidate": 0.08418604651162791,
+          "delta": {
+            "high": 0.0637982375120652,
+            "low": 0.03535925144371479,
+            "point": 0.04930232558139535
+          },
+          "excludes_zero": true,
+          "name": "wer_no_diacritics",
+          "numbers": "normalized",
+          "options": "parentheses=keep,fold_diacritics=True,numbers=normalized",
+          "reading": false,
+          "relative": {
+            "high": 2.137944297082228,
+            "low": 0.9176225490196079,
+            "point": 1.4133333333333333
+          },
+          "resamples": 10000,
+          "role": "sensitivity",
+          "unit": "word"
+        },
+        {
+          "baseline": 0.04,
+          "candidate": 0.09116279069767441,
+          "delta": {
+            "high": 0.06621722349419935,
+            "low": 0.03667045909062203,
+            "point": 0.05116279069767441
+          },
+          "excludes_zero": true,
+          "name": "wer_no_number_step",
+          "numbers": "as_written",
+          "options": "parentheses=keep,numbers=as_written",
+          "reading": false,
+          "relative": {
+            "high": 1.9230769230769227,
+            "low": 0.8285642135642135,
+            "point": 1.2790697674418603
+          },
+          "resamples": 10000,
+          "role": "sensitivity",
+          "unit": "word"
+        },
+        {
+          "baseline": 0.03813953488372093,
+          "candidate": 0.08976744186046512,
+          "delta": {
+            "high": 0.06684150307328936,
+            "low": 0.03724182398392393,
+            "point": 0.05162790697674419
+          },
+          "excludes_zero": true,
+          "name": "wer_parentheses_drop",
+          "numbers": "normalized",
+          "options": "numbers=normalized",
+          "reading": false,
+          "relative": {
+            "high": 2.0285924369747894,
+            "low": 0.8860759493670886,
+            "point": 1.3536585365853657
+          },
+          "resamples": 10000,
+          "role": "sensitivity",
+          "unit": "word"
+        }
+      ]
+    },
+    "es/cv/mexico": {
+      "language": "es",
+      "metric": "wer",
+      "n": {
+        "cluster_kind": "speaker",
+        "clusters": 331,
+        "low_n": false,
+        "scope": null,
+        "utterances": 703
+      },
+      "role": "reported",
+      "rows": [
+        {
+          "baseline": 0.04485073560919869,
+          "candidate": 0.09998571632623911,
+          "delta": {
+            "high": 0.0646516045668236,
+            "low": 0.04605604905128991,
+            "point": 0.05513498071704042
+          },
+          "excludes_zero": true,
+          "name": "wer",
+          "numbers": "normalized",
+          "options": "parentheses=keep,numbers=normalized",
+          "reading": false,
+          "relative": {
+            "high": 1.5511017648235177,
+            "low": 0.9736054865087125,
+            "point": 1.2292993630573248
+          },
+          "resamples": 10000,
+          "role": "primary",
+          "unit": "word"
+        },
+        {
+          "baseline": 0.04042279674332238,
+          "candidate": 0.09370089987144693,
+          "delta": {
+            "high": 0.0628138701628332,
+            "low": 0.044338443708326576,
+            "point": 0.05327810312812455
+          },
+          "excludes_zero": true,
+          "name": "wer_no_diacritics",
+          "numbers": "normalized",
+          "options": "parentheses=keep,fold_diacritics=True,numbers=normalized",
+          "reading": false,
+          "relative": {
+            "high": 1.6838048679009776,
+            "low": 1.0322523246469981,
+            "point": 1.3180212014134276
+          },
+          "resamples": 10000,
+          "role": "sensitivity",
+          "unit": "word"
+        },
+        {
+          "baseline": 0.04656477646050564,
+          "candidate": 0.10169975717754606,
+          "delta": {
+            "high": 0.06465968244397548,
+            "low": 0.04608319382310363,
+            "point": 0.05513498071704042
+          },
+          "excludes_zero": true,
+          "name": "wer_no_number_step",
+          "numbers": "as_written",
+          "options": "parentheses=keep,numbers=as_written",
+          "reading": false,
+          "relative": {
+            "high": 1.4907449494949494,
+            "low": 0.9368397273303742,
+            "point": 1.184049079754601
+          },
+          "resamples": 10000,
+          "role": "sensitivity",
+          "unit": "word"
+        },
+        {
+          "baseline": 0.04485073560919869,
+          "candidate": 0.09998571632623911,
+          "delta": {
+            "high": 0.0646516045668236,
+            "low": 0.04605604905128991,
+            "point": 0.05513498071704042
+          },
+          "excludes_zero": true,
+          "name": "wer_parentheses_drop",
+          "numbers": "normalized",
+          "options": "numbers=normalized",
+          "reading": false,
+          "relative": {
+            "high": 1.5511017648235177,
+            "low": 0.9736054865087125,
+            "point": 1.2292993630573248
+          },
+          "resamples": 10000,
+          "role": "sensitivity",
+          "unit": "word"
+        }
+      ]
+    },
+    "es/cv/rioplatense": {
+      "language": "es",
+      "metric": "wer",
+      "n": {
+        "cluster_kind": "speaker",
+        "clusters": 117,
+        "low_n": false,
+        "scope": null,
+        "utterances": 251
+      },
+      "role": "reported",
+      "rows": [
+        {
+          "baseline": 0.048628428927680795,
+          "candidate": 0.12385702410640066,
+          "delta": {
+            "high": 0.0976801801801802,
+            "low": 0.05532253472249893,
+            "point": 0.07522859517871987
+          },
+          "excludes_zero": true,
+          "name": "wer",
+          "numbers": "normalized",
+          "options": "parentheses=keep,numbers=normalized",
+          "reading": false,
+          "relative": {
+            "high": 2.227725905501943,
+            "low": 1.051842320261438,
+            "point": 1.547008547008547
+          },
+          "resamples": 10000,
+          "role": "primary",
+          "unit": "word"
+        },
+        {
+          "baseline": 0.04488778054862843,
+          "candidate": 0.11803823773898586,
+          "delta": {
+            "high": 0.09569397393062394,
+            "low": 0.053463928126157745,
+            "point": 0.07315045719035743
+          },
+          "excludes_zero": true,
+          "name": "wer_no_diacritics",
+          "numbers": "normalized",
+          "options": "parentheses=keep,fold_diacritics=True,numbers=normalized",
+          "reading": false,
+          "relative": {
+            "high": 2.4333695652173906,
+            "low": 1.0755913476501715,
+            "point": 1.6296296296296293
+          },
+          "resamples": 10000,
+          "role": "sensitivity",
+          "unit": "word"
+        },
+        {
+          "baseline": 0.04985459077690071,
+          "candidate": 0.1250519318653926,
+          "delta": {
+            "high": 0.09763211821501092,
+            "low": 0.05531542399091729,
+            "point": 0.07519734108849188
+          },
+          "excludes_zero": true,
+          "name": "wer_no_number_step",
+          "numbers": "as_written",
+          "options": "parentheses=keep,numbers=as_written",
+          "reading": false,
+          "relative": {
+            "high": 2.1782266619519097,
+            "low": 1.019867549668874,
+            "point": 1.5083333333333329
+          },
+          "resamples": 10000,
+          "role": "sensitivity",
+          "unit": "word"
+        },
+        {
+          "baseline": 0.048628428927680795,
+          "candidate": 0.12385702410640066,
+          "delta": {
+            "high": 0.0976801801801802,
+            "low": 0.05532253472249893,
+            "point": 0.07522859517871987
+          },
+          "excludes_zero": true,
+          "name": "wer_parentheses_drop",
+          "numbers": "normalized",
+          "options": "numbers=normalized",
+          "reading": false,
+          "relative": {
+            "high": 2.227725905501943,
+            "low": 1.051842320261438,
+            "point": 1.547008547008547
+          },
+          "resamples": 10000,
+          "role": "sensitivity",
+          "unit": "word"
+        }
+      ]
+    },
+    "es/cv/spain_north": {
+      "language": "es",
+      "metric": "wer",
+      "n": {
+        "cluster_kind": "speaker",
+        "clusters": 251,
+        "low_n": false,
+        "scope": null,
+        "utterances": 540
+      },
+      "role": "reported",
+      "rows": [
+        {
+          "baseline": 0.044299065420560745,
+          "candidate": 0.09551401869158878,
+          "delta": {
+            "high": 0.061458698022740295,
+            "low": 0.04145240568703329,
+            "point": 0.051214953271028034
+          },
+          "excludes_zero": true,
+          "name": "wer",
+          "numbers": "normalized",
+          "options": "parentheses=keep,numbers=normalized",
+          "reading": false,
+          "relative": {
+            "high": 1.5814127039222494,
+            "low": 0.830643495067982,
+            "point": 1.1561181434599157
+          },
+          "resamples": 10000,
+          "role": "primary",
+          "unit": "word"
+        },
+        {
+          "baseline": 0.0405607476635514,
+          "candidate": 0.0891588785046729,
+          "delta": {
+            "high": 0.058735257028770305,
+            "low": 0.038967606591786316,
+            "point": 0.048598130841121495
+          },
+          "excludes_zero": true,
+          "name": "wer_no_diacritics",
+          "numbers": "normalized",
+          "options": "parentheses=keep,fold_diacritics=True,numbers=normalized",
+          "reading": false,
+          "relative": {
+            "high": 1.6703344343517756,
+            "low": 0.8414585753000388,
+            "point": 1.1981566820276497
+          },
+          "resamples": 10000,
+          "role": "sensitivity",
+          "unit": "word"
+        },
+        {
+          "baseline": 0.045972715380302745,
+          "candidate": 0.09699121659502896,
+          "delta": {
+            "high": 0.061330576038747246,
+            "low": 0.041187051257518904,
+            "point": 0.05101850121472622
+          },
+          "excludes_zero": true,
+          "name": "wer_no_number_step",
+          "numbers": "as_written",
+          "options": "parentheses=keep,numbers=as_written",
+          "reading": false,
+          "relative": {
+            "high": 1.5177111826226868,
+            "low": 0.7986793142401486,
+            "point": 1.1097560975609757
+          },
+          "resamples": 10000,
+          "role": "sensitivity",
+          "unit": "word"
+        },
+        {
+          "baseline": 0.044299065420560745,
+          "candidate": 0.09551401869158878,
+          "delta": {
+            "high": 0.061458698022740295,
+            "low": 0.04145240568703329,
+            "point": 0.051214953271028034
+          },
+          "excludes_zero": true,
+          "name": "wer_parentheses_drop",
+          "numbers": "normalized",
+          "options": "numbers=normalized",
+          "reading": false,
+          "relative": {
+            "high": 1.5814127039222494,
+            "low": 0.830643495067982,
+            "point": 1.1561181434599157
+          },
+          "resamples": 10000,
+          "role": "sensitivity",
+          "unit": "word"
+        }
+      ]
+    },
+    "es/cv/spain_south": {
+      "language": "es",
+      "metric": "wer",
+      "n": {
+        "cluster_kind": "speaker",
+        "clusters": 115,
+        "low_n": false,
+        "scope": null,
+        "utterances": 245
+      },
+      "role": "reported",
+      "rows": [
+        {
+          "baseline": 0.05092592592592592,
+          "candidate": 0.13636363636363635,
+          "delta": {
+            "high": 0.1080962847993788,
+            "low": 0.0644481194601608,
+            "point": 0.08543771043771042
+          },
+          "excludes_zero": true,
+          "name": "wer",
+          "numbers": "normalized",
+          "options": "parentheses=keep,numbers=normalized",
+          "reading": false,
+          "relative": {
+            "high": 2.2790697674418605,
+            "low": 1.2142857142857144,
+            "point": 1.6776859504132229
+          },
+          "resamples": 10000,
+          "role": "primary",
+          "unit": "word"
+        },
+        {
+          "baseline": 0.04671717171717172,
+          "candidate": 0.13131313131313133,
+          "delta": {
+            "high": 0.10708086670777213,
+            "low": 0.06391699602922345,
+            "point": 0.08459595959595961
+          },
+          "excludes_zero": true,
+          "name": "wer_no_diacritics",
+          "numbers": "normalized",
+          "options": "parentheses=keep,fold_diacritics=True,numbers=normalized",
+          "reading": false,
+          "relative": {
+            "high": 2.5060447268526156,
+            "low": 1.2962962962962963,
+            "point": 1.8108108108108112
+          },
+          "resamples": 10000,
+          "role": "sensitivity",
+          "unit": "word"
+        },
+        {
+          "baseline": 0.052565180824222034,
+          "candidate": 0.13751051303616485,
+          "delta": {
+            "high": 0.10688664375174788,
+            "low": 0.06494462204628412,
+            "point": 0.08494533221194281
+          },
+          "excludes_zero": true,
+          "name": "wer_no_number_step",
+          "numbers": "as_written",
+          "options": "parentheses=keep,numbers=as_written",
+          "reading": false,
+          "relative": {
+            "high": 2.16218419506463,
+            "low": 1.1842105263157898,
+            "point": 1.616
+          },
+          "resamples": 10000,
+          "role": "sensitivity",
+          "unit": "word"
+        },
+        {
+          "baseline": 0.05092592592592592,
+          "candidate": 0.13636363636363635,
+          "delta": {
+            "high": 0.1080962847993788,
+            "low": 0.0644481194601608,
+            "point": 0.08543771043771042
+          },
+          "excludes_zero": true,
+          "name": "wer_parentheses_drop",
+          "numbers": "normalized",
+          "options": "numbers=normalized",
+          "reading": false,
+          "relative": {
+            "high": 2.2790697674418605,
+            "low": 1.2142857142857144,
+            "point": 1.6776859504132229
+          },
+          "resamples": 10000,
+          "role": "sensitivity",
+          "unit": "word"
+        }
+      ]
+    },
+    "es/slr/ar": {
+      "language": "es",
+      "metric": "wer",
+      "n": {
+        "cluster_kind": "speaker",
+        "clusters": 10,
+        "low_n": true,
+        "scope": null,
+        "utterances": 1000
+      },
+      "role": "reported",
+      "rows": [
+        {
+          "baseline": 0.025396473328157924,
+          "candidate": 0.05267827437063325,
+          "delta": {
+            "high": 0.032775740393795307,
+            "low": 0.022298793136719015,
+            "point": 0.027281801042475327
+          },
+          "excludes_zero": true,
+          "name": "wer",
+          "numbers": "normalized",
+          "options": "parentheses=keep,numbers=normalized",
+          "reading": false,
+          "relative": {
+            "high": 1.4690800547022933,
+            "low": 0.7977528089887641,
+            "point": 1.074235807860262
+          },
+          "resamples": 10000,
+          "role": "primary",
+          "unit": "word"
+        },
+        {
+          "baseline": 0.012310080958190086,
+          "candidate": 0.03948098037041144,
+          "delta": {
+            "high": 0.03252046389450588,
+            "low": 0.022381661586910122,
+            "point": 0.02717089941222136
+          },
+          "excludes_zero": true,
+          "name": "wer_no_diacritics",
+          "numbers": "normalized",
+          "options": "parentheses=keep,fold_diacritics=True,numbers=normalized",
+          "reading": false,
+          "relative": {
+            "high": 3.0,
+            "low": 1.700711678832117,
+            "point": 2.2072072072072073
+          },
+          "resamples": 10000,
+          "role": "sensitivity",
+          "unit": "word"
+        },
+        {
+          "baseline": 0.04008810572687225,
+          "candidate": 0.06729074889867842,
+          "delta": {
+            "high": 0.033159177997475975,
+            "low": 0.021741352081008785,
+            "point": 0.027202643171806172
+          },
+          "excludes_zero": true,
+          "name": "wer_no_number_step",
+          "numbers": "as_written",
+          "options": "parentheses=keep,numbers=as_written",
+          "reading": false,
+          "relative": {
+            "high": 0.9266110986797942,
+            "low": 0.4765373603029464,
+            "point": 0.6785714285714286
+          },
+          "resamples": 10000,
+          "role": "sensitivity",
+          "unit": "word"
+        },
+        {
+          "baseline": 0.025396473328157924,
+          "candidate": 0.05267827437063325,
+          "delta": {
+            "high": 0.032775740393795307,
+            "low": 0.022298793136719015,
+            "point": 0.027281801042475327
+          },
+          "excludes_zero": true,
+          "name": "wer_parentheses_drop",
+          "numbers": "normalized",
+          "options": "numbers=normalized",
+          "reading": false,
+          "relative": {
+            "high": 1.4690800547022933,
+            "low": 0.7977528089887641,
+            "point": 1.074235807860262
+          },
+          "resamples": 10000,
+          "role": "sensitivity",
+          "unit": "word"
+        }
+      ]
+    },
+    "es/slr/cl": {
+      "language": "es",
+      "metric": "wer",
+      "n": {
+        "cluster_kind": "speaker",
+        "clusters": 10,
+        "low_n": true,
+        "scope": null,
+        "utterances": 1000
+      },
+      "role": "reported",
+      "rows": [
+        {
+          "baseline": 0.02888086642599278,
+          "candidate": 0.05871734975578679,
+          "delta": {
+            "high": 0.04153061451516234,
+            "low": 0.021376100381228474,
+            "point": 0.02983648332979401
+          },
+          "excludes_zero": true,
+          "name": "wer",
+          "numbers": "normalized",
+          "options": "parentheses=keep,numbers=normalized",
+          "reading": false,
+          "relative": {
+            "high": 1.341244135368787,
+            "low": 0.7596899224806201,
+            "point": 1.0330882352941175
+          },
+          "resamples": 10000,
+          "role": "primary",
+          "unit": "word"
+        },
+        {
+          "baseline": 0.015396050116797622,
+          "candidate": 0.04576343172648121,
+          "delta": {
+            "high": 0.04197428121421149,
+            "low": 0.022425779370477468,
+            "point": 0.030367381609683587
+          },
+          "excludes_zero": true,
+          "name": "wer_no_diacritics",
+          "numbers": "normalized",
+          "options": "parentheses=keep,fold_diacritics=True,numbers=normalized",
+          "reading": false,
+          "relative": {
+            "high": 2.5514099258781826,
+            "low": 1.6571428571428575,
+            "point": 1.9724137931034484
+          },
+          "resamples": 10000,
+          "role": "sensitivity",
+          "unit": "word"
+        },
+        {
+          "baseline": 0.03917001905568494,
+          "candidate": 0.06902392547109888,
+          "delta": {
+            "high": 0.04107679620827442,
+            "low": 0.021509903596516267,
+            "point": 0.02985390641541394
+          },
+          "excludes_zero": true,
+          "name": "wer_no_number_step",
+          "numbers": "as_written",
+          "options": "parentheses=keep,numbers=as_written",
+          "reading": false,
+          "relative": {
+            "high": 0.9212121212121209,
+            "low": 0.59384375,
+            "point": 0.7621621621621624
+          },
+          "resamples": 10000,
+          "role": "sensitivity",
+          "unit": "word"
+        },
+        {
+          "baseline": 0.02888086642599278,
+          "candidate": 0.05871734975578679,
+          "delta": {
+            "high": 0.04153061451516234,
+            "low": 0.021376100381228474,
+            "point": 0.02983648332979401
+          },
+          "excludes_zero": true,
+          "name": "wer_parentheses_drop",
+          "numbers": "normalized",
+          "options": "numbers=normalized",
+          "reading": false,
+          "relative": {
+            "high": 1.341244135368787,
+            "low": 0.7596899224806201,
+            "point": 1.0330882352941175
+          },
+          "resamples": 10000,
+          "role": "sensitivity",
+          "unit": "word"
+        }
+      ]
+    },
+    "es/slr/co": {
+      "language": "es",
+      "metric": "wer",
+      "n": {
+        "cluster_kind": "speaker",
+        "clusters": 10,
+        "low_n": true,
+        "scope": null,
+        "utterances": 1000
+      },
+      "role": "reported",
+      "rows": [
+        {
+          "baseline": 0.029698857736240914,
+          "candidate": 0.0731048805815161,
+          "delta": {
+            "high": 0.0602338383498051,
+            "low": 0.028501609812272077,
+            "point": 0.043406022845275186
+          },
+          "excludes_zero": true,
+          "name": "wer",
+          "numbers": "normalized",
+          "options": "parentheses=keep,numbers=normalized",
+          "reading": false,
+          "relative": {
+            "high": 2.0607252055498453,
+            "low": 0.9489029541927696,
+            "point": 1.4615384615384617
+          },
+          "resamples": 10000,
+          "role": "primary",
+          "unit": "word"
+        },
+        {
+          "baseline": 0.017341640706126687,
+          "candidate": 0.060539979231568015,
+          "delta": {
+            "high": 0.05897939721620081,
+            "low": 0.0293720809548521,
+            "point": 0.04319833852544133
+          },
+          "excludes_zero": true,
+          "name": "wer_no_diacritics",
+          "numbers": "normalized",
+          "options": "parentheses=keep,fold_diacritics=True,numbers=normalized",
+          "reading": false,
+          "relative": {
+            "high": 3.398765822784809,
+            "low": 1.790697674418605,
+            "point": 2.4910179640718564
+          },
+          "resamples": 10000,
+          "role": "sensitivity",
+          "unit": "word"
+        },
+        {
+          "baseline": 0.03943691129282683,
+          "candidate": 0.08260014491253494,
+          "delta": {
+            "high": 0.060206054162291446,
+            "low": 0.028024678448185722,
+            "point": 0.043163233619708107
+          },
+          "excludes_zero": true,
+          "name": "wer_no_number_step",
+          "numbers": "as_written",
+          "options": "parentheses=keep,numbers=as_written",
+          "reading": false,
+          "relative": {
+            "high": 1.542106848446417,
+            "low": 0.7173833510074229,
+            "point": 1.094488188976378
+          },
+          "resamples": 10000,
+          "role": "sensitivity",
+          "unit": "word"
+        },
+        {
+          "baseline": 0.029698857736240914,
+          "candidate": 0.0731048805815161,
+          "delta": {
+            "high": 0.0602338383498051,
+            "low": 0.028501609812272077,
+            "point": 0.043406022845275186
+          },
+          "excludes_zero": true,
+          "name": "wer_parentheses_drop",
+          "numbers": "normalized",
+          "options": "numbers=normalized",
+          "reading": false,
+          "relative": {
+            "high": 2.0607252055498453,
+            "low": 0.9489029541927696,
+            "point": 1.4615384615384617
+          },
+          "resamples": 10000,
+          "role": "sensitivity",
+          "unit": "word"
+        }
+      ]
+    },
+    "es/slr/pe": {
+      "language": "es",
+      "metric": "wer",
+      "n": {
+        "cluster_kind": "speaker",
+        "clusters": 10,
+        "low_n": true,
+        "scope": null,
+        "utterances": 1000
+      },
+      "role": "reported",
+      "rows": [
+        {
+          "baseline": 0.024752475247524754,
+          "candidate": 0.05071507150715072,
+          "delta": {
+            "high": 0.031381534449288984,
+            "low": 0.021066203870095467,
+            "point": 0.025962596259625964
+          },
+          "excludes_zero": true,
+          "name": "wer",
+          "numbers": "normalized",
+          "options": "parentheses=keep,numbers=normalized",
+          "reading": false,
+          "relative": {
+            "high": 1.3162849370599532,
+            "low": 0.825,
+            "point": 1.048888888888889
+          },
+          "resamples": 10000,
+          "role": "primary",
+          "unit": "word"
+        },
+        {
+          "baseline": 0.011661166116611662,
+          "candidate": 0.03597359735973597,
+          "delta": {
+            "high": 0.029845829418063408,
+            "low": 0.019347683413536033,
+            "point": 0.02431243124312431
+          },
+          "excludes_zero": true,
+          "name": "wer_no_diacritics",
+          "numbers": "normalized",
+          "options": "parentheses=keep,fold_diacritics=True,numbers=normalized",
+          "reading": false,
+          "relative": {
+            "high": 2.987951807228916,
+            "low": 1.4838709677419355,
+            "point": 2.084905660377358
+          },
+          "resamples": 10000,
+          "role": "sensitivity",
+          "unit": "word"
+        },
+        {
+          "baseline": 0.03787215411558669,
+          "candidate": 0.0640323992994746,
+          "delta": {
+            "high": 0.03178817517130498,
+            "low": 0.02108746908398251,
+            "point": 0.02616024518388791
+          },
+          "excludes_zero": true,
+          "name": "wer_no_number_step",
+          "numbers": "as_written",
+          "options": "parentheses=keep,numbers=as_written",
+          "reading": false,
+          "relative": {
+            "high": 0.8858293913355887,
+            "low": 0.537835288118307,
+            "point": 0.690751445086705
+          },
+          "resamples": 10000,
+          "role": "sensitivity",
+          "unit": "word"
+        },
+        {
+          "baseline": 0.024752475247524754,
+          "candidate": 0.05071507150715072,
+          "delta": {
+            "high": 0.031381534449288984,
+            "low": 0.021066203870095467,
+            "point": 0.025962596259625964
+          },
+          "excludes_zero": true,
+          "name": "wer_parentheses_drop",
+          "numbers": "normalized",
+          "options": "numbers=normalized",
+          "reading": false,
+          "relative": {
+            "high": 1.3162849370599532,
+            "low": 0.825,
+            "point": 1.048888888888889
+          },
+          "resamples": 10000,
+          "role": "sensitivity",
+          "unit": "word"
+        }
+      ]
+    },
+    "es/slr/ve": {
+      "language": "es",
+      "metric": "wer",
+      "n": {
+        "cluster_kind": "speaker",
+        "clusters": 10,
+        "low_n": true,
+        "scope": null,
+        "utterances": 1000
+      },
+      "role": "reported",
+      "rows": [
+        {
+          "baseline": 0.025134083499842256,
+          "candidate": 0.05762961404984751,
+          "delta": {
+            "high": 0.040709157408946095,
+            "low": 0.02500749988344285,
+            "point": 0.03249553055000526
+          },
+          "excludes_zero": true,
+          "name": "wer",
+          "numbers": "normalized",
+          "options": "parentheses=keep,numbers=normalized",
+          "reading": false,
+          "relative": {
+            "high": 1.7717391304347825,
+            "low": 0.955857474568775,
+            "point": 1.292887029288703
+          },
+          "resamples": 10000,
+          "role": "primary",
+          "unit": "word"
+        },
+        {
+          "baseline": 0.01304027763171732,
+          "candidate": 0.04343253759596172,
+          "delta": {
+            "high": 0.038861781785974374,
+            "low": 0.022935233848291308,
+            "point": 0.030392259964244397
+          },
+          "excludes_zero": true,
+          "name": "wer_no_diacritics",
+          "numbers": "normalized",
+          "options": "parentheses=keep,fold_diacritics=True,numbers=normalized",
+          "reading": false,
+          "relative": {
+            "high": 2.8952529761904757,
+            "low": 1.9517241379310346,
+            "point": 2.3306451612903225
+          },
+          "resamples": 10000,
+          "role": "sensitivity",
+          "unit": "word"
+        },
+        {
+          "baseline": 0.03262694083088544,
+          "candidate": 0.06504406210658834,
+          "delta": {
+            "high": 0.04036385815000373,
+            "low": 0.025341408438515633,
+            "point": 0.0324171212757029
+          },
+          "excludes_zero": true,
+          "name": "wer_no_number_step",
+          "numbers": "as_written",
+          "options": "parentheses=keep,numbers=as_written",
+          "reading": false,
+          "relative": {
+            "high": 1.2520106796116504,
+            "low": 0.7891125257442426,
+            "point": 0.9935691318327976
+          },
+          "resamples": 10000,
+          "role": "sensitivity",
+          "unit": "word"
+        },
+        {
+          "baseline": 0.025134083499842256,
+          "candidate": 0.05762961404984751,
+          "delta": {
+            "high": 0.040709157408946095,
+            "low": 0.02500749988344285,
+            "point": 0.03249553055000526
+          },
+          "excludes_zero": true,
+          "name": "wer_parentheses_drop",
+          "numbers": "normalized",
+          "options": "numbers=normalized",
+          "reading": false,
+          "relative": {
+            "high": 1.7717391304347825,
+            "low": 0.955857474568775,
+            "point": 1.292887029288703
+          },
+          "resamples": 10000,
+          "role": "sensitivity",
+          "unit": "word"
+        }
+      ]
+    },
+    "fr-fr/smassive": {
+      "language": "fr",
+      "metric": "wer",
+      "n": {
+        "cluster_kind": "speaker",
+        "clusters": 72,
+        "low_n": false,
+        "scope": null,
+        "utterances": 762
+      },
+      "role": "reported",
+      "rows": [
+        {
+          "baseline": 0.08377319938702538,
+          "candidate": 0.17350587434020093,
+          "delta": {
+            "high": 0.10555371128762273,
+            "low": 0.07455557544250516,
+            "point": 0.08973267495317555
+          },
+          "excludes_zero": true,
+          "name": "wer",
+          "numbers": "normalized",
+          "options": "numbers=normalized",
+          "reading": false,
+          "relative": {
+            "high": 1.322677107836415,
+            "low": 0.8522915258976215,
+            "point": 1.0711382113821137
+          },
+          "resamples": 10000,
+          "role": "primary",
+          "unit": "word"
+        },
+        {
+          "baseline": 0.09594158600781118,
+          "candidate": 0.1837323824078791,
+          "delta": {
+            "high": 0.10315919272596777,
+            "low": 0.07320400405281442,
+            "point": 0.08779079640006791
+          },
+          "excludes_zero": true,
+          "name": "wer_no_number_step",
+          "numbers": "as_written",
+          "options": "numbers=as_written",
+          "reading": false,
+          "relative": {
+            "high": 1.114757586327171,
+            "low": 0.7386693241341119,
+            "point": 0.9150442477876105
+          },
+          "resamples": 10000,
+          "role": "sensitivity",
+          "unit": "word"
+        },
+        {
+          "baseline": 0.08377319938702538,
+          "candidate": 0.17350587434020093,
+          "delta": {
+            "high": 0.10555371128762273,
+            "low": 0.07455557544250516,
+            "point": 0.08973267495317555
+          },
+          "excludes_zero": true,
+          "name": "wer_parentheses_keep",
+          "numbers": "normalized",
+          "options": "parentheses=keep,numbers=normalized",
+          "reading": false,
+          "relative": {
+            "high": 1.322677107836415,
+            "low": 0.8522915258976215,
+            "point": 1.0711382113821137
+          },
+          "resamples": 10000,
+          "role": "sensitivity",
+          "unit": "word"
+        }
+      ]
+    },
+    "fr/fleurs": {
+      "language": "fr",
+      "metric": "wer",
+      "n": {
+        "cluster_kind": "sentence",
+        "clusters": 332,
+        "low_n": false,
+        "scope": null,
+        "utterances": 675
+      },
+      "role": "reported",
+      "rows": [
+        {
+          "baseline": 0.06825026993237483,
+          "candidate": 0.1563334659316929,
+          "delta": {
+            "high": 0.10999967564286929,
+            "low": 0.07354795759206383,
+            "point": 0.08808319599931806
+          },
+          "excludes_zero": true,
+          "name": "wer",
+          "numbers": "normalized",
+          "options": "numbers=normalized",
+          "reading": false,
+          "relative": {
+            "high": 1.685348996468816,
+            "low": 1.0170204551055617,
+            "point": 1.2905911740216487
+          },
+          "resamples": 10000,
+          "role": "primary",
+          "unit": "word"
+        },
+        {
+          "baseline": 0.07033291671400978,
+          "candidate": 0.15816384501761163,
+          "delta": {
+            "high": 0.10967229918697542,
+            "low": 0.07333835645956076,
+            "point": 0.08783092830360185
+          },
+          "excludes_zero": true,
+          "name": "wer_no_number_step",
+          "numbers": "as_written",
+          "options": "numbers=as_written",
+          "reading": false,
+          "relative": {
+            "high": 1.628626652295929,
+            "low": 0.9869746896018321,
+            "point": 1.2487883683360257
+          },
+          "resamples": 10000,
+          "role": "sensitivity",
+          "unit": "word"
+        },
+        {
+          "baseline": 0.05159417052878441,
+          "candidate": 0.13981796861913004,
+          "delta": {
+            "high": 0.1098369604348213,
+            "low": 0.07396131413194541,
+            "point": 0.08822379809034564
+          },
+          "excludes_zero": true,
+          "name": "wer_parentheses_keep",
+          "numbers": "normalized",
+          "options": "parentheses=keep,numbers=normalized",
+          "reading": false,
+          "relative": {
+            "high": 2.194428357517975,
+            "low": 1.370053520124075,
+            "point": 1.7099567099567101
+          },
+          "resamples": 10000,
+          "role": "sensitivity",
+          "unit": "word"
+        }
+      ]
+    },
+    "ja/cv": {
+      "language": "ja",
+      "metric": "cer",
+      "n": {
+        "cluster_kind": "speaker",
+        "clusters": 997,
+        "low_n": false,
+        "scope": null,
+        "utterances": 1000
+      },
+      "role": "reported",
+      "rows": [
+        {
+          "baseline": 0.26407590205568066,
+          "candidate": 0.48612774929321,
+          "delta": {
+            "high": 0.33440438974631514,
+            "low": 0.13268668245889295,
+            "point": 0.22205184723752935
+          },
+          "excludes_zero": true,
+          "name": "cer",
+          "numbers": "as_written",
+          "options": "numbers=as_written",
+          "reading": false,
+          "relative": {
+            "high": 1.4444752663220857,
+            "low": 0.4490799010445013,
+            "point": 0.8408637270912721
+          },
+          "resamples": 10000,
+          "role": "primary",
+          "unit": "char"
+        },
+        {
+          "baseline": 0.19844716915862706,
+          "candidate": 0.37663835184686933,
+          "delta": {
+            "high": 0.2892414957785079,
+            "low": 0.08985794433547652,
+            "point": 0.17819118268824227
+          },
+          "excludes_zero": true,
+          "name": "reading_cer",
+          "numbers": "as_written",
+          "options": "numbers=as_written",
+          "reading": true,
+          "relative": {
+            "high": 1.7307259613622503,
+            "low": 0.40655464454480433,
+            "point": 0.8979275614952545
+          },
+          "resamples": 10000,
+          "role": "beside",
+          "unit": "char"
+        },
+        {
+          "baseline": 0.26137505382517584,
+          "candidate": 0.48370891344911726,
+          "delta": {
+            "high": 0.3340448690043346,
+            "low": 0.13292583904480496,
+            "point": 0.22233385962394142
+          },
+          "excludes_zero": true,
+          "name": "cer_number_step",
+          "numbers": "normalized",
+          "options": "numbers=normalized",
+          "reading": false,
+          "relative": {
+            "high": 1.46599544831214,
+            "low": 0.45500353788062137,
+            "point": 0.8506315211422294
+          },
+          "resamples": 10000,
+          "role": "sensitivity",
+          "unit": "char"
+        },
+        {
+          "baseline": 0.19598009336059566,
+          "candidate": 0.37560279310211797,
+          "delta": {
+            "high": 0.29114918294906267,
+            "low": 0.0911270243728649,
+            "point": 0.1796226997415223
+          },
+          "excludes_zero": true,
+          "name": "reading_cer_number_step",
+          "numbers": "normalized",
+          "options": "numbers=normalized",
+          "reading": true,
+          "relative": {
+            "high": 1.7780393339768337,
+            "low": 0.4147120756429855,
+            "point": 0.9165354330708662
+          },
+          "resamples": 10000,
+          "role": "sensitivity",
+          "unit": "char"
+        },
+        {
+          "baseline": 0.2639161441631168,
+          "candidate": 0.48576078112286414,
+          "delta": {
+            "high": 0.33422979755004756,
+            "low": 0.1325910907794142,
+            "point": 0.22184463695974732
+          },
+          "excludes_zero": true,
+          "name": "cer_parentheses_keep",
+          "numbers": "as_written",
+          "options": "parentheses=keep,numbers=as_written",
+          "reading": false,
+          "relative": {
+            "high": 1.4445692371847993,
+            "low": 0.44810365021457654,
+            "point": 0.8405875952121874
+          },
+          "resamples": 10000,
+          "role": "sensitivity",
+          "unit": "char"
+        }
+      ]
+    },
+    "ja/fleurs": {
+      "language": "ja",
+      "metric": "cer",
+      "n": {
+        "cluster_kind": "sentence",
+        "clusters": 321,
+        "low_n": false,
+        "scope": null,
+        "utterances": 650
+      },
+      "role": "reported",
+      "rows": [
+        {
+          "baseline": 0.07657713928794503,
+          "candidate": 0.14559650218613365,
+          "delta": {
+            "high": 0.09053541233161387,
+            "low": 0.03311492744138014,
+            "point": 0.06901936289818862
+          },
+          "excludes_zero": true,
+          "name": "cer",
+          "numbers": "as_written",
+          "options": "numbers=as_written",
+          "reading": false,
+          "relative": {
+            "high": 1.5970699786016207,
+            "low": 0.30148805997208294,
+            "point": 0.9013050570962479
+          },
+          "resamples": 10000,
+          "role": "primary",
+          "unit": "char"
+        },
+        {
+          "baseline": 0.05365335393828174,
+          "candidate": 0.08658907615782102,
+          "delta": {
+            "high": 0.04830272318158964,
+            "low": 0.0066741274672176935,
+            "point": 0.03293572221953928
+          },
+          "excludes_zero": true,
+          "name": "reading_cer",
+          "numbers": "as_written",
+          "options": "numbers=as_written",
+          "reading": true,
+          "relative": {
+            "high": 1.2756145147040046,
+            "low": 0.08433263074764616,
+            "point": 0.6138613861386139
+          },
+          "resamples": 10000,
+          "role": "beside",
+          "unit": "char"
+        },
+        {
+          "baseline": 0.07487998004863146,
+          "candidate": 0.14399276762890453,
+          "delta": {
+            "high": 0.09062043125030898,
+            "low": 0.033238306704003774,
+            "point": 0.06911278758027307
+          },
+          "excludes_zero": true,
+          "name": "cer_number_step",
+          "numbers": "normalized",
+          "options": "numbers=normalized",
+          "reading": false,
+          "relative": {
+            "high": 1.645085858107719,
+            "low": 0.30970670255342914,
+            "point": 0.9229808492922563
+          },
+          "resamples": 10000,
+          "role": "sensitivity",
+          "unit": "char"
+        },
+        {
+          "baseline": 0.051468457153898174,
+          "candidate": 0.08462950439571056,
+          "delta": {
+            "high": 0.04844836253072587,
+            "low": 0.0070067492245211305,
+            "point": 0.03316104724181238
+          },
+          "excludes_zero": true,
+          "name": "reading_cer_number_step",
+          "numbers": "normalized",
+          "options": "numbers=normalized",
+          "reading": true,
+          "relative": {
+            "high": 1.359931154648056,
+            "low": 0.09180149194611685,
+            "point": 0.6442984514312529
+          },
+          "resamples": 10000,
+          "role": "sensitivity",
+          "unit": "char"
+        },
+        {
+          "baseline": 0.060800049007596176,
+          "candidate": 0.1280323450134771,
+          "delta": {
+            "high": 0.08849446060934014,
+            "low": 0.031955334406964596,
+            "point": 0.06723229600588093
+          },
+          "excludes_zero": true,
+          "name": "cer_parentheses_keep",
+          "numbers": "as_written",
+          "options": "parentheses=keep,numbers=as_written",
+          "reading": false,
+          "relative": {
+            "high": 2.058410460997806,
+            "low": 0.34461560113169787,
+            "point": 1.1057934508816125
+          },
+          "resamples": 10000,
+          "role": "sensitivity",
+          "unit": "char"
+        }
+      ]
+    },
+    "ko-kr/smassive": {
+      "language": "ko",
+      "metric": "cer",
+      "n": {
+        "cluster_kind": "speaker",
+        "clusters": 31,
+        "low_n": false,
+        "scope": null,
+        "utterances": 674
+      },
+      "role": "reported",
+      "rows": [
+        {
+          "baseline": 0.06008087810514154,
+          "candidate": 0.1192952050837666,
+          "delta": {
+            "high": 0.07244450664674945,
+            "low": 0.04599473242156896,
+            "point": 0.05921432697862507
+          },
+          "excludes_zero": true,
+          "name": "cer",
+          "numbers": "as_written",
+          "options": "numbers=as_written",
+          "reading": false,
+          "relative": {
+            "high": 1.250674865730013,
+            "low": 0.7394136728962915,
+            "point": 0.985576923076923
+          },
+          "resamples": 10000,
+          "role": "primary",
+          "unit": "char"
+        },
+        {
+          "baseline": 0.06008087810514154,
+          "candidate": 0.1192952050837666,
+          "delta": {
+            "high": 0.07244450664674945,
+            "low": 0.04599473242156896,
+            "point": 0.05921432697862507
+          },
+          "excludes_zero": true,
+          "name": "cer_parentheses_keep",
+          "numbers": "as_written",
+          "options": "parentheses=keep,numbers=as_written",
+          "reading": false,
+          "relative": {
+            "high": 1.250674865730013,
+            "low": 0.7394136728962915,
+            "point": 0.985576923076923
+          },
+          "resamples": 10000,
+          "role": "sensitivity",
+          "unit": "char"
+        }
+      ]
+    },
+    "ko/fleurs": {
+      "language": "ko",
+      "metric": "cer",
+      "n": {
+        "cluster_kind": "sentence",
+        "clusters": 270,
+        "low_n": false,
+        "scope": null,
+        "utterances": 382
+      },
+      "role": "reported",
+      "rows": [
+        {
+          "baseline": 0.03072773119099279,
+          "candidate": 0.0579956605875799,
+          "delta": {
+            "high": 0.03258705097842635,
+            "low": 0.021906726753240596,
+            "point": 0.02726792939658711
+          },
+          "excludes_zero": true,
+          "name": "cer",
+          "numbers": "as_written",
+          "options": "numbers=as_written",
+          "reading": false,
+          "relative": {
+            "high": 1.2612265871852504,
+            "low": 0.617726495030145,
+            "point": 0.8874045801526717
+          },
+          "resamples": 10000,
+          "role": "primary",
+          "unit": "char"
+        },
+        {
+          "baseline": 0.04971719457013574,
+          "candidate": 0.07618778280542987,
+          "delta": {
+            "high": 0.03157175705407907,
+            "low": 0.021323443512919187,
+            "point": 0.026470588235294128
+          },
+          "excludes_zero": true,
+          "name": "cer_parentheses_keep",
+          "numbers": "as_written",
+          "options": "parentheses=keep,numbers=as_written",
+          "reading": false,
+          "relative": {
+            "high": 0.7253323011173284,
+            "low": 0.3895658928699754,
+            "point": 0.5324232081911265
+          },
+          "resamples": 10000,
+          "role": "sensitivity",
+          "unit": "char"
+        }
+      ]
+    },
+    "pt-br/fleurs": {
+      "language": "pt",
+      "metric": "wer",
+      "n": {
+        "cluster_kind": "sentence",
+        "clusters": 348,
+        "low_n": false,
+        "scope": null,
+        "utterances": 914
+      },
+      "role": "reported",
+      "rows": [
+        {
+          "baseline": 0.05721453036808336,
+          "candidate": 0.09310627623136668,
+          "delta": {
+            "high": 0.04103959539486418,
+            "low": 0.03093882880877849,
+            "point": 0.035891745863283316
+          },
+          "excludes_zero": true,
+          "name": "wer",
+          "numbers": "normalized",
+          "options": "numbers=normalized",
+          "reading": false,
+          "relative": {
+            "high": 0.789422203303902,
+            "low": 0.500347469707769,
+            "point": 0.6273187183811129
+          },
+          "resamples": 10000,
+          "role": "primary",
+          "unit": "word"
+        },
+        {
+          "baseline": 0.05882920243032115,
+          "candidate": 0.09460893046581155,
+          "delta": {
+            "high": 0.040965199604906716,
+            "low": 0.030824045596669587,
+            "point": 0.0357797280354904
+          },
+          "excludes_zero": true,
+          "name": "wer_no_number_step",
+          "numbers": "as_written",
+          "options": "numbers=as_written",
+          "reading": false,
+          "relative": {
+            "high": 0.7630057803468209,
+            "low": 0.48599495183677976,
+            "point": 0.6081967213114753
+          },
+          "resamples": 10000,
+          "role": "sensitivity",
+          "unit": "word"
+        },
+        {
+          "baseline": 0.036883116883116886,
+          "candidate": 0.07286894923258559,
+          "delta": {
+            "high": 0.04107686081569849,
+            "low": 0.03113885814059005,
+            "point": 0.035985832349468706
+          },
+          "excludes_zero": true,
+          "name": "wer_parentheses_keep",
+          "numbers": "normalized",
+          "options": "parentheses=keep,numbers=normalized",
+          "reading": false,
+          "relative": {
+            "high": 1.1916439172827802,
+            "low": 0.8006606282553467,
+            "point": 0.9756722151088346
+          },
+          "resamples": 10000,
+          "role": "sensitivity",
+          "unit": "word"
+        }
+      ]
+    },
+    "pt-pt/smassive": {
+      "language": "pt",
+      "metric": "wer",
+      "n": {
+        "cluster_kind": "speaker",
+        "clusters": 98,
+        "low_n": false,
+        "scope": null,
+        "utterances": 425
+      },
+      "role": "reported",
+      "rows": [
+        {
+          "baseline": 0.07879001055223356,
+          "candidate": 0.2173760112557158,
+          "delta": {
+            "high": 0.1621531183085879,
+            "low": 0.11706483076055986,
+            "point": 0.13858600070348223
+          },
+          "excludes_zero": true,
+          "name": "wer",
+          "numbers": "normalized",
+          "options": "numbers=normalized",
+          "reading": false,
+          "relative": {
+            "high": 2.3054157813405443,
+            "low": 1.353377868462979,
+            "point": 1.7589285714285714
+          },
+          "resamples": 10000,
+          "role": "primary",
+          "unit": "word"
+        },
+        {
+          "baseline": 0.10003497726477789,
+          "candidate": 0.23574676460300806,
+          "delta": {
+            "high": 0.1592078606021561,
+            "low": 0.11426543944804235,
+            "point": 0.13571178733823017
+          },
+          "excludes_zero": true,
+          "name": "wer_no_number_step",
+          "numbers": "as_written",
+          "options": "numbers=as_written",
+          "reading": false,
+          "relative": {
+            "high": 1.765697053325025,
+            "low": 1.0522568894520112,
+            "point": 1.356643356643357
+          },
+          "resamples": 10000,
+          "role": "sensitivity",
+          "unit": "word"
+        },
+        {
+          "baseline": 0.07879001055223356,
+          "candidate": 0.2173760112557158,
+          "delta": {
+            "high": 0.1621531183085879,
+            "low": 0.11706483076055986,
+            "point": 0.13858600070348223
+          },
+          "excludes_zero": true,
+          "name": "wer_parentheses_keep",
+          "numbers": "normalized",
+          "options": "parentheses=keep,numbers=normalized",
+          "reading": false,
+          "relative": {
+            "high": 2.3054157813405443,
+            "low": 1.353377868462979,
+            "point": 1.7589285714285714
+          },
+          "resamples": 10000,
+          "role": "sensitivity",
+          "unit": "word"
+        }
+      ]
+    },
+    "zh-en/ascend-official": {
+      "language": "zh-en",
+      "metric": "mer",
+      "n": {
+        "cluster_kind": "conversation",
+        "clusters": 2,
+        "low_n": true,
+        "scope": null,
+        "utterances": 1315
+      },
+      "role": "comparability",
+      "rows": [
+        {
+          "baseline": 0.30110976244147736,
+          "candidate": 0.46393272065198543,
+          "delta": {
+            "high": 0.19888712241653417,
+            "low": 0.11956521739130438,
+            "point": 0.16282295821050807
+          },
+          "excludes_zero": true,
+          "name": "mer",
+          "numbers": "as_written",
+          "options": "numbers=as_written",
+          "reading": false,
+          "relative": {
+            "high": 0.6538060479666321,
+            "low": 0.4976133651551312,
+            "point": 0.5407428735963145
+          },
+          "resamples": 10000,
+          "role": "primary",
+          "unit": "mixed"
+        },
+        {
+          "baseline": 0.35980579157274145,
+          "candidate": 0.5982313161088955,
+          "delta": {
+            "high": 0.2961844197138314,
+            "low": 0.16914569031273835,
+            "point": 0.238425524536154
+          },
+          "excludes_zero": true,
+          "name": "mer_no_script_fold",
+          "numbers": "as_written",
+          "options": "script_fold=False,numbers=as_written",
+          "reading": false,
+          "relative": {
+            "high": 0.6742671009771986,
+            "low": 0.6395097332372025,
+            "point": 0.6626506024096387
+          },
+          "resamples": 10000,
+          "role": "sensitivity",
+          "unit": "mixed"
+        },
+        {
+          "baseline": 0.30110976244147736,
+          "candidate": 0.46393272065198543,
+          "delta": {
+            "high": 0.19888712241653417,
+            "low": 0.11956521739130438,
+            "point": 0.16282295821050807
+          },
+          "excludes_zero": true,
+          "name": "mer_parentheses_keep",
+          "numbers": "as_written",
+          "options": "parentheses=keep,numbers=as_written",
+          "reading": false,
+          "relative": {
+            "high": 0.6538060479666321,
+            "low": 0.4976133651551312,
+            "point": 0.5407428735963145
+          },
+          "resamples": 10000,
+          "role": "sensitivity",
+          "unit": "mixed"
+        }
+      ]
+    },
+    "zh-en/ascend/en": {
+      "language": "en",
+      "metric": "wer",
+      "n": {
+        "cluster_kind": "conversation",
+        "clusters": 5,
+        "low_n": true,
+        "scope": null,
+        "utterances": 1000
+      },
+      "role": "reported",
+      "rows": [
+        {
+          "baseline": 0.944596176355833,
+          "candidate": 0.9334763948497854,
+          "delta": {
+            "high": 0.0916699359225841,
+            "low": -0.1848935549722952,
+            "point": -0.011119781506047643
+          },
+          "excludes_zero": false,
+          "name": "wer",
+          "numbers": "normalized",
+          "options": "parentheses=keep,numbers=normalized",
+          "reading": false,
+          "relative": {
+            "high": 0.09760451964035394,
+            "low": -0.1780898876404495,
+            "point": -0.011771995043370554
+          },
+          "resamples": 10000,
+          "role": "primary",
+          "unit": "word"
+        },
+        {
+          "baseline": 0.9458722741433022,
+          "candidate": 0.9361370716510904,
+          "delta": {
+            "high": 0.09330549393188037,
+            "low": -0.18274259151656014,
+            "point": -0.009735202492211825
+          },
+          "excludes_zero": false,
+          "name": "wer_no_number_step",
+          "numbers": "as_written",
+          "options": "parentheses=keep,numbers=as_written",
+          "reading": false,
+          "relative": {
+            "high": 0.09887872515454954,
+            "low": -0.17594405594405593,
+            "point": -0.010292301358583765
+          },
+          "resamples": 10000,
+          "role": "sensitivity",
+          "unit": "word"
+        },
+        {
+          "baseline": 0.944596176355833,
+          "candidate": 0.9334763948497854,
+          "delta": {
+            "high": 0.0916699359225841,
+            "low": -0.1848935549722952,
+            "point": -0.011119781506047643
+          },
+          "excludes_zero": false,
+          "name": "wer_parentheses_drop",
+          "numbers": "normalized",
+          "options": "numbers=normalized",
+          "reading": false,
+          "relative": {
+            "high": 0.09760451964035394,
+            "low": -0.1780898876404495,
+            "point": -0.011771995043370554
+          },
+          "resamples": 10000,
+          "role": "sensitivity",
+          "unit": "word"
+        }
+      ]
+    },
+    "zh-en/ascend/mixed": {
+      "language": "zh-en",
+      "metric": "mer",
+      "n": {
+        "cluster_kind": "conversation",
+        "clusters": 5,
+        "low_n": true,
+        "scope": null,
+        "utterances": 1000
+      },
+      "role": "reported",
+      "rows": [
+        {
+          "baseline": 0.272352040476666,
+          "candidate": 0.40842820051927303,
+          "delta": {
+            "high": 0.18014517193342627,
+            "low": 0.09498585008344826,
+            "point": 0.13607616004260703
+          },
+          "excludes_zero": true,
+          "name": "mer",
+          "numbers": "as_written",
+          "options": "numbers=as_written",
+          "reading": false,
+          "relative": {
+            "high": 0.5543520309477757,
+            "low": 0.3736930860033726,
+            "point": 0.49963334148130045
+          },
+          "resamples": 10000,
+          "role": "primary",
+          "unit": "mixed"
+        },
+        {
+          "baseline": 0.32474535650089875,
+          "candidate": 0.5351840756274548,
+          "delta": {
+            "high": 0.27281141534901654,
+            "low": 0.16308485096913983,
+            "point": 0.2104387191265561
+          },
+          "excludes_zero": true,
+          "name": "mer_no_script_fold",
+          "numbers": "as_written",
+          "options": "script_fold=False,numbers=as_written",
+          "reading": false,
+          "relative": {
+            "high": 0.9269195189639222,
+            "low": 0.5154569892473116,
+            "point": 0.6480114801148009
+          },
+          "resamples": 10000,
+          "role": "sensitivity",
+          "unit": "mixed"
+        },
+        {
+          "baseline": 0.272352040476666,
+          "candidate": 0.40842820051927303,
+          "delta": {
+            "high": 0.18014517193342627,
+            "low": 0.09498585008344826,
+            "point": 0.13607616004260703
+          },
+          "excludes_zero": true,
+          "name": "mer_parentheses_keep",
+          "numbers": "as_written",
+          "options": "parentheses=keep,numbers=as_written",
+          "reading": false,
+          "relative": {
+            "high": 0.5543520309477757,
+            "low": 0.3736930860033726,
+            "point": 0.49963334148130045
+          },
+          "resamples": 10000,
+          "role": "sensitivity",
+          "unit": "mixed"
+        }
+      ]
+    },
+    "zh-en/ascend/zh": {
+      "language": "zh",
+      "metric": "cer",
+      "n": {
+        "cluster_kind": "conversation",
+        "clusters": 5,
+        "low_n": true,
+        "scope": null,
+        "utterances": 1000
+      },
+      "role": "reported",
+      "rows": [
+        {
+          "baseline": 0.14119854579570776,
+          "candidate": 0.20007036472381845,
+          "delta": {
+            "high": 0.07050334695296878,
+            "low": 0.04365030295536046,
+            "point": 0.05887181892811069
+          },
+          "excludes_zero": true,
+          "name": "cer",
+          "numbers": "as_written",
+          "options": "parentheses=keep_cjk,numbers=as_written",
+          "reading": false,
+          "relative": {
+            "high": 0.5269645608628659,
+            "low": 0.308403361344538,
+            "point": 0.4169435215946843
+          },
+          "resamples": 10000,
+          "role": "primary",
+          "unit": "char"
+        },
+        {
+          "baseline": 0.20569954262929518,
+          "candidate": 0.3540518353465463,
+          "delta": {
+            "high": 0.19402362751911048,
+            "low": 0.098676888833931,
+            "point": 0.1483522927172511
+          },
+          "excludes_zero": true,
+          "name": "cer_no_script_fold",
+          "numbers": "as_written",
+          "options": "parentheses=keep_cjk,script_fold=False,numbers=as_written",
+          "reading": false,
+          "relative": {
+            "high": 1.4298701298701302,
+            "low": 0.3760071620411819,
+            "point": 0.7212086659064995
+          },
+          "resamples": 10000,
+          "role": "sensitivity",
+          "unit": "char"
+        },
+        {
+          "baseline": 0.13843991567111735,
+          "candidate": 0.19864136800187399,
+          "delta": {
+            "high": 0.07087707122408257,
+            "low": 0.04729562855025932,
+            "point": 0.06020145233075663
+          },
+          "excludes_zero": true,
+          "name": "cer_number_step",
+          "numbers": "normalized",
+          "options": "parentheses=keep_cjk,numbers=normalized",
+          "reading": false,
+          "relative": {
+            "high": 0.535211267605634,
+            "low": 0.33502109704641336,
+            "point": 0.43485617597292736
+          },
+          "resamples": 10000,
+          "role": "sensitivity",
+          "unit": "char"
+        },
+        {
+          "baseline": 0.14119854579570776,
+          "candidate": 0.20007036472381845,
+          "delta": {
+            "high": 0.07050334695296878,
+            "low": 0.04365030295536046,
+            "point": 0.05887181892811069
+          },
+          "excludes_zero": true,
+          "name": "cer_parentheses_drop",
+          "numbers": "as_written",
+          "options": "numbers=as_written",
+          "reading": false,
+          "relative": {
+            "high": 0.5269645608628659,
+            "low": 0.308403361344538,
+            "point": 0.4169435215946843
+          },
+          "resamples": 10000,
+          "role": "sensitivity",
+          "unit": "char"
+        },
+        {
+          "baseline": 0.14119854579570776,
+          "candidate": 0.20007036472381845,
+          "delta": {
+            "high": 0.07050334695296878,
+            "low": 0.04365030295536046,
+            "point": 0.05887181892811069
+          },
+          "excludes_zero": true,
+          "name": "cer_parentheses_keep",
+          "numbers": "as_written",
+          "options": "parentheses=keep,numbers=as_written",
+          "reading": false,
+          "relative": {
+            "high": 0.5269645608628659,
+            "low": 0.308403361344538,
+            "point": 0.4169435215946843
+          },
+          "resamples": 10000,
+          "role": "sensitivity",
+          "unit": "char"
+        }
+      ]
+    },
+    "zh-tw/cv": {
+      "language": "zh",
+      "metric": "cer",
+      "n": {
+        "cluster_kind": "speaker",
+        "clusters": 844,
+        "low_n": false,
+        "scope": null,
+        "utterances": 1000
+      },
+      "role": "reported",
+      "rows": [
+        {
+          "baseline": 0.09243697478991597,
+          "candidate": 0.19391392920804684,
+          "delta": {
+            "high": 0.21974895031474811,
+            "low": 0.03732676428243468,
+            "point": 0.10147695441813087
+          },
+          "excludes_zero": true,
+          "name": "cer",
+          "numbers": "as_written",
+          "options": "parentheses=keep_cjk,numbers=as_written",
+          "reading": false,
+          "relative": {
+            "high": 2.501469265367316,
+            "low": 0.3808869679663758,
+            "point": 1.0977961432506884
+          },
+          "resamples": 10000,
+          "role": "primary",
+          "unit": "char"
+        },
+        {
+          "baseline": 0.2559205500381971,
+          "candidate": 0.23644003055767762,
+          "delta": {
+            "high": 0.10338339294668998,
+            "low": -0.08813735381463637,
+            "point": -0.01948051948051946
+          },
+          "excludes_zero": false,
+          "name": "cer_no_script_fold",
+          "numbers": "as_written",
+          "options": "parentheses=keep_cjk,script_fold=False,numbers=as_written",
+          "reading": false,
+          "relative": {
+            "high": 0.41330592962536966,
+            "low": -0.3356750387806745,
+            "point": -0.07611940298507455
+          },
+          "resamples": 10000,
+          "role": "sensitivity",
+          "unit": "char"
+        },
+        {
+          "baseline": 0.08634004304342321,
+          "candidate": 0.18825167742752247,
+          "delta": {
+            "high": 0.2200062535074822,
+            "low": 0.03780662532751873,
+            "point": 0.10191163438409925
+          },
+          "excludes_zero": true,
+          "name": "cer_number_step",
+          "numbers": "normalized",
+          "options": "parentheses=keep_cjk,numbers=normalized",
+          "reading": false,
+          "relative": {
+            "high": 2.6773844611407713,
+            "low": 0.41403733776624785,
+            "point": 1.1803519061583578
+          },
+          "resamples": 10000,
+          "role": "sensitivity",
+          "unit": "char"
+        },
+        {
+          "baseline": 0.09243697478991597,
+          "candidate": 0.19391392920804684,
+          "delta": {
+            "high": 0.21974895031474811,
+            "low": 0.03732676428243468,
+            "point": 0.10147695441813087
+          },
+          "excludes_zero": true,
+          "name": "cer_parentheses_drop",
+          "numbers": "as_written",
+          "options": "numbers=as_written",
+          "reading": false,
+          "relative": {
+            "high": 2.501469265367316,
+            "low": 0.3808869679663758,
+            "point": 1.0977961432506884
+          },
+          "resamples": 10000,
+          "role": "sensitivity",
+          "unit": "char"
+        },
+        {
+          "baseline": 0.09243697478991597,
+          "candidate": 0.19391392920804684,
+          "delta": {
+            "high": 0.21974895031474811,
+            "low": 0.03732676428243468,
+            "point": 0.10147695441813087
+          },
+          "excludes_zero": true,
+          "name": "cer_parentheses_keep",
+          "numbers": "as_written",
+          "options": "parentheses=keep,numbers=as_written",
+          "reading": false,
+          "relative": {
+            "high": 2.501469265367316,
+            "low": 0.3808869679663758,
+            "point": 1.0977961432506884
+          },
+          "resamples": 10000,
+          "role": "sensitivity",
+          "unit": "char"
+        }
+      ]
+    },
+    "zh/cv": {
+      "language": "zh",
+      "metric": "cer",
+      "n": {
+        "cluster_kind": "speaker",
+        "clusters": 1000,
+        "low_n": false,
+        "scope": null,
+        "utterances": 1000
+      },
+      "role": "reported",
+      "rows": [
+        {
+          "baseline": 0.12353288308963346,
+          "candidate": 0.2077240836666448,
+          "delta": {
+            "high": 0.0925904286184907,
+            "low": 0.07615419331334322,
+            "point": 0.08419120057701134
+          },
+          "excludes_zero": true,
+          "name": "cer",
+          "numbers": "as_written",
+          "options": "parentheses=keep_cjk,numbers=as_written",
+          "reading": false,
+          "relative": {
+            "high": 0.7746365430257462,
+            "low": 0.598158445159211,
+            "point": 0.6815286624203821
+          },
+          "resamples": 10000,
+          "role": "primary",
+          "unit": "char"
+        },
+        {
+          "baseline": 0.15435053439118745,
+          "candidate": 0.343256179922628,
+          "delta": {
+            "high": 0.20198221635585153,
+            "low": 0.17599236500238938,
+            "point": 0.18890564553144057
+          },
+          "excludes_zero": true,
+          "name": "cer_no_script_fold",
+          "numbers": "as_written",
+          "options": "parentheses=keep_cjk,script_fold=False,numbers=as_written",
+          "reading": false,
+          "relative": {
+            "high": 1.3789418600850343,
+            "low": 1.0843764472879958,
+            "point": 1.223874256584537
+          },
+          "resamples": 10000,
+          "role": "sensitivity",
+          "unit": "char"
+        },
+        {
+          "baseline": 0.12132328856862103,
+          "candidate": 0.20530625614150017,
+          "delta": {
+            "high": 0.09248486188775717,
+            "low": 0.07592794651767226,
+            "point": 0.08398296757287914
+          },
+          "excludes_zero": true,
+          "name": "cer_number_step",
+          "numbers": "normalized",
+          "options": "parentheses=keep_cjk,numbers=normalized",
+          "reading": false,
+          "relative": {
+            "high": 0.7882308208119337,
+            "low": 0.6071415009041589,
+            "point": 0.6922246220302376
+          },
+          "resamples": 10000,
+          "role": "sensitivity",
+          "unit": "char"
+        },
+        {
+          "baseline": 0.12353288308963346,
+          "candidate": 0.2077240836666448,
+          "delta": {
+            "high": 0.0925904286184907,
+            "low": 0.07615419331334322,
+            "point": 0.08419120057701134
+          },
+          "excludes_zero": true,
+          "name": "cer_parentheses_drop",
+          "numbers": "as_written",
+          "options": "numbers=as_written",
+          "reading": false,
+          "relative": {
+            "high": 0.7746365430257462,
+            "low": 0.598158445159211,
+            "point": 0.6815286624203821
+          },
+          "resamples": 10000,
+          "role": "sensitivity",
+          "unit": "char"
+        },
+        {
+          "baseline": 0.12353288308963346,
+          "candidate": 0.2077240836666448,
+          "delta": {
+            "high": 0.0925904286184907,
+            "low": 0.07615419331334322,
+            "point": 0.08419120057701134
+          },
+          "excludes_zero": true,
+          "name": "cer_parentheses_keep",
+          "numbers": "as_written",
+          "options": "parentheses=keep,numbers=as_written",
+          "reading": false,
+          "relative": {
+            "high": 0.7746365430257462,
+            "low": 0.598158445159211,
+            "point": 0.6815286624203821
+          },
+          "resamples": 10000,
+          "role": "sensitivity",
+          "unit": "char"
+        }
+      ]
+    },
+    "zh/fleurs": {
+      "language": "zh",
+      "metric": "cer",
+      "n": {
+        "cluster_kind": "sentence",
+        "clusters": 349,
+        "low_n": false,
+        "scope": null,
+        "utterances": 944
+      },
+      "role": "reported",
+      "rows": [
+        {
+          "baseline": 0.04517729461549686,
+          "candidate": 0.09735882095432657,
+          "delta": {
+            "high": 0.05790931038764121,
+            "low": 0.04670721334890133,
+            "point": 0.05218152633882971
+          },
+          "excludes_zero": true,
+          "name": "cer",
+          "numbers": "as_written",
+          "options": "parentheses=keep_cjk,numbers=as_written",
+          "reading": false,
+          "relative": {
+            "high": 1.3640929483929842,
+            "low": 0.9760697925542541,
+            "point": 1.1550387596899225
+          },
+          "resamples": 10000,
+          "role": "primary",
+          "unit": "char"
+        },
+        {
+          "baseline": 0.04908799066102437,
+          "candidate": 0.20633299284984677,
+          "delta": {
+            "high": 0.17091602776350936,
+            "low": 0.1437799760445011,
+            "point": 0.1572450021888224
+          },
+          "excludes_zero": true,
+          "name": "cer_no_script_fold",
+          "numbers": "as_written",
+          "options": "parentheses=keep_cjk,script_fold=False,numbers=as_written",
+          "reading": false,
+          "relative": {
+            "high": 3.7415357040503783,
+            "low": 2.760653458108924,
+            "point": 3.203329369797859
+          },
+          "resamples": 10000,
+          "role": "sensitivity",
+          "unit": "char"
+        },
+        {
+          "baseline": 0.04371822803195352,
+          "candidate": 0.09533769063180828,
+          "delta": {
+            "high": 0.05719097213980633,
+            "low": 0.04626071994878346,
+            "point": 0.051619462599854754
+          },
+          "excludes_zero": true,
+          "name": "cer_number_step",
+          "numbers": "normalized",
+          "options": "parentheses=keep_cjk,numbers=normalized",
+          "reading": false,
+          "relative": {
+            "high": 1.4003190588800714,
+            "low": 0.9937849558603635,
+            "point": 1.1807308970099668
+          },
+          "resamples": 10000,
+          "role": "sensitivity",
+          "unit": "char"
+        },
+        {
+          "baseline": 0.0683545819117735,
+          "candidate": 0.11962051834560364,
+          "delta": {
+            "high": 0.05668086490941148,
+            "low": 0.04602496623639321,
+            "point": 0.05126593643383014
+          },
+          "excludes_zero": true,
+          "name": "cer_parentheses_drop",
+          "numbers": "as_written",
+          "options": "numbers=as_written",
+          "reading": false,
+          "relative": {
+            "high": 0.9092341965456481,
+            "low": 0.6255662420518072,
+            "point": 0.7500000000000001
+          },
+          "resamples": 10000,
+          "role": "sensitivity",
+          "unit": "char"
+        },
+        {
+          "baseline": 0.0763197841119919,
+          "candidate": 0.12736830269297802,
+          "delta": {
+            "high": 0.05636589867666205,
+            "low": 0.04603300966895912,
+            "point": 0.05104851858098612
+          },
+          "excludes_zero": true,
+          "name": "cer_parentheses_keep",
+          "numbers": "as_written",
+          "options": "parentheses=keep,numbers=as_written",
+          "reading": false,
+          "relative": {
+            "high": 0.8233444604900747,
+            "low": 0.5451400992586225,
+            "point": 0.668876611418048
+          },
+          "resamples": 10000,
+          "role": "sensitivity",
+          "unit": "char"
+        }
+      ]
+    }
+  },
+  "split": "test",
+  "verdict": null,
+  "versions": {
+    "metric": "1",
+    "norm": "4",
+    "norm_pins": {
+      "fugashi": "1.5.2",
+      "opencc": "1.4.2",
+      "unidic-lite": "1.0.8"
+    }
+  }
+}

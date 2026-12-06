@@ -1,0 +1,28 @@
+# Recording IDs and durations from speech_massive. License: CC BY-NC-SA 4.0 (non-commercial; evaluation only here). Attribution: Lee, Calapodescu, Gaido, Negri and Besacier. Speech-MASSIVE: A Multilingual Speech Dataset for SLU and Beyond. Interspeech 2024.
+id	speaker_id	duration_s
+speech-massive/fr-FR/11418		3.036
+speech-massive/fr-FR/11460		2.280
+speech-massive/fr-FR/11476		2.494
+speech-massive/fr-FR/12004		4.616
+speech-massive/fr-FR/12240		9.960
+speech-massive/fr-FR/12409		3.670
+speech-massive/fr-FR/13255		5.441
+speech-massive/fr-FR/13722		7.740
+speech-massive/fr-FR/13997		2.640
+speech-massive/fr-FR/14040		1.840
+speech-massive/fr-FR/14115		2.160
+speech-massive/fr-FR/1537		2.790
+speech-massive/fr-FR/1594		3.120
+speech-massive/fr-FR/16275		3.020
+speech-massive/fr-FR/16353		2.270
+speech-massive/fr-FR/2412		1.560
+speech-massive/fr-FR/3138		4.156
+speech-massive/fr-FR/3418		4.248
+speech-massive/fr-FR/3447		2.100
+speech-massive/fr-FR/4826		1.800
+speech-massive/fr-FR/4882		1.860
+speech-massive/fr-FR/5157		2.916
+speech-massive/fr-FR/5278		3.120
+speech-massive/fr-FR/5856		3.000
+speech-massive/fr-FR/7531		2.640
+speech-massive/fr-FR/8058		1.880

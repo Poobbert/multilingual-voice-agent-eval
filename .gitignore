@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+dist/
+build/
+*.egg-info/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Data, outputs, weights (anchored to the repo root, so src/asr_eval/data/ and
+# tests/fixtures/data/ are not ignored)
+/data/
+/logs/
+/checkpoints/
+results/**/hyps.jsonl
+results/**/calls.jsonl
+/results/scratch/
+*.safetensors
+*.ckpt
+*.bin
+*.pt
+*.pth
+*.onnx
+*.gguf
+
+# Audio is never committed (test audio is generated at test time)
+*.wav
+*.flac
+*.mp3
+*.ogg
+*.opus
+*.m4a
+
+# OS and editors
+.DS_Store
+.vscode/
+.idea/

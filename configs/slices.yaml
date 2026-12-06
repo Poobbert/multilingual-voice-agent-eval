@@ -1,0 +1,360 @@
+# Evaluation matrix (docs/DESIGN.md) and where each source comes from.
+#
+# Every download is pinned: a Hugging Face commit, or a size plus checksum for each file.
+# Adding a FLEURS language or a market is config-only: pin its files under `sources`, then
+# add a `slices` entry. docs/DATA.md explains the splits.
+
+# Every seeded choice (speaker splits, caps) ranks items by sha256("<seed>/<namespace>/<key>"),
+# so it doesn't depend on Python or numpy random-number versions.
+seed: 1234
+
+rules:
+  min_speakers: 10  # a slice is reported on its own only with >= 10 speakers ...
+  min_utterances: 200  # ... and >= 200 utterances (FLEURS has no speaker IDs: utterances only)
+  cap: 1000  # utterances per slice and split, stratified by speaker (FLEURS: by sentence)
+  min_duration_s: 0.3  # shorter utterances are excluded and counted
+  max_duration_s: 30.0  # longer ones too (the Whisper window)
+  duration_tolerance_s: 0.1  # decoded audio length vs the source's metadata
+  low_n_clusters: 30  # under this many clusters (speakers, sentences, conversations): low-n
+
+sources:
+  fleurs:
+    license: CC BY 4.0
+    citation: "Conneau, Ma, Khanuja, Zhang, Axelrod, Dalmia, Riesa, Rivera and Bapna. FLEURS: Few-shot Learning Evaluation of Universal Representations of Speech. arXiv:2205.12446, 2022."
+    repo_id: google/fleurs
+    revision: 70bb2e84b976b7e960aa89f1c648e09c59f894dd  # 2026-05-15; raw data/ unchanged
+    # dev and test only: FLEURS is evaluation-only. TSVs are plain git files, so their
+    # digest is the git blob SHA-1; the archives are LFS files with a SHA-256.
+    files:
+      - {path: data/en_us/dev.tsv, size: 213065, digest: "git-sha1:4fca22b561c05159f76a7249d653c3e7677103cf"}
+      - {path: data/en_us/test.tsv, size: 367864, digest: "git-sha1:bcd7e3e4ecb8ad2a4d9754fc6be14dd6d3364b54"}
+      - {path: data/en_us/audio/dev.tar.gz, size: 171250900, digest: "sha256:2658fda72f199e12676ecac9415094667a4e14e149b146e568ea00b2a2f0954c"}
+      - {path: data/en_us/audio/test.tar.gz, size: 289851356, digest: "sha256:d9c2e37b41aacd41bc283554a0a82b5476b36887049774ecb2819dcaaa55a356"}
+      - {path: data/es_419/dev.tsv, size: 261638, digest: "git-sha1:e404c887c4c27ceb4b1f9858ef757258f6004874"}
+      - {path: data/es_419/test.tsv, size: 599882, digest: "git-sha1:cdec7d5980706c7f354b89a4a4d31949b65c100f"}
+      - {path: data/es_419/audio/dev.tar.gz, size: 255285841, digest: "sha256:94f0f3d9fd89c0496385bf0991f2565410cc489a73dd18cafa0ee0177dc5c815"}
+      - {path: data/es_419/audio/test.tar.gz, size: 582112372, digest: "sha256:981802f6c828fd214fcf8bfc1036d80c9184b6eeb5650b3f7882f8affec046c9"}
+      - {path: data/ja_jp/dev.tsv, size: 142341, digest: "git-sha1:0bba0bbe0a5189b9c6c6db327f380c42f869a727"}
+      - {path: data/ja_jp/test.tsv, size: 361174, digest: "git-sha1:f4b9cacaa2cd31d44a25d80bdc1a9653497e816f"}
+      - {path: data/ja_jp/audio/dev.tar.gz, size: 179387192, digest: "sha256:2547f19203e1272aeba99c2235326fea525d6cfb9348bafbea2c3a7929e8e441"}
+      - {path: data/ja_jp/audio/test.tar.gz, size: 448762391, digest: "sha256:5de465fa7aaafc4e2c13aba44771550b8cd2dd29bb9b265daeb6d92ca8e0c136"}
+      - {path: data/cmn_hans_cn/dev.tsv, size: 205248, digest: "git-sha1:bd100387f1cc9861653500cbfeda3270d0e8dddf"}
+      - {path: data/cmn_hans_cn/test.tsv, size: 491487, digest: "git-sha1:3c520b03f63be24c7096021605a95a351038d541"}
+      - {path: data/cmn_hans_cn/audio/dev.tar.gz, size: 217347747, digest: "sha256:3bc33212d5974eef7feb04bc4792458d6cd7e14ff10a1a24772f3c45ea87a822"}
+      - {path: data/cmn_hans_cn/audio/test.tar.gz, size: 525346466, digest: "sha256:09d19ad18f5d7e91076880807e866cd16abd924c7052b55f71cdae91714fc166"}
+      - {path: data/ko_kr/dev.tsv, size: 124920, digest: "git-sha1:b3619479f95836b9aa52fa66da3fd43aae2b77a3"}
+      - {path: data/ko_kr/test.tsv, size: 211844, digest: "git-sha1:205651a43227b76307e360201410776ddd0e80f4"}
+      - {path: data/ko_kr/audio/dev.tar.gz, size: 126162634, digest: "sha256:496edcb5323e75b4a2830f5b5623684a0baf86d3728101853fd4fe503372157c"}
+      - {path: data/ko_kr/audio/test.tar.gz, size: 214425558, digest: "sha256:3489e529f2aad18d3357b746c5f955941d258b79dc60d8a102d5bced2a223184"}
+      - {path: data/fr_fr/dev.tsv, size: 180518, digest: "git-sha1:ea5942ff940cc15e6fa8ab75037273e4e0786a26"}
+      - {path: data/fr_fr/test.tsv, size: 456972, digest: "git-sha1:9f5c1fd360b1bf9a73924591ede7f13f9edaf9a3"}
+      - {path: data/fr_fr/audio/dev.tar.gz, size: 142638560, digest: "sha256:f2f065dec3b02212e27151c51162d2213df55d0a8efc6b88e36992673ddf66e6"}
+      - {path: data/fr_fr/audio/test.tar.gz, size: 349036055, digest: "sha256:d23690e102f373554d1b544cd2ff1e76e4fedeb04953c0b72751a1b7c518cfdd"}
+      - {path: data/pt_br/dev.tsv, size: 225324, digest: "git-sha1:7362f5277daf7bb219dbd8709a8274a2a7074e33"}
+      - {path: data/pt_br/test.tsv, size: 563257, digest: "git-sha1:f913fb7ecf63f3a7495b3a0b7660aa9d300ecf0e"}
+      - {path: data/pt_br/audio/dev.tar.gz, size: 247399617, digest: "sha256:15f2a075859c3b6448e81c867f9c2a77694b3deab6b24ebc632de09bbf401838"}
+      - {path: data/pt_br/audio/test.tar.gz, size: 621291324, digest: "sha256:968d1b68a90132ca1f044f664866418b0db0351a93601a671d5637016da4f49b"}
+
+  ascend:
+    license: CC BY-SA 4.0
+    citation: "Lovenia, Cahyawijaya, Winata et al. ASCEND: A Spontaneous Chinese-English Dataset for Code-switching in Multi-turn Conversation. LREC 2022."
+    repo_id: CAiRE/ASCEND
+    revision: 737e9800ae31be9932ba8464c80366559bd28424  # 2024-07-16
+    # Re-split by conversation (docs/DATA.md): test = the two official-test conversation
+    # pairs plus `test_pairs` seeded pairs; dev = `dev_pairs` seeded pairs; the rest train.
+    test_pairs: 3
+    dev_pairs: 2
+    files:
+      - {path: main/train-00000-of-00003.parquet, size: 316735328, digest: "sha256:3d66ba76f324e0711b779cfb01ee4e772a24a929e1d77a2063cde0506f75976f"}
+      - {path: main/train-00001-of-00003.parquet, size: 366824932, digest: "sha256:569f84f771c3637ca8535bd35e10e62feed2c240833534711909a9c04f51e589"}
+      - {path: main/train-00002-of-00003.parquet, size: 327687102, digest: "sha256:aa76b7ef4a74ff111fd1d2573d0b69e6b6f901df6054618d8e5658a7a394523e"}
+      - {path: main/validation-00000-of-00001.parquet, size: 106532266, digest: "sha256:3bdec53d2abfd3dd4f0d86a6df4e27e60f20660edc9b66055ae0ef8ec05cf7e2"}
+      - {path: main/test-00000-of-00001.parquet, size: 105756434, digest: "sha256:a4c81d2b5ed6124f052089a695972808c16e0ce0c365ec9773c5d1a8fcf043a7"}
+
+  openslr:
+    license: CC BY-SA 4.0 (© 2018, 2019 Google)
+    citation: "Guevara-Rukoz, Demirsahin, He, Chu, Sarin, Pipatsrisawat, Gutkin, Butryna and Kjartansson. Crowdsourcing Latin American Spanish for Low-Resource Text-to-Speech. LREC 2020, pp. 6504-6513."
+    mirrors:  # tried in order (us.openslr.org has a broken certificate)
+      - https://www.openslr.org/resources
+      - https://openslr.trmal.net/resources
+      - https://openslr.elda.org/resources
+    # Per country: a seeded, gender-stratified speaker split. A country with fewer than
+    # test_speakers + dev_speakers + 1 speakers (Puerto Rico) can't be split: all train.
+    test_speakers: 10
+    dev_speakers: 4
+    exclude_speakers:
+      arf_02485: reads only weather messages; rows duplicate SLR61's separate weather corpus
+      arf_03398: reads only weather messages; rows duplicate SLR61's separate weather corpus
+      arf_04311: reads only weather messages; rows duplicate SLR61's separate weather corpus
+    corpora:  # md5s from each resource's checksum.md5
+      ar:
+        resource: 61
+        files:
+          - {path: es_ar_female.zip, size: 1262394798, digest: "md5:7647bfc841e72d2d06442f565af47405"}
+          - {path: es_ar_male.zip, size: 551574109, digest: "md5:0283fa4ed43b094282c38bf85e5e5048"}
+          - {path: line_index_female.tsv, size: 294085, digest: "md5:c9810bf616e87d694285f24732c37d75"}
+          - {path: line_index_male.tsv, size: 139328, digest: "md5:95bc4e1f7a61507499ded50368eab8de"}
+      cl:
+        resource: 71
+        files:
+          - {path: es_cl_female.zip, size: 585615697, digest: "md5:c700820361786f1cfb4da1a2689d336b"}
+          - {path: es_cl_male.zip, size: 859750206, digest: "md5:1554fb3a317e3374f40961610e06d952"}
+          - {path: line_index_female.tsv, size: 135202, digest: "md5:ed3f3c5d1053a539447492d6a05ebb6c"}
+          - {path: line_index_male.tsv, size: 205357, digest: "md5:ebfcf9b96eb90932c8493c5beee4403b"}
+      co:
+        resource: 72
+        files:
+          - {path: es_co_female.zip, size: 801960444, digest: "md5:15292e04820004c5e7fbb57ceaa65717"}
+          - {path: es_co_male.zip, size: 810070088, digest: "md5:069d8ae6491471065c9d9d2fc8b92380"}
+          - {path: line_index_female.tsv, size: 182532, digest: "md5:2a6305db1d1d970dee3b8c0a7db04228"}
+          - {path: line_index_male.tsv, size: 196506, digest: "md5:7bb0bd3c080cdc98de3a08ba110cf1f6"}
+      pe:
+        resource: 73
+        files:
+          - {path: es_pe_female.zip, size: 913983951, digest: "md5:806900cc7c20b756113e037e1284a8d7"}
+          - {path: es_pe_male.zip, size: 1026322863, digest: "md5:5a14f5f3031e4aacdc4f8a5e799fae48"}
+          - {path: line_index_female.tsv, size: 195257, digest: "md5:33de18b1c7ee262e740a1ca9442b7cca"}
+          - {path: line_index_male.tsv, size: 225409, digest: "md5:d1fbc9c0c184e55d371a108f06b68b78"}
+      pr:
+        resource: 74
+        files:  # female speakers only
+          - {path: es_pr_female.zip, size: 214181314, digest: "md5:151f45e3e16c5d6d8803570a37a00a1f"}
+          - {path: line_index_female.tsv, size: 48970, digest: "md5:32b4fb48174f5b4a77abe60b2724d413"}
+      ve:
+        resource: 75
+        files:
+          - {path: es_ve_female.zip, size: 517000277, digest: "md5:1e73d243bcaefc436cb118008cc2bcd9"}
+          - {path: es_ve_male.zip, size: 526316727, digest: "md5:97ec07e0ca3efe32c200559b2ca5ef40"}
+          - {path: line_index_female.tsv, size: 125924, digest: "md5:4c777ce924556637bb9840b13e7e7876"}
+          - {path: line_index_male.tsv, size: 135878, digest: "md5:33e931afa100956d3866258e34f49612"}
+
+  common_voice:
+    license: CC0 1.0, plus the Mozilla Data Collective terms (no re-hosting or re-sharing; no attempt to identify speakers)
+    citation: "Ardila, Branson, Davis, Henretty, Kohler, Meyer, Morais, Saunders, Tyers and Weber. Common Voice: A Massively-Multilingual Speech Corpus. LREC 2020."
+    # Mozilla Data Collective: accept each dataset's terms on its page first
+    # (https://mozilladatacollective.com/datasets/<mdc_id>), and set MDC_API_KEY in .env.
+    api_url: https://mozilladatacollective.com/api
+    release: cv-corpus-27.0-2026-09-11
+    datasets:
+      es:
+        mdc_id: cmu5kitx700pemi073feoiqqu
+        file: {path: common-voice-scripted-speech-27-0-spanis-8d20e589.tar.gz, size: 51943162413, digest: "sha256:b7c1f303ebe3c4a637afdd3d31c5aaa3da131a893ce77169db182068f342e4c1"}
+      ja:
+        mdc_id: cmu5xbhnf00fmnq07z9p3aa70
+        file: {path: common-voice-scripted-speech-27-0-japane-ea5ad4e9.tar.gz, size: 15417014005, digest: "sha256:dba2e11b7b1365360a5f1f31a97cd83410760b9071734c0376d896428c299882"}
+      zh-CN:
+        mdc_id: cmu5lcunh00qimh078sdd5so8
+        file: {path: common-voice-scripted-speech-27-0-chines-b098f12c.tar.gz, size: 22978420467, digest: "sha256:e3aeb837ad5148b9081ee3cdda00f8f1021ac30ee261a6527525b721347ed7d8"}
+      zh-TW:
+        mdc_id: cmu5wkw5i00c6o107jnm3t51u
+        file: {path: common-voice-scripted-speech-27-0-chines-aea50ebd.tar.gz, size: 3173160333, digest: "sha256:96615945c476f795e03b666d1793b5e7fa8f080bfe92cb73c54fcf6254e2b094"}
+
+  massive_agents:
+    license: CC BY 4.0
+    citation: "Kulkarni, Mazzia, Gaspers, Hench and FitzGerald. MASSIVE-Agents: A Benchmark for Multilingual Function-Calling in 52 Languages. Findings of EMNLP 2025, pp. 20193-20215."
+    repo_id: AmazonScience/massive-agents
+    revision: b6156972182bdf34e68c5b5dfbfe6d30db82f104  # 2026-05-20
+    # The repo holds two request sets. This is the full one; its request count differs a lot
+    # between markets (docs/DATA.md).
+    folder: massive-full-converted-all-langs-with-id
+    # Markets with tool-call requests. Adding one is config-only: pin its two files.
+    markets: [en-US, ja-JP, es-ES, ko-KR, fr-FR, pt-PT, zh-TW]
+    # The dev subset: a seeded fifth of the distinct MASSIVE IDs of these seven markets,
+    # spread across functions, the same IDs in every market. Tuning uses it; it is never
+    # reported. A market added later uses the same IDs and does not go into this list.
+    dev_one_in: 5
+    dev_markets: [en-US, ja-JP, es-ES, ko-KR, fr-FR, pt-PT, zh-TW]
+    files:
+      - {path: massive-full-converted-all-langs-with-id/en-US/input.jsonl, size: 81866563, digest: "sha256:2a43ab25bec162ae5c77e340d7afe0cdafa3dcd8972ca30b6ebe77d929545c4a"}
+      - {path: massive-full-converted-all-langs-with-id/en-US/golden.jsonl, size: 256566, digest: "git-sha1:5767c73a44ce78303d1ccbfb5333db03e5a163ec"}
+      - {path: massive-full-converted-all-langs-with-id/ja-JP/input.jsonl, size: 45320276, digest: "sha256:2ade33ecb1ef699b6fc0a92afc0e90f1eeb239f8f2d45aad45ed419c6aa1184c"}
+      - {path: massive-full-converted-all-langs-with-id/ja-JP/golden.jsonl, size: 157042, digest: "git-sha1:9226825ca285025d64f66f04c121f33f5e20b19f"}
+      - {path: massive-full-converted-all-langs-with-id/es-ES/input.jsonl, size: 38301877, digest: "sha256:6c227487fbaa8bca305d45fc894fce6d94962a731d644fcbf1a6ca77109ec876"}
+      - {path: massive-full-converted-all-langs-with-id/es-ES/golden.jsonl, size: 123034, digest: "git-sha1:c24f47d14fdff2a5d156c79e8433f4294ebbd77e"}
+      - {path: massive-full-converted-all-langs-with-id/ko-KR/input.jsonl, size: 35263086, digest: "sha256:a5861a99bb9be658ff754f689573202b752e4235e11008bd732e34c9ff51bf37"}
+      - {path: massive-full-converted-all-langs-with-id/ko-KR/golden.jsonl, size: 117691, digest: "git-sha1:a8660b9cb70e11407f5442af059bc9eae06f409d"}
+      - {path: massive-full-converted-all-langs-with-id/fr-FR/input.jsonl, size: 40777350, digest: "sha256:65b375c95bd5b7bc0e916c269fd306d3a33e8c508ac64bcfe2250f4bc9648ee2"}
+      - {path: massive-full-converted-all-langs-with-id/fr-FR/golden.jsonl, size: 127744, digest: "git-sha1:8f12bbe9905e8d46db3a8cb93887332d806f2ad5"}
+      - {path: massive-full-converted-all-langs-with-id/pt-PT/input.jsonl, size: 22480745, digest: "sha256:9c8f1c0bfb775efd6c7cc80f512f601e6f26a52aee115838aa2c0bbb160d6879"}
+      - {path: massive-full-converted-all-langs-with-id/pt-PT/golden.jsonl, size: 67576, digest: "git-sha1:bfe69074c1a917a4a40c01bc6f6f986942a5dc15"}
+      - {path: massive-full-converted-all-langs-with-id/zh-TW/input.jsonl, size: 22030126, digest: "sha256:49487853bc5b07d3bf4ec5d7eae6e2c0e2edd6c2e6d1a19998bb2c1a457d028d"}
+      - {path: massive-full-converted-all-langs-with-id/zh-TW/golden.jsonl, size: 70060, digest: "git-sha1:eb6e829b218212e263a3c37463ac1d5682a4fe37"}
+
+  speech_massive:
+    license: CC BY-NC-SA 4.0 (non-commercial; evaluation only here)
+    citation: "Lee, Calapodescu, Gaido, Negri and Besacier. Speech-MASSIVE: A Multilingual Speech Dataset for SLU and Beyond. Interspeech 2024."
+    # The test split lives in its own gated repo: accept the access conditions at
+    # https://huggingface.co/datasets/FBK-MT/Speech-MASSIVE-test and set HF_TOKEN in .env.
+    repo_id: FBK-MT/Speech-MASSIVE-test
+    revision: 2e6d34fb35e3ac7021980fb018e7894b151a5c8e  # 2025-09-25
+    gated: true
+    # One market's files are every `<market>/test-*.parquet` pinned here. The repo hides its
+    # checksums from accounts without access, so they can only be read after accepting.
+    files:
+      - {path: es-ES/test-00000-of-00003.parquet, size: 357128948, digest: "sha256:873a8b5ac4d721e2c0ea29086cadac79ee128022b5357387394b9dc19b6a3f81"}
+      - {path: es-ES/test-00001-of-00003.parquet, size: 365659702, digest: "sha256:02efe03c595f5efc91559cf5e3cf6cf23847089af5bbc6e9626c5e9a692aa31f"}
+      - {path: es-ES/test-00002-of-00003.parquet, size: 363692601, digest: "sha256:4e06d0f83983ede378d749c8e3e0a87b597b652945977ff3bd7ec802a35e8991"}
+      - {path: fr-FR/test-00000-of-00002.parquet, size: 444816860, digest: "sha256:cf33b4d448314f06194d4c2378a0d59c52f269a722f0e2aad52128d0d3986aac"}
+      - {path: fr-FR/test-00001-of-00002.parquet, size: 437898635, digest: "sha256:bf02dcb516ec2c996d612ee3a15f1d0b9b850ca201e48e987234fa2c70f493d6"}
+      - {path: ko-KR/test-00000-of-00002.parquet, size: 428144773, digest: "sha256:c066fd3924761b8aa231665ca3e105fcc10072b88aac81e52947a0f1b70aa9e7"}
+      - {path: ko-KR/test-00001-of-00002.parquet, size: 439425281, digest: "sha256:99808455bffea441a6a445a88fe3cd5fa700e1a70c988567d2915faa72be2a40"}
+      - {path: pt-PT/test-00000-of-00003.parquet, size: 322790531, digest: "sha256:4ec2e97e51758eecd0c2ca84f9dda4749437e8d3ebdd13557bca5b9aa5c8cbd4"}
+      - {path: pt-PT/test-00001-of-00003.parquet, size: 322681745, digest: "sha256:5d7bdc5491a46207ff0f2fee1a030a4201f3834ce9ef7dd716738107e939c580"}
+      - {path: pt-PT/test-00002-of-00003.parquet, size: 329102030, digest: "sha256:43e2648913f9024464bda5b64fdc60ce485f15b0da58c9070f43255ed6eaddc5"}
+
+  slurp:
+    license: audio CC BY-NC 4.0 (non-commercial; evaluation only here); text CC BY 4.0
+    citation: "Bastianelli, Vanzo, Swietojanski and Rieser. SLURP: A Spoken Language Understanding Resource Package. EMNLP 2020, pp. 7252-7262."
+    # Text and speaker codes: the GitHub repo at a pinned commit (2022-04-20). Audio: the
+    # archive of real recordings on Zenodo (record 4274930), md5 from Zenodo.
+    repo: pswietojanski/slurp
+    revision: 8eb16545762be97ace75334109d73824217311f1
+    files:
+      - {path: dataset/slurp/test.jsonl, size: 3267569, digest: "git-sha1:d98a6962767dd6a03cae20c31d03c7bf7e4c36af"}
+      - {path: dataset/slurp/metadata.json, size: 18473896, digest: "git-sha1:7e5cdbe5f7dcc900fad8ca22aca1a0c249bb01fc"}
+    audio_base: https://zenodo.org/records/4274930/files
+    audio: {path: slurp_real.tar.gz, size: 3918185662, digest: "md5:9efc0f058ced47bf5131c7cb2cade513"}
+    audio_connections: 16  # Zenodo allows about 0.1 MB/s per connection
+    market: en-US  # SLURP's test sentences are the requests of MASSIVE's en-US test split
+
+# The report's markets, in the order it shows them, each with its slices as names or
+# globs in the order they are shown: slices with many speakers lead, and OpenSLR is the
+# clean-speech control. Every reported slice is in exactly one market. A market is a
+# heading: its slices are never pooled. Portuguese is two markets: Brazilian and European Portuguese are never pooled.
+markets:
+  - {title: Japanese, slices: ["ja/cv", "ja/fleurs"]}
+  - {title: Spanish, slices: ["es-es/smassive*", "es/cv/*", "es-419/fleurs", "es/slr/*"]}
+  - {title: Korean, slices: ["ko-kr/smassive", "ko/fleurs"]}
+  - {title: French, slices: ["fr-fr/smassive*", "fr/fleurs"]}
+  - {title: Portuguese (Portugal), slices: ["pt-pt/smassive"]}
+  - {title: Portuguese (Brazil), slices: ["pt-br/fleurs"]}
+  - {title: Taiwan Mandarin, slices: ["zh-tw/cv"]}
+  - {title: English (the control), slices: ["en/slurp/*", "en/fleurs"]}
+  - {title: Mandarin–English code-switching, slices: ["zh-en/ascend/*", "zh-en/ascend-official"]}
+  - {title: "Mandarin, mainland (comparison only)", slices: ["zh/cv", "zh/fleurs"]}
+
+slices:
+  # FLEURS: evaluation-only. No speaker IDs, so CIs resample sentences.
+  - {name: en/fleurs, source: fleurs, subset: en_us, language: en, locale: en-US, metric: wer}
+  - {name: es-419/fleurs, source: fleurs, subset: es_419, language: es, locale: es-419, metric: wer}
+  - {name: ja/fleurs, source: fleurs, subset: ja_jp, language: ja, locale: ja-JP, metric: cer}
+  - {name: zh/fleurs, source: fleurs, subset: cmn_hans_cn, language: zh, locale: zh-CN, metric: cer}
+  # Markets added through config only. Brazilian Portuguese: never pooled with the
+  # European Portuguese of MASSIVE and Speech-MASSIVE.
+  - {name: ko/fleurs, source: fleurs, subset: ko_kr, language: ko, locale: ko-KR, metric: cer}
+  - {name: fr/fleurs, source: fleurs, subset: fr_fr, language: fr, locale: fr-FR, metric: wer}
+  - {name: pt-br/fleurs, source: fleurs, subset: pt_br, language: pt, locale: pt-BR, metric: wer}
+
+  # OpenSLR 61, 71–75: Spanish by country, clean read speech, our speaker-disjoint split.
+  - {name: es/slr/ar, source: openslr, country: ar, language: es, locale: es-AR, metric: wer}
+  - {name: es/slr/cl, source: openslr, country: cl, language: es, locale: es-CL, metric: wer}
+  - {name: es/slr/co, source: openslr, country: co, language: es, locale: es-CO, metric: wer}
+  - {name: es/slr/pe, source: openslr, country: pe, language: es, locale: es-PE, metric: wer}
+  - {name: es/slr/pr, source: openslr, country: pr, language: es, locale: es-PR, metric: wer}
+  - {name: es/slr/ve, source: openslr, country: ve, language: es, locale: es-VE, metric: wer}
+
+  # Common Voice Spanish by self-reported accent (configs/cv_accents.yaml), official splits.
+  - {name: es/cv/mexico, source: common_voice, cv_locale: es, bucket: mexico, language: es, locale: es, metric: wer, priority: true}
+  - {name: es/cv/caribe, source: common_voice, cv_locale: es, bucket: caribe, language: es, locale: es, metric: wer}
+  - {name: es/cv/andino, source: common_voice, cv_locale: es, bucket: andino, language: es, locale: es, metric: wer}
+  - {name: es/cv/rioplatense, source: common_voice, cv_locale: es, bucket: rioplatense, language: es, locale: es, metric: wer}
+  - {name: es/cv/chileno, source: common_voice, cv_locale: es, bucket: chileno, language: es, locale: es, metric: wer}
+  - {name: es/cv/centroamerica, source: common_voice, cv_locale: es, bucket: centroamerica, language: es, locale: es, metric: wer}
+  - {name: es/cv/spain_north, source: common_voice, cv_locale: es, bucket: spain_north, language: es, locale: es, metric: wer}
+  - {name: es/cv/spain_south, source: common_voice, cv_locale: es, bucket: spain_south, language: es, locale: es, metric: wer}
+
+  # Common Voice as a second source for Japanese and Mandarin.
+  # The note has no number in it on purpose: it stands under every table that shows the
+  # slice, and a count there would be a number that no code computed.
+  - name: ja/cv
+    source: common_voice
+    cv_locale: ja
+    language: ja
+    locale: ja
+    metric: cer
+    note: A few of its clips are too short for the sentence in their reference to have been read in full. Nearly all of such a clip's text counts as deleted, for every system, which raises every rate on this slice. The clips are scored as they are.
+  - {name: zh/cv, source: common_voice, cv_locale: zh-CN, language: zh, locale: zh-CN, metric: cer}
+  # Taiwan Mandarin, the Traditional-script market. Scored like zh: OpenCC on both sides.
+  - {name: zh-tw/cv, source: common_voice, cv_locale: zh-TW, language: zh, locale: zh-TW, metric: cer}
+
+  # ASCEND: Mandarin–English code-switching, our conversation-disjoint split, by language tag.
+  # `decode_language: zh` on all four: a forced run tells the recognizer Chinese for
+  # every ASCEND recording, the English-tagged ones included. The tag is a gold label that
+  # a deployed system would not have; the auto-detect run shows the other side.
+  - {name: zh-en/ascend/zh, source: ascend, tag: zh, language: zh, decode_language: zh, locale: zh-en, metric: cer}
+  - {name: zh-en/ascend/en, source: ascend, tag: en, language: en, decode_language: zh, locale: zh-en, metric: wer}
+  - {name: zh-en/ascend/mixed, source: ascend, tag: mixed, language: zh-en, decode_language: zh, locale: zh-en, metric: mer}
+  # The official ASCEND test split (2 speakers), only for comparing with published numbers.
+  - {name: zh-en/ascend-official, source: ascend, scheme: official, language: zh-en, decode_language: zh, locale: zh-en, metric: mer, role: comparability}
+
+  # Speech-MASSIVE: real speech for the tool-call requests of four markets. A slice
+  # holds the validated recordings of its market's requests; dev is the dev subset of those
+  # requests. Not capped: the request is the unit. A market's name is the locale of the
+  # text; `note` says who read it, and is stated beside the slice's results.
+  - name: es-es/smassive
+    source: speech_massive
+    market: es-ES
+    language: es
+    locale: es-ES
+    metric: wer
+    note: Spain-Spanish wording read mostly by speakers born elsewhere; the largest group was born in Mexico.
+  - name: fr-fr/smassive
+    source: speech_massive
+    market: fr-FR
+    language: fr
+    locale: fr-FR
+    metric: wer
+    note: Mostly speakers born in France; it includes a Canada-born group, too small to report on its own.
+  - name: ko-kr/smassive
+    source: speech_massive
+    market: ko-KR
+    language: ko
+    locale: ko-KR
+    metric: cer
+    note: Native Korean speakers, nearly all of them living outside Korea.
+  - {name: pt-pt/smassive, source: speech_massive, market: pt-PT, language: pt, locale: pt-PT, metric: wer}
+  # es-ES by where the speaker was born, from the speaker metadata. A birthplace, not an
+  # accent claim; the wording is Spain's in both. The Spain-born slice is low-n.
+  # These two lists are withheld: a list would say where each recording's speaker was born,
+  # so it is built locally, and git holds this rule, the counts and each list's checksum.
+  - name: es-es/smassive/born-mexico
+    source: speech_massive
+    market: es-ES
+    born: Mexico
+    language: es
+    locale: es-ES
+    metric: wer
+    note: Speakers born in Mexico, by the speaker metadata, reading Spain-Spanish wording. A birthplace, not an accent claim.
+  - name: es-es/smassive/born-spain
+    source: speech_massive
+    market: es-ES
+    born: Spain
+    language: es
+    locale: es-ES
+    metric: wer
+    note: Speakers born in Spain, by the speaker metadata. A birthplace, not an accent claim.
+  # Supplements: recordings whose audio was not validated against the text. They are
+  # left out of the slices above and scored only for one extra row with them included.
+  # ko-KR and pt-PT have none.
+  - {name: es-es/smassive/unvalidated, source: speech_massive, market: es-ES, recordings: unvalidated, role: supplement, language: es, locale: es-ES, metric: wer}
+  - {name: fr-fr/smassive/unvalidated, source: speech_massive, market: fr-FR, recordings: unvalidated, role: supplement, language: fr, locale: fr-FR, metric: wer}
+
+  # SLURP: real English speech for the control market's requests, headset recordings only,
+  # by whether English is the speaker's first language. "en", not en-US: nothing says the
+  # speakers are American, and the text uses British spellings.
+  # Not capped: the request is the unit. Recorded on one headset setup, unlike
+  # Speech-MASSIVE's crowd recordings, which the note says wherever the two are compared.
+  - name: en/slurp/native
+    source: slurp
+    speakers: native
+    language: en
+    locale: en
+    metric: wer
+    note: Recorded on a headset in one setup, unlike Speech-MASSIVE's crowd recordings on speakers' own devices. Nothing says its speakers are American. A time written with `a.m.` or `p.m.` is charged as an error where the reference writes `am` or `pm`, so part of the distance between systems on this slice is how each writes a time.
+  - name: en/slurp/nonnative
+    source: slurp
+    speakers: nonnative
+    language: en
+    locale: en
+    metric: wer
+    note: Speakers whose first language is not English, on the same headset setup. A time written with `a.m.` or `p.m.` is charged as an error where the reference writes `am` or `pm`, so part of the distance between systems on this slice is how each writes a time.

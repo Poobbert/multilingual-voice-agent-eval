@@ -1,0 +1,270 @@
+{
+  "baseline": {
+    "fingerprint": "2a38e12bee35cfc3d6e62f93657b4d0989d7a8e15263384bd3b7105e65c7abd4",
+    "hypotheses_sha256": "f660e2f9981c14b69c3aab5ec937f06836c7835a2fb5d7c39a2d3381a2c1e59a",
+    "kind": "experiment",
+    "lang": "forced",
+    "model": "whisper-small",
+    "run_id": "20261117-whisper-small-dev-forced-2a38e12b",
+    "variant": null
+  },
+  "candidate": {
+    "fingerprint": "0afd90c77197fa853b8a85a1eae3462c876cd5398908fc3b1db402e83f7c9fb3",
+    "hypotheses_sha256": "4f54d185805e59a3115a0ff74ff6687cc0f088425776cda03902eaab3af0fb9a",
+    "kind": "experiment",
+    "lang": "forced",
+    "model": "whisper-small",
+    "run_id": "20261117-whisper-small-dev-forced-beam5-0afd90c7",
+    "variant": "beam5"
+  },
+  "format": 1,
+  "limit": null,
+  "settings": {
+    "confidence": 0.95,
+    "error_rate_margin": null,
+    "gate": false,
+    "low_n_clusters": 30,
+    "resamples": 10000,
+    "seed": 1234,
+    "targets": []
+  },
+  "slices": {
+    "es/cv/mexico": {
+      "language": "es",
+      "metric": "wer",
+      "n": {
+        "cluster_kind": "speaker",
+        "clusters": 128,
+        "low_n": false,
+        "scope": null,
+        "utterances": 641
+      },
+      "role": "reported",
+      "rows": [
+        {
+          "baseline": 0.10808672258268713,
+          "candidate": 0.09605950308593132,
+          "delta": {
+            "high": -0.007341688735041795,
+            "low": -0.017271756242344474,
+            "point": -0.012027219496755809
+          },
+          "excludes_zero": true,
+          "name": "wer",
+          "numbers": "normalized",
+          "options": "parentheses=keep,numbers=normalized",
+          "reading": false,
+          "relative": {
+            "high": -0.07256859710731504,
+            "low": -0.1502515974044041,
+            "point": -0.11127379209370418
+          },
+          "resamples": 10000,
+          "role": "primary",
+          "unit": "word"
+        },
+        {
+          "baseline": 0.10128184839373318,
+          "candidate": 0.08941288178509257,
+          "delta": {
+            "high": -0.0072579515118641105,
+            "low": -0.016957212677984196,
+            "point": -0.011868966608640605
+          },
+          "excludes_zero": true,
+          "name": "wer_no_diacritics",
+          "numbers": "normalized",
+          "options": "parentheses=keep,fold_diacritics=True,numbers=normalized",
+          "reading": false,
+          "relative": {
+            "high": -0.07680197054083861,
+            "low": -0.1576013052574131,
+            "point": -0.11718749999999999
+          },
+          "resamples": 10000,
+          "role": "sensitivity",
+          "unit": "word"
+        },
+        {
+          "baseline": 0.11188369152970923,
+          "candidate": 0.10050568900126422,
+          "delta": {
+            "high": -0.006556287294200696,
+            "low": -0.016755738518656544,
+            "point": -0.011378002528445008
+          },
+          "excludes_zero": true,
+          "name": "wer_no_number_step",
+          "numbers": "as_written",
+          "options": "parentheses=keep,numbers=as_written",
+          "reading": false,
+          "relative": {
+            "high": -0.06222222222222225,
+            "low": -0.1411137779964153,
+            "point": -0.10169491525423731
+          },
+          "resamples": 10000,
+          "role": "sensitivity",
+          "unit": "word"
+        },
+        {
+          "baseline": 0.10808672258268713,
+          "candidate": 0.09605950308593132,
+          "delta": {
+            "high": -0.007341688735041795,
+            "low": -0.017271756242344474,
+            "point": -0.012027219496755809
+          },
+          "excludes_zero": true,
+          "name": "wer_parentheses_drop",
+          "numbers": "normalized",
+          "options": "numbers=normalized",
+          "reading": false,
+          "relative": {
+            "high": -0.07256859710731504,
+            "low": -0.1502515974044041,
+            "point": -0.11127379209370418
+          },
+          "resamples": 10000,
+          "role": "sensitivity",
+          "unit": "word"
+        }
+      ]
+    },
+    "ja/cv": {
+      "language": "ja",
+      "metric": "cer",
+      "n": {
+        "cluster_kind": "speaker",
+        "clusters": 836,
+        "low_n": false,
+        "scope": null,
+        "utterances": 1000
+      },
+      "role": "reported",
+      "rows": [
+        {
+          "baseline": 0.3221258659948646,
+          "candidate": 0.5726466740952473,
+          "delta": {
+            "high": 0.4377526501013777,
+            "low": 0.09015055746140653,
+            "point": 0.2505208081003827
+          },
+          "excludes_zero": true,
+          "name": "cer",
+          "numbers": "as_written",
+          "options": "numbers=as_written",
+          "reading": false,
+          "relative": {
+            "high": 1.4017248404896352,
+            "low": 0.267869671849621,
+            "point": 0.7777109339750337
+          },
+          "resamples": 10000,
+          "role": "primary",
+          "unit": "char"
+        },
+        {
+          "baseline": 0.21228097379438673,
+          "candidate": 0.40417118933167934,
+          "delta": {
+            "high": 0.3442011874784738,
+            "low": 0.06120235243146425,
+            "point": 0.1918902155372926
+          },
+          "excludes_zero": true,
+          "name": "reading_cer",
+          "numbers": "as_written",
+          "options": "numbers=as_written",
+          "reading": true,
+          "relative": {
+            "high": 1.7330369540402628,
+            "low": 0.262116853240108,
+            "point": 0.903944485025566
+          },
+          "resamples": 10000,
+          "role": "beside",
+          "unit": "char"
+        },
+        {
+          "baseline": 0.319619029201315,
+          "candidate": 0.5695706826532586,
+          "delta": {
+            "high": 0.4366563534796014,
+            "low": 0.08993454756011489,
+            "point": 0.2499516534519436
+          },
+          "excludes_zero": true,
+          "name": "cer_number_step",
+          "numbers": "normalized",
+          "options": "numbers=normalized",
+          "reading": false,
+          "relative": {
+            "high": 1.410197145255718,
+            "low": 0.2698228942801491,
+            "point": 0.7820299500831949
+          },
+          "resamples": 10000,
+          "role": "sensitivity",
+          "unit": "char"
+        },
+        {
+          "baseline": 0.21036656549147795,
+          "candidate": 0.4038835707058915,
+          "delta": {
+            "high": 0.34652802332611216,
+            "low": 0.062065099640467754,
+            "point": 0.19351700521441353
+          },
+          "excludes_zero": true,
+          "name": "reading_cer_number_step",
+          "numbers": "normalized",
+          "options": "numbers=normalized",
+          "reading": true,
+          "relative": {
+            "high": 1.7656270881466882,
+            "low": 0.26837584616869725,
+            "point": 0.9199038105808359
+          },
+          "resamples": 10000,
+          "role": "sensitivity",
+          "unit": "char"
+        },
+        {
+          "baseline": 0.3214199351936935,
+          "candidate": 0.5715045702954974,
+          "delta": {
+            "high": 0.4368868303739087,
+            "low": 0.09010266014922966,
+            "point": 0.2500846351018039
+          },
+          "excludes_zero": true,
+          "name": "cer_parentheses_keep",
+          "numbers": "as_written",
+          "options": "parentheses=keep,numbers=as_written",
+          "reading": false,
+          "relative": {
+            "high": 1.4029953550379644,
+            "low": 0.2675436130194899,
+            "point": 0.7780619921757447
+          },
+          "resamples": 10000,
+          "role": "sensitivity",
+          "unit": "char"
+        }
+      ]
+    }
+  },
+  "split": "dev",
+  "verdict": null,
+  "versions": {
+    "metric": "1",
+    "norm": "4",
+    "norm_pins": {
+      "fugashi": "1.5.2",
+      "opencc": "1.4.2",
+      "unidic-lite": "1.0.8"
+    }
+  }
+}

@@ -1,0 +1,20 @@
+# The environment Qwen3-ASR runs in. It is not part of the main project:
+# `qwen-asr` pins a transformers version that the main environment can't share, so it has
+# its own lock here and its own .venv, and the runner drives worker.py in it over a pipe.
+#
+#   uv sync --project envs/qwen-asr --locked     # create or update envs/qwen-asr/.venv
+#
+# Nothing else is installed here on purpose: worker.py needs only qwen-asr and torch.
+[project]
+name = "asr-eval-qwen-asr-env"
+version = "0"
+description = "Side environment for the official qwen-asr package"
+requires-python = "==3.12.*"
+dependencies = [
+    "qwen-asr==0.0.6",
+    "torch==2.15.0",
+]
+
+[tool.uv]
+package = false
+python-preference = "only-managed"

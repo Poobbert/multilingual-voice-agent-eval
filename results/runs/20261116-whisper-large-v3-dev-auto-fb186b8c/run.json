@@ -1,0 +1,242 @@
+{
+  "created": "2026-11-16",
+  "fingerprint": "fb186b8ccd3651e4fe20fd6b425af0956c8e94caaa1da15123c6b9725f6540f0",
+  "format": 1,
+  "harness": {
+    "asr_eval": "0.1.0",
+    "metric_version": "1",
+    "norm_version": "2"
+  },
+  "identity": {
+    "backend_config": {},
+    "decode_version": "1",
+    "decoding": {
+      "max_new_tokens": 440,
+      "num_beams": 1
+    },
+    "imported": null,
+    "kind": "full",
+    "lang": "auto",
+    "limit": null,
+    "model": {
+      "attention": "sdpa",
+      "backend": "whisper_hf",
+      "batch_size": 24,
+      "dtype": "float16",
+      "files_sha256": "a8ed40b8a27ba415c6c0196b9fbe6599200fdd55dcddc02bd6e3cfdb0ea6ec3e",
+      "name": "whisper-large-v3",
+      "repo_id": "openai/whisper-large-v3",
+      "revision": "06f233fe06e710322aca913c1bc4249a0d71fce1"
+    },
+    "slices": {
+      "es-419/fleurs": {
+        "decode_language": "es",
+        "manifest_sha256": "11501c294e87c16173c1bb19c65c6d2ad90d531b2a28f93ebad562f585af29e6",
+        "utterances": 407
+      },
+      "es-es/smassive": {
+        "decode_language": "es",
+        "manifest_sha256": "7b3ebb70b70282aba3fbe2d64182f3fca19ac6d05ff59eb084cdaa16f4ed9a4e",
+        "utterances": 170
+      },
+      "es-es/smassive/born-mexico": {
+        "decode_language": "es",
+        "manifest_sha256": "e18addd60a2ef0f8ec00742a1c8ce06ac16b764a59b7631c965050993f0a2f65",
+        "utterances": 81
+      },
+      "es-es/smassive/born-spain": {
+        "decode_language": "es",
+        "manifest_sha256": "dd0bb08c9bb18832d00c0e388016946510dbd2f5336a2122b604586acb3ed3ac",
+        "utterances": 33
+      },
+      "es-es/smassive/unvalidated": {
+        "decode_language": "es",
+        "manifest_sha256": "66ec1c39a48329c35a8b33a438cd09290b1e3ec0136ff00583288dc2ae786ba7",
+        "utterances": 2
+      },
+      "es/cv/andino": {
+        "decode_language": "es",
+        "manifest_sha256": "29546f4afd0f12e58c0b432d1ab4cb8d7b30acb37e799802c4ac6e13318e4721",
+        "utterances": 349
+      },
+      "es/cv/caribe": {
+        "decode_language": "es",
+        "manifest_sha256": "1f63be0d6327db9e773daef107ab14a43c3f7de3f6e133d80e4d067ddfd53351",
+        "utterances": 297
+      },
+      "es/cv/centroamerica": {
+        "decode_language": "es",
+        "manifest_sha256": "ae2e7a497ef64cbee6661fd15ea903dea528c4c35ada4c619e39db7ada9dbb14",
+        "utterances": 126
+      },
+      "es/cv/mexico": {
+        "decode_language": "es",
+        "manifest_sha256": "d7be83c895923ef158f305a3d0fe402943344a30c107160c1d4f57ac6280a998",
+        "utterances": 641
+      },
+      "es/cv/rioplatense": {
+        "decode_language": "es",
+        "manifest_sha256": "0f75de24a7e69561965e74d74fa8ed9559dcd3bff48c72b49d3330419ed17194",
+        "utterances": 308
+      },
+      "es/cv/spain_north": {
+        "decode_language": "es",
+        "manifest_sha256": "2e4307b1f43ef05f2267f8f87613fa3caf279a167f187bf33acb71de51fc67a3",
+        "utterances": 473
+      },
+      "es/cv/spain_south": {
+        "decode_language": "es",
+        "manifest_sha256": "6c5064a04c87f1b37189a061b4171d458c74f83aa2167923afa8d5ea557aaf21",
+        "utterances": 200
+      },
+      "es/slr/ar": {
+        "decode_language": "es",
+        "manifest_sha256": "84a182ee3d1b7f58cf149e694d59d7894bd8c284808e20fb16eb3a9a7222eab7",
+        "utterances": 546
+      },
+      "es/slr/cl": {
+        "decode_language": "es",
+        "manifest_sha256": "94e825a2ffc2ae8d666ef2b3998567b23e38b97cf4f586ff113883784ad07952",
+        "utterances": 575
+      },
+      "es/slr/co": {
+        "decode_language": "es",
+        "manifest_sha256": "c3a4229600a93640a78da48ff706b81dbdad6fc7b09234ed2d7d10cbfa226c6e",
+        "utterances": 598
+      },
+      "es/slr/pe": {
+        "decode_language": "es",
+        "manifest_sha256": "f7c529b65d7ded50cdd15c64375fb1af02bd7bbac2dc48a3fff3f1d0cd2e5270",
+        "utterances": 596
+      },
+      "es/slr/ve": {
+        "decode_language": "es",
+        "manifest_sha256": "eab200742b2e0b9fcc97ebd2c2f8cefd3f7fb616e938195b0b10ee31ddd05650",
+        "utterances": 597
+      },
+      "zh-en/ascend/en": {
+        "decode_language": "zh",
+        "manifest_sha256": "eedb0041da266998f01fd5654ec6c321d652702abecb1b07e29dc9fd16fdfec3",
+        "utterances": 342
+      },
+      "zh-en/ascend/mixed": {
+        "decode_language": "zh",
+        "manifest_sha256": "98bb9167a698a1f1b9f22bbb823a4c07ea23bcb62f58d09d9c5538657911579b",
+        "utterances": 495
+      },
+      "zh-en/ascend/zh": {
+        "decode_language": "zh",
+        "manifest_sha256": "ed15a96e77ff72a7404f8b97ab71982b8a9ffc371af41889a27bc7887e4c2d1d",
+        "utterances": 1000
+      }
+    },
+    "split": "dev",
+    "tag": null,
+    "variant": null,
+    "versions": {
+      "torch": "2.15.0",
+      "transformers": "5.23.0"
+    }
+  },
+  "kind": "full",
+  "run_id": "20261116-whisper-large-v3-dev-auto-fb186b8c",
+  "sessions": [
+    {
+      "busy_gpu": [],
+      "done_after": 7722,
+      "done_before": 0,
+      "ended": "2026-11-15T22:06:39+00:00",
+      "git_dirty": false,
+      "git_sha": "d5611e3ea6556f99477b0d066e861f647ef9a667",
+      "gpu_after": {
+        "name": "NVIDIA GeForce RTX 4090",
+        "sampled_over_s": 2.726246446982259,
+        "total_mib": 24564,
+        "used_mib": 1249,
+        "utilization_pct": [
+          0,
+          1,
+          1,
+          3,
+          2,
+          1
+        ]
+      },
+      "gpu_before": {
+        "name": "NVIDIA GeForce RTX 4090",
+        "sampled_over_s": 2.898807792022126,
+        "total_mib": 24564,
+        "used_mib": 773,
+        "utilization_pct": [
+          6,
+          5,
+          6,
+          4,
+          7,
+          5
+        ]
+      },
+      "loaded": {
+        "attention": "sdpa",
+        "backend": "whisper_hf",
+        "device": "NVIDIA GeForce RTX 4090",
+        "dtype": "float16",
+        "load_s": 1.5792084260028787,
+        "versions": {
+          "cuda": "13.2",
+          "cudnn": "92600",
+          "torch": "2.15.0+cu132",
+          "transformers": "5.23.0"
+        }
+      },
+      "outcome": "complete",
+      "redecoded": 0,
+      "redecoded_differing": 0,
+      "started": "2026-11-15T22:00:31+00:00",
+      "vram": {
+        "allocated_mib": 10382,
+        "reserved_mib": 16294
+      },
+      "wall_s": 363.9441531029879
+    }
+  ],
+  "status": "complete",
+  "totals": {
+    "audio_s": 42713.880875,
+    "decode_s": 354.25271650622017,
+    "detected": {
+      "ca": 3,
+      "de": 1,
+      "en": 552,
+      "es": 5851,
+      "eu": 1,
+      "fr": 6,
+      "gl": 1,
+      "haw": 2,
+      "hr": 1,
+      "id": 3,
+      "it": 4,
+      "ko": 11,
+      "la": 4,
+      "pl": 3,
+      "pt": 11,
+      "ro": 3,
+      "ru": 7,
+      "si": 1,
+      "sv": 1,
+      "tr": 3,
+      "vi": 2,
+      "zh": 1251
+    },
+    "empty": 0,
+    "recordings": 7722,
+    "rtfx": 120.57460362269377,
+    "speed_caveats": [],
+    "truncated": 1,
+    "vram": {
+      "allocated_mib": 10382,
+      "reserved_mib": 16294
+    },
+    "wall_s": 363.9441531029879
+  }
+}

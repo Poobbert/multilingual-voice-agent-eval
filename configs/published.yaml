@@ -1,0 +1,145 @@
+# Error rates that others published for the systems we run: the
+# sanity check on this harness. They are the one kind of number in the repo that is typed
+# and not computed here, so each entry says where it comes from and how its source decoded
+# and scored. They appear only in the report's sanity table, marked as published, beside
+# the row of ours that is scored most like the source. `note` says what else differs.
+# Where ours is more than twice or less than half of a published rate, `beyond_twofold`
+# says what explains it: the report is not built without that, and a `note` does not
+# stand in for it.
+#
+# Which row, since the rules were frozen (configs/metrics.yaml, 2026-12-03). A source whose
+# scoring is known gets the row that scores as it does. The Whisper paper has a number step
+# for English only, and its normalizer removes text in parentheses. But the paper does not
+# say which of FLEURS's two text fields it scored, and OpenAI's own FLEURS notebook
+# (notebooks/Multilingual_ASR.ipynb in the Whisper repository, read 2026-12-03) takes
+# `transcription`: the pre-normalized field, which has no parentheses marks left and keeps
+# the words that were inside them. So the row with those words kept is the one scored most
+# like it: the headline row for English, the row without the number step for Spanish, the
+# row with parentheses kept for Japanese. Where no row of ours matches the source in every
+# respect (French, Portuguese, Chinese), the row that differs in the respect that moved our
+# own dev rate least is shown, and `note` says what still differs. The choice never looks
+# at which row lands nearest the published rate. A source that does not state its
+# normalizer (Qwen3-ASR's report) gets our headline row.
+#
+# Read on 2026-11-16, each from the source's own text:
+# - Radford et al. 2022, Table 13, from the paper's PDF.
+# - Qwen3-ASR Technical Report, v2, Tables 3 and A.2, from its HTML.
+# - Lovenia et al. 2022, Table 12, from its HTML.
+#
+# Not here, and why:
+# - Korean from the Whisper paper. It scores Korean by word; this repo scores it by character.
+# - Whisper large-v3 and large-v3-turbo from OpenAI. Their FLEURS results were published as
+#   charts, with no table. Qwen3-ASR's report has large-v3 on English and Chinese FLEURS,
+#   from its authors' own runs.
+# - Common Voice Spanish. The published rate is for the whole locale; our Spanish slices are
+#   accent buckets.
+
+# What several entries share, merged into each by a YAML anchor.
+shared:
+  whisper_paper: &whisper_paper
+    source: "Radford et al. 2022, Robust Speech Recognition via Large-Scale Weak Supervision, Table 13 (WER (%) on Fleurs)"
+    url: https://arxiv.org/abs/2212.04356
+    decoding: "Not stated for this table. The paper reports English both with greedy decoding and with beam search (5 beams) and temperature fallback."
+    note: &whisper_field "The paper does not say which of FLEURS's two text fields it scored. OpenAI's own FLEURS notebook takes the pre-normalized one, which has no parentheses marks left and keeps the words that were inside them, so the row of ours with those words kept is shown."
+
+  whisper_basic: &whisper_basic
+    <<: *whisper_paper
+    normalizer: "The paper's basic normalizer: text in brackets and parentheses removed, marks, symbols and punctuation to a space, lowercase. No number step. WER."
+
+  whisper_by_character: &whisper_by_character
+    <<: *whisper_paper
+    normalizer: "The paper's basic normalizer, with a space between every character, so in effect CER. No number step, and Traditional is not folded into Simplified."
+
+  qwen_report: &qwen_report
+    url: https://arxiv.org/abs/2601.21337
+    decoding: "Not stated."
+    normalizer: "Not stated, beyond CER for character-based languages (Mandarin, Cantonese and Korean are named) and WER for word-delimited ones."
+
+  qwen_fleurs: &qwen_fleurs
+    <<: *qwen_report
+    source: "Qwen3-ASR Technical Report (arXiv 2601.21337v2), Table A.2 (b), Fleurs"
+
+  qwen_whisper: &qwen_whisper
+    <<: *qwen_report
+    source: "Qwen3-ASR Technical Report (arXiv 2601.21337v2), Table 3: Whisper-large-v3, run by the report's authors"
+
+  qwen_cv: &qwen_cv
+    <<: *qwen_report
+    source: "Qwen3-ASR Technical Report (arXiv 2601.21337v2), Table A.2 (a), CommonVoice"
+    note: "The report does not say which Common Voice version. Ours is v27.0, capped at 1,000 utterances per slice."
+
+  # Why ours can be far from a published rate on Chinese FLEURS. Before the rules were
+  # frozen, with every word in parentheses dropped, ours was twice the published rate on
+  # dev for all three systems. Set aside the references with
+  # parentheses and apply the number step, and ours was a little under each published rate.
+  zh_fleurs_note: &zh_fleurs_note
+    beyond_twofold: "What differs is mostly on the reference's side. Many of this slice's references have words in parentheses. Speakers mostly read the ones in Chinese characters aloud and skip the Latin-script glosses, so our rule keeps the first kind and drops the second. A scorer that drops them all counts a right transcript of the words read aloud as insertions, and one that keeps them all counts the skipped glosses as deletions. The references also write numbers as digits where a recognizer writes characters, and Chinese is scored as written here. The sensitivity tables give both effects. The source states neither its decoding, nor its normalizer, nor which of FLEURS's two text fields it scores against."
+
+  # Why ours is about twice Qwen3-ASR's published rate on Japanese Common Voice, found on
+  # test for both of its models.
+  ja_cv_note: &ja_cv_note
+    beyond_twofold: "Some of this slice's recordings are far too short to hold their sentence: the audio stops after the first words, or holds no speech at all, and the rest of the sentence counts as deleted whatever a recognizer writes. A few such recordings carry a large share of every system's errors here. A reference also often differs from a transcript only in a kanji against a kana spelling of the same word; the Japanese table gives the reading-level rate."
+
+  ascend_paper: &ascend_paper
+    whose: "wav2vec 2.0, Chinese pre-training, fine-tuned on ASCEND"
+    slice: zh-en/ascend-official
+    row: mer
+    percent: 27.05
+    source: "Lovenia et al. 2022, ASCEND: A Spontaneous Chinese-English Dataset for Code-switching in Multi-turn Conversation, Table 12"
+    url: https://arxiv.org/abs/2112.06223
+    decoding: "CTC decoding. Greedy or beam is not stated, and no language model is mentioned."
+    normalizer: "\"Unnecessary characters and symbols\" removed; no more is stated. MER: character errors on Chinese, word errors on the rest."
+    note: "The test split is the paper's own: 1,315 utterances."
+    beyond_twofold: "A different kind of system, shown as a reference point. The paper's best baseline was fine-tuned on ASCEND's training data. Ours was not fine-tuned on it here, and is told that every recording is Chinese; whether its own training data held ASCEND is not known. Told Chinese, Whisper often writes a Chinese translation of the English it hears and sometimes loops on one word, while Qwen3-ASR writes the English words as spoken; Qwen3-ASR also makes fewer errors on the Chinese (the code-switching table)."
+
+published:
+  # --- whisper-small against the Whisper paper ---
+  - {system: whisper-small, slice: en/fleurs, row: wer, percent: 6.1, <<: *whisper_paper,
+     normalizer: "Whisper's English normalizer, the one this repo uses, with its number step. It removes text in parentheses. WER."}
+  - {system: whisper-small, slice: es-419/fleurs, row: wer_no_number_step, percent: 5.6, <<: *whisper_basic}
+  - {system: whisper-small, slice: fr/fleurs, row: wer_parentheses_keep, percent: 15.0, <<: *whisper_basic,
+     note: "The paper does not say which of FLEURS's two text fields it scored. OpenAI's own FLEURS notebook takes the pre-normalized one, which has no parentheses marks left and keeps the words that were inside them, so the row of ours with those words kept is shown. That row also writes French number words as digits, which the paper's normalizer does not: no row of ours both keeps the words in parentheses and leaves numbers as written."}
+  - {system: whisper-small, slice: pt-br/fleurs, row: wer_parentheses_keep, percent: 7.3, <<: *whisper_basic,
+     note: "The paper does not say which of FLEURS's two text fields it scored. OpenAI's own FLEURS notebook takes the pre-normalized one, which has no parentheses marks left and keeps the words that were inside them, so the row of ours with those words kept is shown. That row also writes Portuguese number words as digits, which the paper's normalizer does not: no row of ours both keeps the words in parentheses and leaves numbers as written."}
+  - {system: whisper-small, slice: ja/fleurs, row: cer_parentheses_keep, percent: 12.0, <<: *whisper_by_character}
+  - {system: whisper-small, slice: zh/fleurs, row: cer_no_script_fold, percent: 20.8, <<: *whisper_by_character,
+     note: "The paper does not say which of FLEURS's two text fields it scored. OpenAI's own FLEURS notebook takes the pre-normalized one, which has no parentheses marks left and keeps the words that were inside them. The row of ours shown keeps the ones in Chinese characters and drops the Latin-script glosses: no row of ours both keeps them all and leaves the script unfolded."}
+
+  # --- whisper-large-v3 as Qwen3-ASR's authors ran it ---
+  - {system: whisper-large-v3, slice: en/fleurs, row: wer, percent: 4.08, <<: *qwen_whisper}
+  - {system: whisper-large-v3, slice: zh/fleurs, row: cer, percent: 4.09, <<: [*qwen_whisper, *zh_fleurs_note]}
+  - {system: whisper-large-v3, slice: zh/cv, row: cer, percent: 12.91, <<: *qwen_whisper,
+     note: "The report does not say which Common Voice version. Ours is v27.0, capped at 1,000 utterances per slice."}
+  - {system: whisper-large-v3, slice: zh-tw/cv, row: cer, percent: 7.84, <<: *qwen_whisper,
+     note: "The report does not say which Common Voice version. Ours is v27.0, capped at 1,000 utterances per slice."}
+
+  # --- Qwen3-ASR against its own report: FLEURS ---
+  - {system: qwen3-asr-0.6b, slice: en/fleurs, row: wer, percent: 4.39, <<: *qwen_fleurs}
+  - {system: qwen3-asr-0.6b, slice: es-419/fleurs, row: wer, percent: 4.94, <<: *qwen_fleurs}
+  - {system: qwen3-asr-0.6b, slice: fr/fleurs, row: wer, percent: 7.72, <<: *qwen_fleurs}
+  - {system: qwen3-asr-0.6b, slice: pt-br/fleurs, row: wer, percent: 6.21, <<: *qwen_fleurs}
+  - {system: qwen3-asr-0.6b, slice: ja/fleurs, row: cer, percent: 8.33, <<: *qwen_fleurs}
+  - {system: qwen3-asr-0.6b, slice: ko/fleurs, row: cer, percent: 3.72, <<: *qwen_fleurs}
+  - {system: qwen3-asr-0.6b, slice: zh/fleurs, row: cer, percent: 2.88, <<: [*qwen_fleurs, *zh_fleurs_note]}
+  - {system: qwen3-asr-1.7b, slice: en/fleurs, row: wer, percent: 3.35, <<: *qwen_fleurs}
+  - {system: qwen3-asr-1.7b, slice: es-419/fleurs, row: wer, percent: 3.36, <<: *qwen_fleurs}
+  - {system: qwen3-asr-1.7b, slice: fr/fleurs, row: wer, percent: 4.75, <<: *qwen_fleurs}
+  - {system: qwen3-asr-1.7b, slice: pt-br/fleurs, row: wer, percent: 3.92, <<: *qwen_fleurs}
+  - {system: qwen3-asr-1.7b, slice: ja/fleurs, row: cer, percent: 5.20, printed: "5.20", <<: *qwen_fleurs}
+  - {system: qwen3-asr-1.7b, slice: ko/fleurs, row: cer, percent: 2.57, <<: *qwen_fleurs}
+  - {system: qwen3-asr-1.7b, slice: zh/fleurs, row: cer, percent: 2.41, <<: [*qwen_fleurs, *zh_fleurs_note]}
+
+  # --- Qwen3-ASR against its own report: Common Voice ---
+  - {system: qwen3-asr-0.6b, slice: ja/cv, row: cer, percent: 14.96, <<: [*ja_cv_note, *qwen_cv]}
+  - {system: qwen3-asr-0.6b, slice: zh/cv, row: cer, percent: 6.89, <<: *qwen_cv}
+  - {system: qwen3-asr-0.6b, slice: zh-tw/cv, row: cer, percent: 5.59, <<: *qwen_cv}
+  - {system: qwen3-asr-1.7b, slice: ja/cv, row: cer, percent: 11.64, <<: [*ja_cv_note, *qwen_cv]}
+  - {system: qwen3-asr-1.7b, slice: zh/cv, row: cer, percent: 5.35, <<: *qwen_cv}
+  - {system: qwen3-asr-1.7b, slice: zh-tw/cv, row: cer, percent: 3.77, <<: *qwen_cv}
+
+  # --- every system of ours beside ASCEND's best fine-tuned baseline, on its official test split ---
+  - {system: whisper-small, <<: *ascend_paper}
+  - {system: whisper-large-v3, <<: *ascend_paper}
+  - {system: whisper-large-v3-turbo, <<: *ascend_paper}
+  - {system: qwen3-asr-0.6b, <<: *ascend_paper}
+  - {system: qwen3-asr-1.7b, <<: *ascend_paper}

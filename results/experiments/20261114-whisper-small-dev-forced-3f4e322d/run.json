@@ -1,0 +1,112 @@
+{
+  "created": "2026-11-14",
+  "fingerprint": "3f4e322d4abe4a75c78162cb0da40e589bd58dfe3f53272b855d6da45332d207",
+  "format": 1,
+  "harness": {
+    "asr_eval": "0.1.0",
+    "metric_version": "1",
+    "norm_version": "1"
+  },
+  "identity": {
+    "decode_version": "1",
+    "decoding": {
+      "max_new_tokens": 440,
+      "num_beams": 1
+    },
+    "imported": null,
+    "kind": "experiment",
+    "lang": "forced",
+    "limit": null,
+    "model": {
+      "attention": "sdpa",
+      "backend": "whisper_hf",
+      "batch_size": 64,
+      "dtype": "float16",
+      "files_sha256": "d15bbb7a7e73f52ceef3d0616fed05d4313afb1b294b99eada23cb7e25b0bdcb",
+      "name": "whisper-small",
+      "repo_id": "openai/whisper-small",
+      "revision": "973afd24965f72e36ca33b3055d56a652f456b4d"
+    },
+    "slices": {
+      "es/cv/mexico": {
+        "decode_language": "es",
+        "manifest_sha256": "d7be83c895923ef158f305a3d0fe402943344a30c107160c1d4f57ac6280a998",
+        "utterances": 641
+      },
+      "ja/cv": {
+        "decode_language": "ja",
+        "manifest_sha256": "de675c084dc5ab3ddba4e3012e189b3081fe8d658ae5c8c5e310fb965d31a1fe",
+        "utterances": 1000
+      }
+    },
+    "split": "dev",
+    "tag": null,
+    "variant": null,
+    "versions": {
+      "torch": "2.15.0",
+      "transformers": "5.23.0"
+    }
+  },
+  "kind": "experiment",
+  "run_id": "20261114-whisper-small-dev-forced-3f4e322d",
+  "sessions": [
+    {
+      "done_after": 1641,
+      "done_before": 0,
+      "ended": "2026-11-14T14:57:32+00:00",
+      "git_dirty": false,
+      "git_sha": "0daf945cbfe01509a34dece008b82d849d3aa282",
+      "gpu_before": {
+        "name": "NVIDIA GeForce RTX 4090",
+        "sampled_over_s": 2.893186039000284,
+        "total_mib": 24564,
+        "used_mib": 1474,
+        "utilization_pct": [
+          4,
+          3,
+          4,
+          4,
+          6,
+          3
+        ]
+      },
+      "loaded": {
+        "attention": "sdpa",
+        "backend": "whisper_hf",
+        "device": "NVIDIA GeForce RTX 4090",
+        "dtype": "float16",
+        "load_s": 0.7476025189971551,
+        "versions": {
+          "cuda": "13.2",
+          "cudnn": "92600",
+          "torch": "2.15.0+cu132",
+          "transformers": "5.23.0"
+        }
+      },
+      "outcome": "complete",
+      "redecoded": 0,
+      "redecoded_differing": 0,
+      "started": "2026-11-14T14:57:06+00:00",
+      "vram": {
+        "allocated_mib": 5125,
+        "reserved_mib": 9978
+      },
+      "wall_s": 26.51903032499831
+    }
+  ],
+  "status": "complete",
+  "totals": {
+    "audio_s": 8231.690375,
+    "decode_s": 22.65353450400289,
+    "detected": {},
+    "empty": 0,
+    "recordings": 1641,
+    "rtfx": 363.37333467964817,
+    "truncated": 1,
+    "vram": {
+      "allocated_mib": 5125,
+      "reserved_mib": 9978
+    },
+    "wall_s": 26.51903032499831
+  }
+}

@@ -1,0 +1,316 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 884 1272" width="884" height="1272" role="img" class="viz">
+<title>Number formatting as a share of errors, as written and with the number step</title>
+<desc>The share of each slice&#x27;s errors on the test split that are a number in digits on one side and in words on the other, for the system shown in the headline table, one panel per market, each on its own scale. Light: as written. Dark: with the language&#x27;s number step. Hollow: a low-n slice. Korean and mixed Mandarin–English have no step, so their rates keep these differences.</desc>
+<style>
+.viz { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 12px; }
+.surface { fill: #fcfcfb; }
+.ink { fill: #0b0b0b; }
+.ink2 { fill: #52514e; }
+.muted { fill: #898781; }
+.grid { stroke: #e1e0d9; stroke-width: 1; }
+.axis { stroke: #c3c2b7; stroke-width: 1; }
+.accent { fill: #2a78d6; stroke: #fcfcfb; stroke-width: 2; }
+.accent-line { stroke: #2a78d6; stroke-width: 2; stroke-linecap: round; }
+.before { fill: #86b6ef; stroke: #fcfcfb; stroke-width: 2; }
+.context { fill: #898781; stroke: #fcfcfb; stroke-width: 2; }
+.context-line { stroke: #898781; stroke-width: 2; stroke-linecap: round; }
+.link { stroke: #c3c2b7; stroke-width: 2; stroke-linecap: round; }
+.hollow { fill: #fcfcfb; stroke-width: 2; }
+.hollow.accent { stroke: #2a78d6; }
+.hollow.context { stroke: #898781; }
+.hollow.before { stroke: #86b6ef; }
+@media (prefers-color-scheme: dark) {
+  .surface { fill: #1a1a19; }
+  .ink { fill: #f0efec; }
+  .ink2 { fill: #c3c2b7; }
+  .grid { stroke: #2c2c2a; }
+  .axis { stroke: #383835; }
+  .accent { fill: #3987e5; stroke: #1a1a19; }
+  .accent-line { stroke: #3987e5; }
+  .before { fill: #184f95; stroke: #1a1a19; }
+  .context { stroke: #1a1a19; }
+  .link { stroke: #383835; }
+  .hollow { fill: #1a1a19; }
+  .hollow.accent { stroke: #3987e5; }
+  .hollow.context { stroke: #898781; }
+  .hollow.before { stroke: #184f95; }
+}
+</style>
+<rect width="884" height="1272" class="surface"/>
+<g transform="translate(12 6)">
+<circle cx="18" cy="14" r="4" class="before"/>
+<text x="38" y="18" class="ink2" text-anchor="start">as written</text>
+<circle cx="142" cy="14" r="5" class="accent"/>
+<text x="162" y="18" class="ink2" text-anchor="start">with the number step</text>
+<circle cx="330" cy="14" r="4" class="hollow accent"/>
+<text x="350" y="18" class="ink2" text-anchor="start">low-n</text>
+<text x="860" y="18" class="muted" text-anchor="end" font-size="11">Scale: % of errors</text>
+<text x="0" y="52" class="ink" text-anchor="start" font-weight="600">Japanese</text>
+<line x1="250" y1="60" x2="250" y2="106" class="axis"/>
+<text x="250" y="119" class="muted" text-anchor="middle" font-size="11">0</text>
+<line x1="429.3" y1="60" x2="429.3" y2="106" class="grid"/>
+<text x="429.3" y="119" class="muted" text-anchor="middle" font-size="11">1</text>
+<line x1="608.7" y1="60" x2="608.7" y2="106" class="grid"/>
+<text x="608.7" y="119" class="muted" text-anchor="middle" font-size="11">2</text>
+<line x1="788" y1="60" x2="788" y2="106" class="grid"/>
+<text x="788" y="119" class="muted" text-anchor="middle" font-size="11">3</text>
+<text x="238" y="78" class="ink2" text-anchor="end">ja/cv</text>
+<line x1="275.7" y1="74" x2="330.5" y2="74" class="link"/>
+<circle cx="330.5" cy="74" r="4" class="before"/>
+<circle cx="275.7" cy="74" r="5" class="accent"/>
+<text x="852" y="78" class="ink2" text-anchor="end">0 → 0</text>
+<text x="238" y="98" class="ink2" text-anchor="end">ja/fleurs</text>
+<line x1="339.6" y1="94" x2="725.4" y2="94" class="link"/>
+<circle cx="725.4" cy="94" r="4" class="before"/>
+<circle cx="339.6" cy="94" r="5" class="accent"/>
+<text x="852" y="98" class="ink2" text-anchor="end">3 → 0</text>
+<text x="0" y="148" class="ink" text-anchor="start" font-weight="600">Spanish</text>
+<line x1="250" y1="156" x2="250" y2="482" class="axis"/>
+<text x="250" y="495" class="muted" text-anchor="middle" font-size="11">0</text>
+<line x1="384.5" y1="156" x2="384.5" y2="482" class="grid"/>
+<text x="384.5" y="495" class="muted" text-anchor="middle" font-size="11">10</text>
+<line x1="519" y1="156" x2="519" y2="482" class="grid"/>
+<text x="519" y="495" class="muted" text-anchor="middle" font-size="11">20</text>
+<line x1="653.5" y1="156" x2="653.5" y2="482" class="grid"/>
+<text x="653.5" y="495" class="muted" text-anchor="middle" font-size="11">30</text>
+<line x1="788" y1="156" x2="788" y2="482" class="grid"/>
+<text x="788" y="495" class="muted" text-anchor="middle" font-size="11">40</text>
+<text x="238" y="174" class="ink2" text-anchor="end">es-es/smassive</text>
+<line x1="250" y1="170" x2="670.6" y2="170" class="link"/>
+<circle cx="670.6" cy="170" r="4" class="before"/>
+<circle cx="250" cy="170" r="5" class="accent"/>
+<text x="852" y="174" class="ink2" text-anchor="end">31 → 0</text>
+<text x="238" y="194" class="ink2" text-anchor="end">es-es/smassive/born-mexico</text>
+<line x1="250" y1="190" x2="656.9" y2="190" class="link"/>
+<circle cx="656.9" cy="190" r="4" class="before"/>
+<circle cx="250" cy="190" r="5" class="accent"/>
+<text x="852" y="194" class="ink2" text-anchor="end">30 → 0</text>
+<text x="238" y="214" class="ink2" text-anchor="end">es-es/smassive/born-spain</text>
+<line x1="250" y1="210" x2="531.5" y2="210" class="link"/>
+<circle cx="531.5" cy="210" r="4" class="hollow before"/>
+<circle cx="250" cy="210" r="4" class="hollow accent"/>
+<text x="852" y="214" class="ink2" text-anchor="end">21 → 0</text>
+<text x="238" y="234" class="ink2" text-anchor="end">es/cv/mexico</text>
+<line x1="250" y1="230" x2="254.6" y2="230" class="link"/>
+<circle cx="250" cy="230" r="4" class="before"/>
+<circle cx="254.6" cy="230" r="5" class="accent"/>
+<text x="852" y="234" class="ink2" text-anchor="end">0 → 0</text>
+<text x="238" y="254" class="ink2" text-anchor="end">es/cv/caribe</text>
+<line x1="250" y1="250" x2="269.1" y2="250" class="link"/>
+<circle cx="269.1" cy="250" r="4" class="before"/>
+<circle cx="250" cy="250" r="5" class="accent"/>
+<text x="852" y="254" class="ink2" text-anchor="end">1 → 0</text>
+<text x="238" y="274" class="ink2" text-anchor="end">es/cv/andino</text>
+<line x1="250" y1="270" x2="286.8" y2="270" class="link"/>
+<circle cx="286.8" cy="270" r="4" class="before"/>
+<circle cx="250" cy="270" r="5" class="accent"/>
+<text x="852" y="274" class="ink2" text-anchor="end">3 → 0</text>
+<text x="238" y="294" class="ink2" text-anchor="end">es/cv/rioplatense</text>
+<line x1="250" y1="290" x2="250" y2="290" class="link"/>
+<circle cx="250" cy="290" r="4" class="before"/>
+<circle cx="250" cy="290" r="5" class="accent"/>
+<text x="852" y="294" class="ink2" text-anchor="end">0 → 0</text>
+<text x="238" y="314" class="ink2" text-anchor="end">es/cv/centroamerica</text>
+<line x1="250" y1="310" x2="250" y2="310" class="link"/>
+<circle cx="250" cy="310" r="4" class="before"/>
+<circle cx="250" cy="310" r="5" class="accent"/>
+<text x="852" y="314" class="ink2" text-anchor="end">0 → 0</text>
+<text x="238" y="334" class="ink2" text-anchor="end">es/cv/spain_north</text>
+<line x1="250" y1="330" x2="256.8" y2="330" class="link"/>
+<circle cx="250" cy="330" r="4" class="before"/>
+<circle cx="256.8" cy="330" r="5" class="accent"/>
+<text x="852" y="334" class="ink2" text-anchor="end">0 → 1</text>
+<text x="238" y="354" class="ink2" text-anchor="end">es/cv/spain_south</text>
+<line x1="271.5" y1="350" x2="272.2" y2="350" class="link"/>
+<circle cx="271.5" cy="350" r="4" class="before"/>
+<circle cx="272.2" cy="350" r="5" class="accent"/>
+<text x="852" y="354" class="ink2" text-anchor="end">2 → 2</text>
+<text x="238" y="374" class="ink2" text-anchor="end">es-419/fleurs</text>
+<line x1="256.8" y1="370" x2="323.3" y2="370" class="link"/>
+<circle cx="323.3" cy="370" r="4" class="before"/>
+<circle cx="256.8" cy="370" r="5" class="accent"/>
+<text x="852" y="374" class="ink2" text-anchor="end">5 → 1</text>
+<text x="238" y="394" class="ink2" text-anchor="end">es/slr/ar</text>
+<line x1="261.7" y1="390" x2="767.3" y2="390" class="link"/>
+<circle cx="767.3" cy="390" r="4" class="hollow before"/>
+<circle cx="261.7" cy="390" r="4" class="hollow accent"/>
+<text x="852" y="394" class="ink2" text-anchor="end">38 → 1</text>
+<text x="238" y="414" class="ink2" text-anchor="end">es/slr/cl</text>
+<line x1="250" y1="410" x2="268.9" y2="410" class="link"/>
+<circle cx="250" cy="410" r="4" class="hollow before"/>
+<circle cx="268.9" cy="410" r="4" class="hollow accent"/>
+<text x="852" y="414" class="ink2" text-anchor="end">0 → 1</text>
+<text x="238" y="434" class="ink2" text-anchor="end">es/slr/co</text>
+<line x1="250" y1="430" x2="277.9" y2="430" class="link"/>
+<circle cx="277.9" cy="430" r="4" class="hollow before"/>
+<circle cx="250" cy="430" r="4" class="hollow accent"/>
+<text x="852" y="434" class="ink2" text-anchor="end">2 → 0</text>
+<text x="238" y="454" class="ink2" text-anchor="end">es/slr/pe</text>
+<line x1="250" y1="450" x2="258.5" y2="450" class="link"/>
+<circle cx="258.5" cy="450" r="4" class="hollow before"/>
+<circle cx="250" cy="450" r="4" class="hollow accent"/>
+<text x="852" y="454" class="ink2" text-anchor="end">1 → 0</text>
+<text x="238" y="474" class="ink2" text-anchor="end">es/slr/ve</text>
+<line x1="250" y1="470" x2="262.1" y2="470" class="link"/>
+<circle cx="262.1" cy="470" r="4" class="hollow before"/>
+<circle cx="250" cy="470" r="4" class="hollow accent"/>
+<text x="852" y="474" class="ink2" text-anchor="end">1 → 0</text>
+<text x="0" y="524" class="ink" text-anchor="start" font-weight="600">Korean</text>
+<line x1="250" y1="532" x2="250" y2="578" class="axis"/>
+<text x="250" y="591" class="muted" text-anchor="middle" font-size="11">0</text>
+<line x1="429.3" y1="532" x2="429.3" y2="578" class="grid"/>
+<text x="429.3" y="591" class="muted" text-anchor="middle" font-size="11">5</text>
+<line x1="608.7" y1="532" x2="608.7" y2="578" class="grid"/>
+<text x="608.7" y="591" class="muted" text-anchor="middle" font-size="11">10</text>
+<line x1="788" y1="532" x2="788" y2="578" class="grid"/>
+<text x="788" y="591" class="muted" text-anchor="middle" font-size="11">15</text>
+<text x="238" y="550" class="ink2" text-anchor="end">ko-kr/smassive</text>
+<circle cx="502.4" cy="546" r="4" class="before"/>
+<text x="852" y="550" class="ink2" text-anchor="end">no step</text>
+<text x="238" y="570" class="ink2" text-anchor="end">ko/fleurs</text>
+<circle cx="707" cy="566" r="4" class="before"/>
+<text x="852" y="570" class="ink2" text-anchor="end">no step</text>
+<text x="0" y="620" class="ink" text-anchor="start" font-weight="600">French</text>
+<line x1="250" y1="628" x2="250" y2="674" class="axis"/>
+<text x="250" y="687" class="muted" text-anchor="middle" font-size="11">0</text>
+<line x1="384.5" y1="628" x2="384.5" y2="674" class="grid"/>
+<text x="384.5" y="687" class="muted" text-anchor="middle" font-size="11">1</text>
+<line x1="519" y1="628" x2="519" y2="674" class="grid"/>
+<text x="519" y="687" class="muted" text-anchor="middle" font-size="11">2</text>
+<line x1="653.5" y1="628" x2="653.5" y2="674" class="grid"/>
+<text x="653.5" y="687" class="muted" text-anchor="middle" font-size="11">3</text>
+<line x1="788" y1="628" x2="788" y2="674" class="grid"/>
+<text x="788" y="687" class="muted" text-anchor="middle" font-size="11">4</text>
+<text x="238" y="646" class="ink2" text-anchor="end">fr-fr/smassive</text>
+<line x1="250" y1="642" x2="282.1" y2="642" class="link"/>
+<circle cx="250" cy="642" r="4" class="before"/>
+<circle cx="282.1" cy="642" r="5" class="accent"/>
+<text x="852" y="646" class="ink2" text-anchor="end">0 → 0</text>
+<text x="238" y="666" class="ink2" text-anchor="end">fr/fleurs</text>
+<line x1="250" y1="662" x2="723.5" y2="662" class="link"/>
+<circle cx="723.5" cy="662" r="4" class="before"/>
+<circle cx="250" cy="662" r="5" class="accent"/>
+<text x="852" y="666" class="ink2" text-anchor="end">4 → 0</text>
+<text x="0" y="716" class="ink" text-anchor="start" font-weight="600">Portuguese (Portugal)</text>
+<line x1="250" y1="724" x2="250" y2="750" class="axis"/>
+<text x="250" y="763" class="muted" text-anchor="middle" font-size="11">0</text>
+<line x1="384.5" y1="724" x2="384.5" y2="750" class="grid"/>
+<text x="384.5" y="763" class="muted" text-anchor="middle" font-size="11">5</text>
+<line x1="519" y1="724" x2="519" y2="750" class="grid"/>
+<text x="519" y="763" class="muted" text-anchor="middle" font-size="11">10</text>
+<line x1="653.5" y1="724" x2="653.5" y2="750" class="grid"/>
+<text x="653.5" y="763" class="muted" text-anchor="middle" font-size="11">15</text>
+<line x1="788" y1="724" x2="788" y2="750" class="grid"/>
+<text x="788" y="763" class="muted" text-anchor="middle" font-size="11">20</text>
+<text x="238" y="742" class="ink2" text-anchor="end">pt-pt/smassive</text>
+<line x1="262" y1="738" x2="748.5" y2="738" class="link"/>
+<circle cx="748.5" cy="738" r="4" class="before"/>
+<circle cx="262" cy="738" r="5" class="accent"/>
+<text x="852" y="742" class="ink2" text-anchor="end">19 → 0</text>
+<text x="0" y="792" class="ink" text-anchor="start" font-weight="600">Portuguese (Brazil)</text>
+<line x1="250" y1="800" x2="250" y2="826" class="axis"/>
+<text x="250" y="839" class="muted" text-anchor="middle" font-size="11">0</text>
+<line x1="384.5" y1="800" x2="384.5" y2="826" class="grid"/>
+<text x="384.5" y="839" class="muted" text-anchor="middle" font-size="11">1</text>
+<line x1="519" y1="800" x2="519" y2="826" class="grid"/>
+<text x="519" y="839" class="muted" text-anchor="middle" font-size="11">2</text>
+<line x1="653.5" y1="800" x2="653.5" y2="826" class="grid"/>
+<text x="653.5" y="839" class="muted" text-anchor="middle" font-size="11">3</text>
+<line x1="788" y1="800" x2="788" y2="826" class="grid"/>
+<text x="788" y="839" class="muted" text-anchor="middle" font-size="11">4</text>
+<text x="238" y="818" class="ink2" text-anchor="end">pt-br/fleurs</text>
+<line x1="295.4" y1="814" x2="680" y2="814" class="link"/>
+<circle cx="680" cy="814" r="4" class="before"/>
+<circle cx="295.4" cy="814" r="5" class="accent"/>
+<text x="852" y="818" class="ink2" text-anchor="end">3 → 0</text>
+<text x="0" y="868" class="ink" text-anchor="start" font-weight="600">Taiwan Mandarin</text>
+<line x1="250" y1="876" x2="250" y2="902" class="axis"/>
+<text x="250" y="915" class="muted" text-anchor="middle" font-size="11">0</text>
+<line x1="384.5" y1="876" x2="384.5" y2="902" class="grid"/>
+<text x="384.5" y="915" class="muted" text-anchor="middle" font-size="11">0.5</text>
+<line x1="519" y1="876" x2="519" y2="902" class="grid"/>
+<text x="519" y="915" class="muted" text-anchor="middle" font-size="11">1</text>
+<line x1="653.5" y1="876" x2="653.5" y2="902" class="grid"/>
+<text x="653.5" y="915" class="muted" text-anchor="middle" font-size="11">1.5</text>
+<line x1="788" y1="876" x2="788" y2="902" class="grid"/>
+<text x="788" y="915" class="muted" text-anchor="middle" font-size="11">2</text>
+<text x="238" y="894" class="ink2" text-anchor="end">zh-tw/cv</text>
+<line x1="250" y1="890" x2="739.1" y2="890" class="link"/>
+<circle cx="250" cy="890" r="4" class="before"/>
+<circle cx="739.1" cy="890" r="5" class="accent"/>
+<text x="852" y="894" class="ink2" text-anchor="end">0 → 2</text>
+<text x="0" y="944" class="ink" text-anchor="start" font-weight="600">English (the control)</text>
+<line x1="250" y1="952" x2="250" y2="1018" class="axis"/>
+<text x="250" y="1031" class="muted" text-anchor="middle" font-size="11">0</text>
+<line x1="357.6" y1="952" x2="357.6" y2="1018" class="grid"/>
+<text x="357.6" y="1031" class="muted" text-anchor="middle" font-size="11">2.5</text>
+<line x1="465.2" y1="952" x2="465.2" y2="1018" class="grid"/>
+<text x="465.2" y="1031" class="muted" text-anchor="middle" font-size="11">5</text>
+<line x1="572.8" y1="952" x2="572.8" y2="1018" class="grid"/>
+<text x="572.8" y="1031" class="muted" text-anchor="middle" font-size="11">7.5</text>
+<line x1="680.4" y1="952" x2="680.4" y2="1018" class="grid"/>
+<text x="680.4" y="1031" class="muted" text-anchor="middle" font-size="11">10</text>
+<line x1="788" y1="952" x2="788" y2="1018" class="grid"/>
+<text x="788" y="1031" class="muted" text-anchor="middle" font-size="11">12.5</text>
+<text x="238" y="970" class="ink2" text-anchor="end">en/slurp/native</text>
+<line x1="254.5" y1="966" x2="283.8" y2="966" class="link"/>
+<circle cx="283.8" cy="966" r="4" class="before"/>
+<circle cx="254.5" cy="966" r="5" class="accent"/>
+<text x="852" y="970" class="ink2" text-anchor="end">1 → 0</text>
+<text x="238" y="990" class="ink2" text-anchor="end">en/slurp/nonnative</text>
+<line x1="266.6" y1="986" x2="787.2" y2="986" class="link"/>
+<circle cx="787.2" cy="986" r="4" class="before"/>
+<circle cx="266.6" cy="986" r="5" class="accent"/>
+<text x="852" y="990" class="ink2" text-anchor="end">12 → 0</text>
+<text x="238" y="1010" class="ink2" text-anchor="end">en/fleurs</text>
+<line x1="269" y1="1006" x2="380.4" y2="1006" class="link"/>
+<circle cx="380.4" cy="1006" r="4" class="before"/>
+<circle cx="269" cy="1006" r="5" class="accent"/>
+<text x="852" y="1010" class="ink2" text-anchor="end">3 → 0</text>
+<text x="0" y="1060" class="ink" text-anchor="start" font-weight="600">Mandarin–English code-switching</text>
+<line x1="250" y1="1068" x2="250" y2="1134" class="axis"/>
+<text x="250" y="1147" class="muted" text-anchor="middle" font-size="11">0</text>
+<line x1="384.5" y1="1068" x2="384.5" y2="1134" class="grid"/>
+<text x="384.5" y="1147" class="muted" text-anchor="middle" font-size="11">0.5</text>
+<line x1="519" y1="1068" x2="519" y2="1134" class="grid"/>
+<text x="519" y="1147" class="muted" text-anchor="middle" font-size="11">1</text>
+<line x1="653.5" y1="1068" x2="653.5" y2="1134" class="grid"/>
+<text x="653.5" y="1147" class="muted" text-anchor="middle" font-size="11">1.5</text>
+<line x1="788" y1="1068" x2="788" y2="1134" class="grid"/>
+<text x="788" y="1147" class="muted" text-anchor="middle" font-size="11">2</text>
+<text x="238" y="1086" class="ink2" text-anchor="end">zh-en/ascend/zh</text>
+<line x1="250" y1="1082" x2="511.2" y2="1082" class="link"/>
+<circle cx="250" cy="1082" r="4" class="hollow before"/>
+<circle cx="511.2" cy="1082" r="4" class="hollow accent"/>
+<text x="852" y="1086" class="ink2" text-anchor="end">0 → 1</text>
+<text x="238" y="1106" class="ink2" text-anchor="end">zh-en/ascend/en</text>
+<line x1="250" y1="1102" x2="753.3" y2="1102" class="link"/>
+<circle cx="250" cy="1102" r="4" class="hollow before"/>
+<circle cx="753.3" cy="1102" r="4" class="hollow accent"/>
+<text x="852" y="1106" class="ink2" text-anchor="end">0 → 2</text>
+<text x="238" y="1126" class="ink2" text-anchor="end">zh-en/ascend/mixed</text>
+<circle cx="250" cy="1122" r="4" class="hollow before"/>
+<text x="852" y="1126" class="ink2" text-anchor="end">no step</text>
+<text x="0" y="1176" class="ink" text-anchor="start" font-weight="600">Mandarin, mainland (comparison only)</text>
+<line x1="250" y1="1184" x2="250" y2="1230" class="axis"/>
+<text x="250" y="1243" class="muted" text-anchor="middle" font-size="11">0</text>
+<line x1="384.5" y1="1184" x2="384.5" y2="1230" class="grid"/>
+<text x="384.5" y="1243" class="muted" text-anchor="middle" font-size="11">10</text>
+<line x1="519" y1="1184" x2="519" y2="1230" class="grid"/>
+<text x="519" y="1243" class="muted" text-anchor="middle" font-size="11">20</text>
+<line x1="653.5" y1="1184" x2="653.5" y2="1230" class="grid"/>
+<text x="653.5" y="1243" class="muted" text-anchor="middle" font-size="11">30</text>
+<line x1="788" y1="1184" x2="788" y2="1230" class="grid"/>
+<text x="788" y="1243" class="muted" text-anchor="middle" font-size="11">40</text>
+<text x="238" y="1202" class="ink2" text-anchor="end">zh/cv</text>
+<line x1="250" y1="1198" x2="290.1" y2="1198" class="link"/>
+<circle cx="250" cy="1198" r="4" class="before"/>
+<circle cx="290.1" cy="1198" r="5" class="accent"/>
+<text x="852" y="1202" class="ink2" text-anchor="end">0 → 3</text>
+<text x="238" y="1222" class="ink2" text-anchor="end">zh/fleurs</text>
+<line x1="261.1" y1="1218" x2="662.9" y2="1218" class="link"/>
+<circle cx="662.9" cy="1218" r="4" class="before"/>
+<circle cx="261.1" cy="1218" r="5" class="accent"/>
+<text x="852" y="1222" class="ink2" text-anchor="end">31 → 1</text>
+</g>
+</svg>

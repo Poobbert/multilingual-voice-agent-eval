@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>音声録音</title>
+<style>
+  :root { color-scheme: light dark; --accent: #0a66c2; --warn: #b45309; --bad: #b91c1c; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif;
+         line-height: 1.6; -webkit-text-size-adjust: 100%; }
+  main { max-width: 34rem; margin: 0 auto; padding: 1rem 1rem calc(1rem + env(safe-area-inset-bottom)); }
+  h1 { font-size: 1.1rem; margin: 0.5rem 0; }
+  .progress { font-size: 0.95rem; opacity: 0.75; display: flex; justify-content: space-between; }
+  .sentence { font-size: 1.7rem; font-weight: 600; margin: 1.5rem 0; min-height: 6rem;
+              overflow-wrap: anywhere; }
+  .buttons { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1rem 0; }
+  button { font: inherit; font-size: 1.1rem; padding: 0.9rem 1.1rem; border-radius: 0.8rem;
+           border: 1px solid currentColor; background: transparent; color: inherit; flex: 1 1 8rem;
+           min-height: 3.4rem; touch-action: manipulation; }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  button.recording { background: var(--bad); border-color: var(--bad); color: #fff; }
+  button:disabled { opacity: 0.4; }
+  .note { font-size: 0.95rem; min-height: 1.6rem; }
+  .note.warn { color: var(--warn); }
+  .note.bad { color: var(--bad); }
+  .meter { height: 0.5rem; border-radius: 0.25rem; background: rgba(127, 127, 127, 0.25); overflow: hidden; }
+  .meter > div { height: 100%; width: 0; background: var(--accent); }
+  audio { width: 100%; margin-top: 0.5rem; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <h1>音声録音</h1>
+
+  <section id="intro">
+    <p>静かな場所で、ふだん話すように読んでください。</p>
+    <p>文がひとつずつ表示されます。「録音」を押して読み、読み終わったら「停止」を押してください。不自然で読みにくい文は「スキップ」してかまいません。</p>
+    <p id="inapp" class="note warn" hidden>LINEなどのアプリの中で開いている場合は、メニューから「Safariで開く」を選んでください。</p>
+    <div class="buttons"><button id="start" class="primary" disabled>はじめる</button></div>
+    <p id="introNote" class="note"></p>
+  </section>
+
+  <section id="work" hidden>
+    <div class="progress"><span id="count"></span><span id="speaker"></span></div>
+    <div id="sentence" class="sentence" lang="ja"></div>
+    <div class="meter"><div id="level"></div></div>
+    <div class="buttons">
+      <button id="record" class="primary">録音</button>
+      <button id="next" disabled>次へ</button>
+    </div>
+    <audio id="player" controls hidden></audio>
+    <p id="note" class="note"></p>
+    <div class="buttons">
+      <button id="back">前へ</button>
+      <button id="skip">スキップ</button>
+    </div>
+  </section>
+
+  <section id="more" hidden>
+    <p>ここまでありがとうございました。</p>
+    <p>あと50文、読んでいただけますか？（任意です）</p>
+    <div class="buttons">
+      <button id="moreYes" class="primary">はい</button>
+      <button id="moreNo">ここで終わる</button>
+    </div>
+  </section>
+
+  <section id="done" hidden>
+    <p>すべて終わりました。ありがとうございました！</p>
+    <p>このページは閉じてかまいません。</p>
+  </section>
+
+  <section id="invalid" hidden>
+    <p>このリンクは使えません。</p>
+  </section>
+</main>
+
+<script>
+"use strict";
+(function () {
+  const MAX_SECONDS = 30;          // a take stops by itself after this long
+  const QUIET_PEAK = 0.02;         // below this the take is probably silent
+  const CLIP_PEAK = 0.985;         // at or above this the take is probably distorted
+  const $ = (id) => document.getElementById(id);
+  const token = location.pathname.split("/")[2] || "";
+  const api = (path) => "/api/" + encodeURIComponent(token) + "/" + path;
+
+  const text = {
+    sending: "送信中…",
+    sendFailed: "送信できませんでした。電波を確認して、もう一度「次へ」を押してください。",
+    quiet: "音が小さいようです。もう一度録音しますか？（このまま進んでもかまいません）",
+    clipped: "音が割れているようです。少し離れてもう一度お願いします。（このまま進んでもかまいません）",
+    noMic: "マイクを使えません。Safariの設定でマイクを許可してから、ページを開き直してください。",
+    noSupport: "このブラウザでは録音できません。iPhoneのSafariで開いてください。",
+    noAudio: "録音できませんでした。もう一度「録音」を押してください。",
+    record: "録音", stop: "停止", again: "もう一度",
+    tooLong: "30秒で自動的に止まりました。"
+  };
+
+  let items = [];          // every sentence on this speaker's list, with its status
+  let allowPart2 = false;  // the speaker agreed to read the optional second half
+  let index = -1;          // the sentence on screen
+  let take = null;         // {blob, meta} recorded and not yet sent
+  let recording = false;
+  let stream = null, context = null, processor = null, chunks = [], samples = 0;
+  let mediaRecorder = null, mediaChunks = [], method = "pcm";
+  let stopTimer = null, wakeLock = null, deviceMeta = {};
+
+  function show(id) {
+    for (const name of ["intro", "work", "more", "done", "invalid"]) $(name).hidden = name !== id;
+  }
+  function note(message, kind) {
+    $("note").textContent = message || "";
+    $("note").className = "note" + (kind ? " " + kind : "");
+  }
+
+  async function loadState() {
+    const response = await fetch(api("state"), { cache: "no-store" });
+    if (!response.ok) throw new Error("state " + response.status);
+    const state = await response.json();
+    items = state.items;
+    $("speaker").textContent = state.speaker;
+  }
+
+  function wanted(item) { return item.part === 1 || allowPart2; }
+  function firstTodo() { return items.findIndex((item) => wanted(item) && item.status === "todo"); }
+
+  function goTo(position) {
+    index = position;
+    take = null;
+    const item = items[index];
+    const pool = items.filter(wanted);
+    $("sentence").textContent = item.text;
+    $("count").textContent = (pool.indexOf(item) + 1) + " / " + pool.length;
+    $("record").textContent = item.status === "done" ? text.again : text.record;
+    $("record").className = item.status === "done" ? "" : "primary";
+    $("next").disabled = item.status === "todo";  // a finished sentence can simply be left
+    $("skip").disabled = false;
+    $("player").hidden = true;
+    $("back").disabled = pool.indexOf(item) === 0;
+    $("level").style.width = "0";
+    note("");
+  }
+
+  // After the sentence on screen: the next one in the list that still needs a take.
+  function advance() {
+    let position = -1;
+    for (let i = index + 1; i < items.length; i++) {
+      if (wanted(items[i]) && items[i].status === "todo") { position = i; break; }
+    }
+    if (position < 0) position = firstTodo();
+    if (position >= 0) { goTo(position); return; }
+    const hasPart2 = items.some((item) => item.part === 2);
+    if (hasPart2 && !allowPart2) { show("more"); return; }
+    finish();
+  }
+
+  function finish() {
+    show("done");
+    if (stream) stream.getTracks().forEach((track) => track.stop());
+    if (wakeLock) wakeLock.release().catch(() => {});
+  }
+
+  // --- capture: uncompressed samples from the microphone, written out as a WAV file ---
+
+  async function openMicrophone() {
+    if (context) { try { context.close(); } catch (error) {} context = null; }
+    stream = await navigator.mediaDevices.getUserMedia({
+      audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false, channelCount: 1 }
+    });
+    const track = stream.getAudioTracks()[0];
+    const settings = track.getSettings ? track.getSettings() : {};
+    deviceMeta = {
+      userAgent: navigator.userAgent,
+      platform: navigator.platform || "",
+      echoCancellation: settings.echoCancellation,
+      noiseSuppression: settings.noiseSuppression,
+      autoGainControl: settings.autoGainControl,
+      trackSampleRate: settings.sampleRate,
+      channelCount: settings.channelCount
+    };
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    if (AudioContextClass) {
+      context = new AudioContextClass();
+      if (context.state === "suspended") await context.resume();
+      const source = context.createMediaStreamSource(stream);
+      processor = context.createScriptProcessor(4096, 1, 1);
+      processor.onaudioprocess = (event) => {
+        const input = event.inputBuffer.getChannelData(0);
+        let peak = 0;
+        for (let i = 0; i < input.length; i++) { const v = Math.abs(input[i]); if (v > peak) peak = v; }
+        $("level").style.width = Math.min(100, Math.round(peak * 140)) + "%";
+        if (recording) { chunks.push(new Float32Array(input)); samples += input.length; }
+      };
+      source.connect(processor);
+      processor.connect(context.destination);  // it writes silence; some browsers need the connection
+      method = "pcm";
+      deviceMeta.sampleRate = context.sampleRate;
+      deviceMeta.codec = "pcm_s16le";
+      deviceMeta.container = "wav";
+    } else if (window.MediaRecorder) {
+      method = "mediarecorder";
+    } else {
+      throw new Error("no recorder");
+    }
+    deviceMeta.capture = method;
+    if (navigator.wakeLock) navigator.wakeLock.request("screen").then((lock) => { wakeLock = lock; }).catch(() => {});
+    fetch(api("device"), { method: "POST", headers: { "Content-Type": "application/json" },
+                           body: JSON.stringify(deviceMeta) }).catch(() => {});
+  }
+
+  function encodeWav(buffers, total, sampleRate) {
+    const view = new DataView(new ArrayBuffer(44 + total * 2));
+    const ascii = (offset, value) => { for (let i = 0; i < value.length; i++) view.setUint8(offset + i, value.charCodeAt(i)); };
+    ascii(0, "RIFF"); view.setUint32(4, 36 + total * 2, true); ascii(8, "WAVE");
+    ascii(12, "fmt "); view.setUint32(16, 16, true); view.setUint16(20, 1, true); view.setUint16(22, 1, true);
+    view.setUint32(24, sampleRate, true); view.setUint32(28, sampleRate * 2, true);
+    view.setUint16(32, 2, true); view.setUint16(34, 16, true);
+    ascii(36, "data"); view.setUint32(40, total * 2, true);
+    let offset = 44, peak = 0, clipped = 0;
+    for (const buffer of buffers) {
+      for (let i = 0; i < buffer.length; i++) {
+        const v = Math.max(-1, Math.min(1, buffer[i]));
+        const magnitude = Math.abs(v);
+        if (magnitude > peak) peak = magnitude;
+        if (magnitude >= CLIP_PEAK) clipped++;
+        view.setInt16(offset, v < 0 ? v * 0x8000 : v * 0x7fff, true);
+        offset += 2;
+      }
+    }
+    return { blob: new Blob([view], { type: "audio/wav" }), peak: peak, clipped: clipped };
+  }
+
+  async function startTake() {
+    // After a call or a switch to another app the microphone or the audio engine may have
+    // stopped; start them again before recording, or the take would be empty.
+    const track = stream && stream.getAudioTracks()[0];
+    if (!track || track.readyState === "ended") {
+      try { await openMicrophone(); } catch (error) { note(text.noMic, "bad"); return; }
+    }
+    if (context && context.state !== "running") { try { await context.resume(); } catch (error) {} }
+    take = null; chunks = []; samples = 0; mediaChunks = [];
+    recording = true;
+    $("record").textContent = text.stop;
+    $("record").className = "recording";
+    $("next").disabled = true; $("skip").disabled = true; $("back").disabled = true;
+    $("player").hidden = true;
+    note("");
+    if (method === "mediarecorder") {
+      mediaRecorder = new MediaRecorder(stream);
+      mediaRecorder.ondataavailable = (event) => { if (event.data.size) mediaChunks.push(event.data); };
+      mediaRecorder.onstop = () => finishTake(false);
+      mediaRecorder.start();
+    }
+    stopTimer = setTimeout(() => stopTake(true), MAX_SECONDS * 1000);
+  }
+
+  function stopTake(timedOut) {
+    if (!recording) return;
+    recording = false;
+    clearTimeout(stopTimer);
+    if (method === "mediarecorder") { mediaRecorder.stop(); return; }
+    finishTake(timedOut);
+  }
+
+  function finishTake(timedOut) {
+    let blob, meta = Object.assign({}, deviceMeta), message = "", kind = "";
+    if (method === "pcm" && samples === 0) {
+      // Nothing was captured: there is no take to keep or send.
+      chunks = [];
+      $("record").textContent = text.record;
+      $("record").className = "primary";
+      $("skip").disabled = false;
+      $("back").disabled = items.filter(wanted).indexOf(items[index]) === 0;
+      $("next").disabled = items[index].status === "todo";
+      note(text.noAudio, "bad");
+      return;
+    }
+    if (method === "pcm") {
+      const wav = encodeWav(chunks, samples, context.sampleRate);
+      blob = wav.blob;
+      meta.seconds = Math.round(samples / context.sampleRate * 100) / 100;
+      meta.peak = Math.round(wav.peak * 1000) / 1000;
+      meta.clippedSamples = wav.clipped;
+      if (wav.peak < QUIET_PEAK) { message = text.quiet; kind = "warn"; }
+      else if (wav.clipped > 20) { message = text.clipped; kind = "warn"; }
+    } else {
+      blob = new Blob(mediaChunks, { type: mediaRecorder.mimeType || "audio/mp4" });
+      meta.codec = mediaRecorder.mimeType || "unknown";
+      meta.container = "browser";
+    }
+    chunks = []; mediaChunks = [];
+    take = { blob: blob, meta: meta };
+    $("player").src = URL.createObjectURL(blob);
+    $("player").hidden = false;
+    $("record").textContent = text.again;
+    $("record").className = "";
+    $("next").disabled = false; $("skip").disabled = false;
+    $("back").disabled = true;
+    note(timedOut ? text.tooLong : message, timedOut ? "warn" : kind);
+  }
+
+  async function sendTake() {
+    if (!take) {  // nothing new to send: leave a sentence that is already done or skipped
+      if (items[index].status !== "todo") advance();
+      return;
+    }
+    const item = items[index];
+    $("next").disabled = true; $("record").disabled = true;
+    note(text.sending);
+    try {
+      const response = await fetch(api("clip/" + item.id), {
+        method: "POST",
+        headers: { "Content-Type": take.blob.type || "application/octet-stream",
+                   "X-Clip-Meta": encodeURIComponent(JSON.stringify(take.meta)) },
+        body: take.blob
+      });
+      if (!response.ok) throw new Error("upload " + response.status);
+      item.status = "done";
+      $("record").disabled = false;
+      advance();
+    } catch (error) {
+      $("next").disabled = false; $("record").disabled = false;
+      note(text.sendFailed, "bad");
+    }
+  }
+
+  async function skipItem() {
+    const item = items[index];
+    try {
+      await fetch(api("skip/" + item.id), { method: "POST", headers: { "Content-Type": "application/json" },
+                                             body: JSON.stringify({ reason: "unnatural" }) });
+      item.status = "skipped";
+      take = null;
+      advance();
+    } catch (error) {
+      note(text.sendFailed, "bad");
+    }
+  }
+
+  function goBack() {
+    const pool = items.filter(wanted);
+    const position = pool.indexOf(items[index]);
+    if (position > 0) goTo(items.indexOf(pool[position - 1]));
+  }
+
+  // --- wiring ---
+
+  $("start").addEventListener("click", async () => {
+    $("start").disabled = true;
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      $("introNote").textContent = text.noSupport; $("introNote").className = "note bad";
+      $("inapp").hidden = false;
+      return;
+    }
+    try {
+      await openMicrophone();
+    } catch (error) {
+      $("introNote").textContent = text.noMic; $("introNote").className = "note bad";
+      $("inapp").hidden = false;
+      $("start").disabled = false;
+      return;
+    }
+    show("work");
+    advance();
+  });
+  $("record").addEventListener("click", () => { if (recording) stopTake(false); else startTake(); });
+  $("next").addEventListener("click", sendTake);
+  $("skip").addEventListener("click", skipItem);
+  $("back").addEventListener("click", goBack);
+  $("moreYes").addEventListener("click", () => { allowPart2 = true; show("work"); advance(); });
+  $("moreNo").addEventListener("click", finish);
+
+  // The screen lock comes back after the page was in the background: ask for it again.
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible" && navigator.wakeLock && stream) {
+      navigator.wakeLock.request("screen").then((lock) => { wakeLock = lock; }).catch(() => {});
+    }
+  });
+
+  loadState().then(() => {
+    // Someone who already started the second half keeps going with it after a reload.
+    allowPart2 = items.some((item) => item.part === 2 && item.status !== "todo");
+    if (firstTodo() < 0 && !items.some((item) => item.part === 2 && !allowPart2)) show("done");
+    $("start").disabled = false;  // only now: starting with no list would end at once
+  }).catch(() => show("invalid"));
+})();
+</script>
+</body>
+</html>

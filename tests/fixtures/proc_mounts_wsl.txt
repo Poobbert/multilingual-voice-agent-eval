@@ -1,0 +1,5 @@
+/dev/sdd / ext4 rw,relatime,discard,errors=remount-ro,data=ordered 0 0
+none /mnt/wsl tmpfs rw,relatime 0 0
+drivers /usr/lib/wsl/drivers 9p ro,nosuid,nodev,noatime,aname=drivers;fmask=222;dmask=222 0 0
+C:\134 /mnt/c 9p rw,noatime,aname=drvfs;path=C:\134;uid=1000;gid=1000;symlinkroot=/mnt/ 0 0
+/dev/sde /mnt/my\040disk xfs rw,relatime 0 0
